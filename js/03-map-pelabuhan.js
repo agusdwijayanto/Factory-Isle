@@ -19,6 +19,7 @@ function buildHarbor() {
   // Rel terminus: mendatar baris 9 (barat ke Blok 8).
   railXAt(harbor, 9, 0, 9);
   harbor[8][9].obj = 'station'; // (9,8), utara gerbong
+  harbor[8][10].obj = 'conductor'; // sebelah stasiun
   harbor[9][8].obj = 'train'; // (8,9), lokomotif menghadap timur
   harbor[9][9].obj = 'trainCar'; // (9,9), gerbong di timur lokomotif
   for (const s of SHOP_SPOTS.filter((s) => s.map === 'harbor')) harbor[s.gy][s.gx].obj = 'shop_' + s.id;

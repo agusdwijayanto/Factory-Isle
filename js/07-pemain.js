@@ -322,6 +322,13 @@ function interactAt(gx, gy) {
   }
   // v48: panel naik kereta dibuka dari STASIUN (peron dihapus, kereta tetap
   // jalan dan bisa diklik cuma untuk mendekat).
+  if (t.obj === 'conductor') {
+    goTo(gx, gy, () => {
+      UI.toast("Conductor: 'Halo! Kereta 130 siap berangkat antar zona.'");
+      UI.openTrain();
+    });
+    return;
+  }
   if (t.obj === 'station') {
     goTo(gx, gy, () => UI.openTrain());
     return;

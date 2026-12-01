@@ -288,29 +288,33 @@ Object.assign(PAINTERS, {
     g.lineTo(cx + 2, gy - 33); g.lineTo(cx - 3, gy - 36); g.closePath(); g.fill();
   },
 
-  // Stasiun: bangunan kecil beratap pelana — pengganti peron.
-  // v48: papan STATION menempel dinding, atap pelana di atasnya.
+  // Stasiun: kayu biru + menara jam, satu painter untuk 3 map (kota, hutan,
+  // pelabuhan). Diusulkan ulang per foto 04-05.
   station: (g, ox, oy) => {
     const cx = ox + 32, gy = oy + 60;
-    // v52: bayangan dibatasi 26 (dulu 28) — pendar kanan bayangannya
-    // menggambar 1px ke luar sel atlas.
-    P_shadow(g, cx, gy, 26);
-    P_plinth(g, cx, gy, 50, '#C9C6C0');
-    P_box(g, cx, gy - 4, 50, 30, '#E9DCC4', {
-      top: P_shade('#E9DCC4', 1.06), left: P_shade('#E9DCC4', 0.90), right: P_shade('#E9DCC4', 0.68),
+    P_shadow(g, cx, gy, 30);
+    P_plinth(g, cx, gy, 50, '#4A6FA5'); // plinth biru muda
+    // Dinding utama kayu biru
+    P_box(g, cx, gy - 4, 50, 30, '#6B94C0', {
+      top: P_shade('#6B94C0', 1.08), left: P_shade('#6B94C0', 0.90), right: P_shade('#6B94C0', 0.66),
     });
-    PAINTERS._paintSign(g, cx, gy - 32, 42, 10, 'STATION', 7, '#FDF6E7', '#5A4432');
-    // pintu + dua jendela kecil
-    g.fillStyle = P_shade('#6B4A32', 0.9); g.fillRect(cx - 6, gy - 20, 12, 16);
-    g.fillStyle = '#FFF3C4'; g.fillRect(cx - 4, gy - 18, 8, 7);
-    g.fillStyle = '#FFF3C4'; g.fillRect(cx - 20, gy - 18, 8, 6); g.fillRect(cx + 12, gy - 18, 8, 6);
-    // v52: atap pelana diturunkan 3px (puncak belakangnya dulu 2px di luar sel).
-    PAINTERS._gableRoof(g, cx, gy - 34 + 5, 29, 17, 13, '#C4664C');
-    // papan digambar SESUDAH atap: menempel di muka depan, tidak tertutup
-    PAINTERS._paintSign(g, cx, gy - 30, 42, 10, 'STATION', 7, '#FDF6E7', '#5A4432');
-    // bangku peron (v52: digeser 1px ke kiri supaya tidak luber ke sel sebelah)
-    g.fillStyle = P_shade('#B57A4E', 0.9); g.fillRect(cx + 21, gy - 9, 10, 3);
-    g.fillRect(cx + 22, gy - 6, 2, 4); g.fillRect(cx + 28, gy - 6, 2, 4);
+    // Pintu
+    g.fillStyle = P_shade('#3E4C6C', 0.9); g.fillRect(cx - 6, gy - 20, 12, 16);
+    g.fillStyle = '#E2F0FC'; g.fillRect(cx - 4, gy - 18, 8, 7);
+    // Jendela kiri-kanan
+    g.fillStyle = '#E2F0FC'; g.fillRect(cx - 20, gy - 18, 8, 6); g.fillRect(cx + 12, gy - 18, 8, 6);
+    // Menara jam di tengah belakang stasiun
+    g.fillStyle = P_shade('#3E4C6C', 0.95); g.fillRect(cx - 8, gy - 46, 16, 30); // badan menara
+    g.fillStyle = '#4A6FA5'; g.fillRect(cx - 10, gy - 52, 20, 6); // atap menara (limas)
+    g.beginPath(); g.arc(cx, gy - 50, 8, 0, 6.29); g.fill(); // wajah jam
+    g.fillStyle = '#FDF6E7'; g.fillRect(cx - 2, gy - 52, 4, 4); g.fillRect(cx + 2, gy - 52, 4, 4); // jarum jam
+    // Papan STATION di bawah menara
+    PAINTERS._paintSign(g, cx, gy - 34, 42, 10, 'STATION', 7, '#FDF6E7', '#3E4C6C');
+    // Bangku peron (kiri-kanan)
+    g.fillStyle = P_shade('#B57A4E', 0.9); g.fillRect(cx - 16, gy - 9, 10, 3);
+    g.fillRect(cx - 15, gy - 6, 2, 4); g.fillRect(cx - 9, gy - 6, 2, 4);
+    g.fillStyle = P_shade('#B57A4E', 0.9); g.fillRect(cx + 6, gy - 9, 10, 3);
+    g.fillRect(cx + 7, gy - 6, 2, 4); g.fillRect(cx + 13, gy - 6, 2, 4);
   },
 
   // v51: kereta digambar ulang gaya isometrik cozy ikut referensi game asli.

@@ -15,7 +15,7 @@ function blockedForWalk(gx, gy) {
   const t = S.grid[gy][gx];
   // v36: air bisa dilewati dengan berenang (lambat) — pulau palem di
   // pelabuhan hanya dicapai lewat air. Jembatan tetap jalan tercepat.
-  if (t.obj === 'mayor' || t.obj === 'train' || t.obj === 'station' || t.obj === 'mountain') return true;
+  if (t.obj === 'mayor' || t.obj === 'conductor' || t.obj === 'train' || t.obj === 'station' || t.obj === 'mountain') return true;
   // v49: papan COMING SOON menutup jalan buntu timur/barat kota.
   if (t.obj === 'signClosed') return true;
   if (t.obj === 'wagonShop') return true; // v51: bangunan, bukan petak yang bisa diinjak
