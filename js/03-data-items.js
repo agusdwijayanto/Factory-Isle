@@ -80,16 +80,16 @@ const ITEMS = {
 const MAP_NAMES = {
   ice: 'Gunung Es', meadow_n: 'Padang Rumput', meadow_e: 'Lembah Hijau', forest: 'Hutan Lebat',
   forest2: 'Hutan Kapas', plot: 'Lahan', town: 'Kota',
-  meadow_s: 'Padang Rumput Selatan', harbor: 'Teluk Pasir',
+  meadow_s: 'Padang Ilalang', meadow_se: 'Savana Selatan', harbor: 'Teluk Pasir',
 };
 
 // v56: Peta pulau 3x3 (9 blok, semua bisa dimasuki). Tiap blok punya nama
 // unik; HUD tampilkan nama blok, bukan nama map game. map = map game yang
-// memuat blok itu; dua blok bisa berbagi satu map (7+8 Padang Rumput
-// Selatan) — currentBlock() membedakannya dari posisi pemain di dalam map.
+// memuat blok itu.
 // v61: Lembah Hijau pisah jadi map sendiri (meadow_e); Blok 3 cuma map
-// meadow_n. station = stasiun kereta di blok itu (cuma 1, 5, 9);
-// plot = akses petak putih ke Lahan.
+// meadow_n. v62: Blok 7 dan Blok 8 pisah (meadow_s + meadow_se) —
+// sekarang tiap blok punya map sendiri. station = stasiun kereta di blok
+// itu (cuma 1, 5, 9); plot = akses petak putih ke Lahan.
 const BLOCKS = {
   1: { name: 'Gletser Kembar', map: 'ice', access: 'playable', station: 'Gunung' },
   2: { name: 'Belantara Sunyi', map: 'forest', access: 'playable' },
@@ -98,7 +98,7 @@ const BLOCKS = {
   5: { name: 'Kota Utama', map: 'town', access: 'playable', station: 'Kota' },
   6: { name: 'Lembah Hijau', map: 'meadow_e', access: 'playable', plot: true },
   7: { name: 'Padang Ilalang', map: 'meadow_s', access: 'playable' },
-  8: { name: 'Savana Selatan', map: 'meadow_s', access: 'playable' },
+  8: { name: 'Savana Selatan', map: 'meadow_se', access: 'playable' },
   9: { name: 'Pelabuhan Utama', map: 'harbor', access: 'playable', station: 'Pelabuhan' },
 };
 
@@ -174,11 +174,10 @@ const SHOP_SPOTS = [
 // ke Kota.
 // v60: pintu barat (0,9) di wilayah Blok 3, ke Hutan Lebat (Blok 2) —
 // bukan ke Kota. Plot (11,11) di Blok 6, bukan Blok 3.
-// v61: Lembah Hijau pisah (meadow_e) — pintu timur Blok 3 (19,9) ke
-// Lembah Hijau, pintu barat Lembah Hijau (0,9) ke Kota, gerbang lahan
-// kembali ke Lembah Hijau, pintu timur Kota ke Lembah Hijau. Pintu utara
-// Savana (14,0) ke Hutan Kapas (Blok 4) — sebelumnya ke Kota, jadi jalan
-// Savana ke Blok 4 putus satu arah.
+// v62: Blok 7 dan Blok 8 pisah — pintu timur Blok 7 (19,5) ke Savana
+// Selatan, pintu barat Savana Selatan (0,5) ke Padang Ilalang, pintu
+// utara Savana Selatan (14,0) ke Kota, pintu selatan Kota ke Savana
+// Selatan. Pintu utara Blok 7 (14,0) tetap ke Hutan Kapas (Blok 4).
 const MAP_EXITS = {
   ice: [
     { gx: 19, gy: 14, to: 'forest', sx: 1, sy: 14 }, // timur ke Blok 2 (jalan x=6, v58)
@@ -208,14 +207,19 @@ const MAP_EXITS = {
     { gx: 14, gy: 0, to: 'forest', sx: 15, sy: 18 }, // utara ke Blok 2 (jalan z=15, lahir di jalan z=16 hutan)
     { gx: 0, gy: 9, to: 'forest2', sx: 18, sy: 9 }, // barat ke Blok 4 (jalan x=11)
     { gx: 19, gy: 9, to: 'meadow_e', sx: 1, sy: 9 }, // timur ke Blok 6 (jalan x=11)
-    { gx: 14, gy: 19, to: 'meadow_s', sx: 14, sy: 1 }, // selatan ke Blok 8 (jalan z=15)
+    { gx: 14, gy: 19, to: 'meadow_se', sx: 14, sy: 1 }, // selatan ke Blok 8 (jalan z=15)
   ],
   meadow_s: [
-    { gx: 14, gy: 0, to: 'forest2', sx: 14, sy: 18 }, // utara ke Blok 4 (jalan z=15; Savana ke Kota lewat Blok 4)
+    { gx: 14, gy: 0, to: 'forest2', sx: 14, sy: 18 }, // utara ke Blok 4 (jalan z=15)
+    { gx: 19, gy: 5, to: 'meadow_se', sx: 1, sy: 5 }, // timur ke Blok 8 (jalan x=15)
+  ],
+  meadow_se: [
+    { gx: 0, gy: 5, to: 'meadow_s', sx: 18, sy: 5 }, // barat ke Blok 7 (jalan x=15)
+    { gx: 14, gy: 0, to: 'town', sx: 14, sy: 18 }, // utara ke Blok 5 (jalan z=15; Savana ke Kota langsung, tidak lagi lewat Blok 4)
     { gx: 19, gy: 5, to: 'harbor', sx: 1, sy: 5 }, // timur ke Blok 9 (jalan x=15)
   ],
   harbor: [
-    { gx: 0, gy: 5, to: 'meadow_s', sx: 18, sy: 5 }, // barat ke Blok 8 (jalan x=15)
+    { gx: 0, gy: 5, to: 'meadow_se', sx: 18, sy: 5 }, // barat ke Blok 8 (jalan x=15)
   ],
 };
 // Stasiun kereta 3 map (v59: Blok 5+9 ikut angka kunci Agus):
@@ -541,6 +545,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v62', 'Padang Ilalang (Blok 7) dan Savana Selatan (Blok 8) pisah jadi map sendiri-sendiri; tiap blok sekarang punya map sendiri (9 blok, 10 map); pintu utara Blok 8 ke Kota (jalan Savana-Kota nyambung dua arah, tidak lagi lewat Blok 4); jalan Blok 7 diteruskan sampai pintu timur.'],
   ['v61', 'Lembah Hijau pisah jadi map sendiri (Blok 3 cuma jalan, Blok 6 jalan + Plot); jalan Blok 3 diteruskan sampai pintu timur; pintu utara Savana ke Hutan Kapas (jalan ke Blok 4 nyambung dua arah); tikungan rel Savana pakai sprite belokan.'],
   ['v60', 'Pintu barat Blok 3 ke Hutan Lebat (bukan Kota); jalan Lembah Hijau persis (11,1-5) sesuai angka, Plot (11,11) di Blok 6; rel Savana tegak (11-20,19) nyambung ke rel Kota; nama blok di atas layar ganti pas jalan kaki masuk blok lain.'],
   ['v59', 'Semua 9 blok ikut angka kunci Agus (x,z); railStop Blok 1 (3,9) jadi rel biasa; Plot pindah ke (11,11); pintu barat Lembah Hijau + utara Savana ke Kota (jalan cuma satu).'],

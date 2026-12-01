@@ -182,15 +182,11 @@ function loadGame() {
     || S.maps.forest2.grid[0][8].t === 'road'
     || S.maps.forest2.grid[5][10].t === 'road'
     || S.maps.forest2.grid[10][10].t === 'road');
-  // v56: sungai Padang Rumput Selatan pindah (kolom 18 -> kolom 1 + baris 11).
+  // v62: Blok 7 pisah dari Blok 8 — simpan lama yang masih punya rel di
+  // meadow_s (map gabungan v61: rel kolom 18 + tikungan (18,9)) dibangun
+  // ulang. meadow_s baru TIDAK punya rel.
   const meadowSStale = S.maps.meadow_s && (S.maps.meadow_s.grid[0][18].t === 'water'
     || S.maps.meadow_s.grid[11][1].t !== 'water'
-    // v57: jalan pindah (kolom 5/13 + baris 17, rel kolom 18) — simpan lama
-    // yang masih punya jalan kolom 8 / rel kolom 9 dibangun ulang.
-    // v59: jalan pindah ke baris 5 + kolom 14, rel ke kolom 18 selatan +
-    // baris 9 — penanda jalan baris 5 lama DIHAPUS (baris 5 jadi jalan lagi
-    // di v59) supaya tidak membangun ulang simpan v59 tiap muat. Simpan v58
-    // yang masih punya jalan baris 17 dibangun ulang.
     || S.maps.meadow_s.grid[0][8].t === 'road'
     || S.maps.meadow_s.grid[0][9].t === 'railY'
     || S.maps.meadow_s.grid[17][10].t === 'road'
@@ -198,8 +194,17 @@ function loadGame() {
     // kolom 18 di selatan (baris 10-19) / jembatan (18,11) dibangun ulang.
     || S.maps.meadow_s.grid[15][18].t === 'railY'
     || S.maps.meadow_s.grid[11][18].t === 'bridge'
-    // v61: tikungan rel (18,9) pakai sprite belokan, bukan rel tegak.
-    || S.maps.meadow_s.grid[9][18].t !== 'railBend');
+    // v61: tikungan rel (18,9) + rel kolom 18 — cuma ada di map gabungan.
+    || S.maps.meadow_s.grid[9][18].t === 'railBend'
+    || S.maps.meadow_s.grid[9][18].t === 'railY'
+    || S.maps.meadow_s.grid[0][18].t === 'railY'
+    || S.maps.meadow_s.grid[9][19].t === 'railX');
+  // v62: map Savana Selatan baru — simpan lama tidak punya, dibangun ulang.
+  const meadowSEStale = !S.maps.meadow_se
+    || S.maps.meadow_se.grid[11][2].t !== 'water'
+    || S.maps.meadow_se.grid[5][2].t !== 'road'
+    || S.maps.meadow_se.grid[9][18].t !== 'railBend'
+    || S.maps.meadow_se.grid[0][18].t !== 'railY';
   const harborStale = S.maps.harbor && (!SHOP_SPOTS.filter((s) => s.map === 'harbor').every((s) => S.maps.harbor.grid[s.gy][s.gx].obj === 'shop_' + s.id)
     // v56: rel masuk dari barat (baris 6), bukan dari utara; sungai masuk dari barat (baris 11).
     || S.maps.harbor.grid[0][9].t === 'railY'
@@ -246,7 +251,7 @@ function loadGame() {
     // v52 lahan tidak lagi memuat bangunan itu — kalau dibalik, lahan akan
     // dibangun ulang tiap kali dimuat.
     || S.maps.plot.grid[S.maps.plot.h - 2][5].obj === 'wagonShop');
-  if (townStale || meadowNStale || meadowEStale || forestStale || forest2Stale || meadowSStale || harborStale || iceStale || keretaStale) {
+  if (townStale || meadowNStale || meadowEStale || forestStale || forest2Stale || meadowSStale || meadowSEStale || harborStale || iceStale || keretaStale) {
     const sm = buildStaticMaps();
     for (const [name, m] of Object.entries(sm)) S.maps[name] = m;
   }

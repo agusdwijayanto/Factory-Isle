@@ -99,13 +99,11 @@ function gatePos() {
 }
 
 // v56: blok pulau 3x3 yang ditempati pemain saat ini (dari map + posisi
-// di dalam map). Map yang memuat dua blok dibagi menurut koordinat:
-// meadow_n: timur (gx>=10, petak Plot) atau selatan (gy>=12) = Blok 6,
-// sisanya Blok 3; meadow_s: belah dua (gx<10 = Blok 7, sisanya Blok 8).
+// di dalam map).
+// v61: meadow_n = Blok 3 saja (Lembah Hijau pisah). v62: meadow_s = Blok 7
+// saja, meadow_se = Blok 8 — tiap blok punya map sendiri.
 // Lahan (plot) = map samping, tanpa nomor blok.
 function currentBlock() {
-  const p = S.player;
-  const gx = Math.floor(p.fx), gy = Math.floor(p.fy);
   switch (S.map) {
     case 'ice': return 1;
     case 'forest': return 2;
@@ -113,7 +111,8 @@ function currentBlock() {
     case 'meadow_e': return 6; // v61: Lembah Hijau map sendiri
     case 'forest2': return 4;
     case 'town': return 5;
-    case 'meadow_s': return gx < 10 ? 7 : 8;
+    case 'meadow_s': return 7; // v62: Blok 7 saja (Savana Selatan pisah)
+    case 'meadow_se': return 8; // v62: Savana Selatan map sendiri
     case 'harbor': return 9;
     case 'plot': return 0;
     default: return 0;

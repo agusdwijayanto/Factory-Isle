@@ -15,45 +15,65 @@
 // sampai tepi timur (z=20) supaya pintu timur ke Lembah Hijau ada di jalan.
 // v51: varian UTARA membawa petak putih plot di (10,9) — diinjak langsung
 // pindah ke lahan.
-function buildMeadow(north) {
+// v62: Padang Ilalang (Blok 7) dan Savana Selatan (Blok 8) PISAH jadi map
+// sendiri-sendiri — 9 blok, 10 map. Blok 7 (meadow_s) bawa sungai + jalan
+// + jembatan, tanpa rel. Blok 8 (meadow_se, baru) bawa sungai baris 11 +
+// jalan + rel (posisi v61, belokan tetap (11,19)). Jalan baris 5 Blok 7
+// diteruskan sampai tepi timur supaya pintu ke Blok 8 ada di jalan
+// (keputusan sama kayak v61 Blok 3).
+function buildMeadow() {
   const g = makeGrid(MAP_W, MAP_H);
-  if (!north) {
-    // Sungai selatan: kolom 1 dari utara (lanjutan Hutan Kapas), belok
-    // timur di baris 11 menuju Pelabuhan.
-    terrain(g, rng(0, 11).map((gy) => [1, gy]), 'water');
-    terrain(g, rng(1, 19).map((gx) => [gx, 11]), 'water');
-  }
-  // Pasir tepi: utara kolom 2, selatan kolom 17 (tanpa baris 11 di selatan
-  // supaya tidak menutup sungai).
-  terrain(g, north ? [[2, 4], [2, 11], [2, 17]] : [[17, 4], [17, 18]], 'sand');
-  if (!north) {
-    // Rel selatan: kolom 18 (x 11-20) turun dari utara (rel Kota), belok
-    // timur di baris 9 (x=11) menuju Pelabuhan. Rel dulu, jalan kemudian.
-    railYAt(g, 18, 0, 9);
-    railXAt(g, 9, 18, 19);
-    // v61: tikungan L di (18,9) pakai sprite belokan, bukan rel tegak —
-    // "rel ga belok" Agus: sudutnya harus kelihatan membelok.
-    terrain(g, [[18, 9]], 'railBend');
-  }
-  if (north) {
-    // v61: jalan Blok 3 (Bukit Angin) diteruskan sampai tepi timur (z=20)
-    // supaya pintu timur ke Lembah Hijau ada di jalan, bukan di rumput.
-    roadAt(g, rng(0, 19).map((gx) => [gx, 9]));
-  } else {
-    // Jalan: baris 5 mendatar (barat ke Blok 7, timur ke Blok 9), kolom 14
-    // turun dari utara (Blok 4/Blok 5) ke baris 5.
-    roadAt(g, rng(0, 19).map((gx) => [gx, 5]));
-    roadAt(g, rng(0, 5).map((gy) => [14, gy]));
-    terrain(g, [[1, 5]], 'bridge'); // jalan baris 5 menyeberang sungai kolom 1
-  }
+  // Pasir tepi: utara kolom 2.
+  terrain(g, [[2, 4], [2, 11], [2, 17]], 'sand');
+  // v61: jalan Blok 3 (Bukit Angin) diteruskan sampai tepi timur (z=20)
+  // supaya pintu timur ke Lembah Hijau ada di jalan, bukan di rumput.
+  roadAt(g, rng(0, 19).map((gx) => [gx, 9]));
   put(g, [[3, 4], [4, 8], [15, 4], [16, 10], [3, 15], [14, 16], [6, 12], [17, 8]], 'tree'); // (4,9)->(4,8): jalan baris 9 (utara)
-  if (north) {
-    put(g, [[5, 3], [12, 4], [7, 8], [13, 13], [4, 17], [11, 17]], 'flowers'); // (7,9)->(7,8): jalan baris 9
-    put(g, [[11, 7], [12, 15]], 'lantern'); // (10,7)->(11,7) jalan 10, (12,14)->(12,15) cabang 14
-  } else {
-    put(g, [[6, 3], [12, 4], [7, 9], [14, 13], [4, 17], [11, 18]], 'flowers'); // (5,3)->(6,3) jalan 5, (13,13)->(14,13) jalan 13, (11,17)->(11,18) jalan 17
-    put(g, [[10, 7], [12, 14]], 'lantern');
-  }
+  put(g, [[5, 3], [12, 4], [7, 8], [13, 13], [4, 17], [11, 17]], 'flowers'); // (7,9)->(7,8): jalan baris 9
+  put(g, [[11, 7], [12, 15]], 'lantern'); // (10,7)->(11,7) jalan 10, (12,14)->(12,15) cabang 14
+  return g;
+}
+
+// v62: Padang Ilalang (Blok 7) map sendiri — sungai + jalan + jembatan,
+// tanpa rel (rel cuma di Blok 8). Pintu utara (14,0) ke Hutan Kapas,
+// pintu timur (19,5) ke Savana Selatan.
+function buildMeadowS() {
+  const g = makeGrid(MAP_W, MAP_H);
+  // Sungai: kolom 1 dari utara (lanjutan Hutan Kapas), belok timur di
+  // baris 11 menuju Savana Selatan.
+  terrain(g, rng(0, 11).map((gy) => [1, gy]), 'water');
+  terrain(g, rng(1, 19).map((gx) => [gx, 11]), 'water');
+  terrain(g, [[17, 4], [17, 18]], 'sand');
+  // Jalan: baris 5 mendatar sampai tepi timur (pintu ke Blok 8), kolom 14
+  // turun dari utara (Blok 4) ke baris 5.
+  roadAt(g, rng(0, 19).map((gx) => [gx, 5]));
+  roadAt(g, rng(0, 5).map((gy) => [14, gy]));
+  terrain(g, [[1, 5]], 'bridge'); // jalan baris 5 menyeberang sungai kolom 1
+  put(g, [[3, 4], [4, 8], [15, 4], [16, 10], [3, 15], [14, 16], [6, 12], [17, 8]], 'tree');
+  put(g, [[6, 3], [12, 4], [7, 9], [14, 13], [4, 17], [11, 18]], 'flowers');
+  put(g, [[10, 7], [12, 14]], 'lantern');
+  return g;
+}
+
+// v62: Savana Selatan (Blok 8) map sendiri — sungai baris 11 + jalan +
+// rel (posisi v61, belokan tetap (11,19)). Pintu barat (0,5) ke Padang
+// Ilalang, pintu utara (14,0) ke Kota, pintu timur (19,5) ke Pelabuhan.
+function buildMeadowSE() {
+  const g = makeGrid(MAP_W, MAP_H);
+  // Sungai baris 11 dari tepi barat (lanjutan Blok 7) menuju Pelabuhan.
+  terrain(g, rng(0, 19).map((gx) => [gx, 11]), 'water');
+  terrain(g, [[17, 4], [17, 18]], 'sand');
+  // Rel: kolom 18 (x 11-20) turun dari utara (rel Kota), belok timur di
+  // baris 9 (x=11) menuju Pelabuhan. Rel dulu, jalan kemudian.
+  railYAt(g, 18, 0, 9);
+  railXAt(g, 9, 18, 19);
+  terrain(g, [[18, 9]], 'railBend'); // tikungan L, bukan rel tegak
+  // Jalan: baris 5 mendatar, kolom 14 turun dari utara (Kota) ke baris 5.
+  roadAt(g, rng(0, 19).map((gx) => [gx, 5]));
+  roadAt(g, rng(0, 5).map((gy) => [14, gy]));
+  put(g, [[3, 4], [4, 8], [15, 4], [16, 10], [3, 15], [14, 16], [6, 12], [17, 8]], 'tree');
+  put(g, [[6, 3], [12, 4], [7, 9], [14, 13], [4, 17], [11, 18]], 'flowers');
+  put(g, [[10, 7], [12, 14]], 'lantern');
   return g;
 }
 
@@ -71,5 +91,4 @@ function buildMeadowE() {
   g[9][11].obj = 'plotsign'; // papan "PLOT" tepat di timur petak putih
   return g;
 }
-function buildMeadowN() { return buildMeadow(true); }
-function buildMeadowS() { return buildMeadow(false); }
+function buildMeadowN() { return buildMeadow(); }

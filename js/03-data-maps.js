@@ -1,11 +1,11 @@
 // Bantuan bangun map + rakitan map statis.
 // v56: dunia jadi PULAU 3x3 (9 blok, 9 map: 8 utama + lahan samping).
 // v61: Lembah Hijau pisah jadi map sendiri (meadow_e); 7+8 masih berbagi
-// Padang Rumput Selatan. Tiap map
-// KOTAK 20x20 = 400 blok (lahan tetap 16x12 lalu membesar sampai 24x16).
+// Padang Rumput Selatan. v62: Blok 7 dan Blok 8 pisah — 9 blok, 10 map.
+// Tiap map KOTAK 20x20 = 400 blok (lahan tetap 16x12 lalu membesar sampai 24x16).
 //   1 ice | 2 forest | 3 meadow_n
-//   4 forest2 | 5 town | 6 meadow_n
-//   7 meadow_s | 8 meadow_s | 9 harbor
+//   4 forest2 | 5 town | 6 meadow_e
+//   7 meadow_s | 8 meadow_se | 9 harbor
 // Konvensi: gy=0 tepi UTARA, gy=19 tepi SELATAN. Jalan utama kolom x=8;
 // rel di samping jalan (rute kereta 1-2-5-8-9). Sungai mengalir
 // 1 -> 4 -> 7 -> 8 -> laut di 9 (kolom 1 di ice/forest2, baris 11 di
@@ -40,6 +40,7 @@ function buildStaticMaps() {
     forest: { w: MAP_W, h: MAP_H, grid: buildForest() },
     forest2: { w: MAP_W, h: MAP_H, grid: buildForest2() },
     meadow_s: { w: MAP_W, h: MAP_H, grid: buildMeadowS() },
+    meadow_se: { w: MAP_W, h: MAP_H, grid: buildMeadowSE() },
     harbor: { w: MAP_W, h: MAP_H, grid: buildHarbor() },
     town: { w: TOWN_W, h: TOWN_H, grid: buildTown() },
   };
