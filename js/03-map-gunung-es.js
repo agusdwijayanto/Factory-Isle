@@ -24,7 +24,7 @@ function buildIce() {
   // Rel mendatar x=3 (baris 17), z 7-20, di selatan jalan x=6.
   terrain(ice, rng(6, 19).map((gx) => [gx, 17]), 'railX');
   ice[18][6].obj = 'station'; // (2,7), selatan gerbong
-  ice[18][5].obj = 'conductor'; // sebelah stasiun
+  ice[18][7].obj = 'conductor'; // (2,8), timur stasiun
   ice[17][7].obj = 'train'; // (3,8), lokomotif menghadap timur
   ice[17][6].obj = 'trainCar'; // (3,7), gerbong di barat lokomotif
   put(ice, [[7, 7]], 'lantern');
