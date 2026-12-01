@@ -113,6 +113,7 @@ function loadGame() {
     || S.maps.town.grid[7][1].obj !== 'lantern'
     // v51: Mayor di (7,13) — simpan v50 punya petak putih di situ, jadi ke sini ikut bangun ulang.
     || S.maps.town.grid[13][7].obj !== 'mayor'
+    || S.maps.town.grid[11][19].obj !== 'conductor'
     || S.maps.town.grid[4][5].obj !== 'wagonShop' // v54: wagonShop 2×2 pindah ke (5,4)
     // v56: sungai keluar dari kota (jembatan utara, sungai kolom 18, dan
     // papan COMING SOON dihapus) — simpan lama yang masih punya dibangun ulang.
@@ -215,6 +216,7 @@ function loadGame() {
     // (8,9)) — simpan v58 yang masih punya lokomotif (17,6) dibangun ulang.
     || S.maps.harbor.grid[6][9].obj === 'train'
     || S.maps.harbor.grid[6][17].obj === 'train'
+    || S.maps.harbor.grid[7][9].obj !== 'conductor'
     || S.maps.harbor.grid[0][8].t === 'road');
   // v57: Gunung Es rombak total (rel mendatar baris 5, jalan baris 8 +
   // kolom 5) — simpan lama yang masih punya lokomotif (9,7) / jalan baris
@@ -227,6 +229,7 @@ function loadGame() {
     || S.maps.ice.grid[18][10].t === 'road'
     || S.maps.ice.grid[5][10].obj === 'train'
     || S.maps.ice.grid[8][10].t === 'road'
+    || S.maps.ice.grid[18][7].obj !== 'conductor'
     || S.maps.ice.grid[17][8].t === 'railStop');
   // v52: tiap map berstasiun harus punya lokomotif + gerbong (2 petak).
   // v56: stasiun cuma di ice, town, harbor (forest2 keluar).
