@@ -306,8 +306,8 @@ Object.assign(PAINTERS, {
     // Menara jam di tengah belakang stasiun
     g.fillStyle = P_shade('#3E4C6C', 0.95); g.fillRect(cx - 8, gy - 46, 16, 30); // badan menara
     g.fillStyle = '#4A6FA5'; g.fillRect(cx - 10, gy - 52, 20, 6); // atap menara (limas)
-    g.beginPath(); g.arc(cx, gy - 50, 8, 0, 6.29); g.fill(); // wajah jam
-    g.fillStyle = '#FDF6E7'; g.fillRect(cx - 2, gy - 52, 4, 4); g.fillRect(cx + 2, gy - 52, 4, 4); // jarum jam
+    g.fillStyle = '#FDF6E7'; g.beginPath(); g.arc(cx, gy - 50, 8, 0, 6.29); g.fill(); // wajah jam terang
+    g.fillStyle = '#3E4C6C'; g.fillRect(cx - 2, gy - 52, 4, 4); g.fillRect(cx + 2, gy - 52, 4, 4); // jarum jam gelap
     // Papan STATION di bawah menara
     PAINTERS._paintSign(g, cx, gy - 34, 42, 10, 'STATION', 7, '#FDF6E7', '#3E4C6C');
     // Bangku peron (kiri-kanan)
