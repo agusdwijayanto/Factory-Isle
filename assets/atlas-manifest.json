@@ -5,7 +5,7 @@
   "cols": 8,
   "name": "indotopia-tycoon-atlas-v1",
   "notes": "Selama source=procedural, atlas dibuat saat boot dari pelukis prosedural di 05-render.js mengikuti posisi sel di bawah. Nanti sprite Gemini disusun jadi atlas.png dengan tata letak sel yang SAMA, lalu source diganti menjadi atlas.png tanpa mengubah kode render.",
-  "rows": 26,
+  "rows": 30,
   "source": "procedural",
   "sprites": {
     "advSaw": {
@@ -98,10 +98,26 @@
       "row": 1,
       "w": 1
     },
+    "conveyorDual": {
+      "col": 0,
+      "dirs": 4,
+      "frames": 1,
+      "h": 1,
+      "row": 26,
+      "w": 1
+    },
     "conveyorTilt": {
       "col": 7,
       "h": 1,
       "row": 1,
+      "w": 1
+    },
+    "conveyorTri": {
+      "col": 1,
+      "dirs": 4,
+      "frames": 1,
+      "h": 1,
+      "row": 26,
       "w": 1
     },
     "cotton": {

@@ -75,10 +75,12 @@ function render() {
         // Belt itu rata dengan lantai: pakai drawTile (jangkar tengah petak).
         // draw() berjangkar alas sel, mengangkat belah ketupat belt 26px
         // ke atas sehingga item dan panah alir terlihat ngambang di rumput.
-        Atlas.drawTile(ctx, conv.id, x, y, z);
-        paintBeltFlow(x, y, z, conv.dir, conv.color);
+        // v64: Dual/Tri punya bentuk beda per arah (4 varian di atlas).
+        Atlas.drawTileDir(ctx, conv.id, x, y, z, conv.dir);
+        // v64: alir chevron digambar untuk SEMUA arah keluar (Dual/Tri).
+        for (const d of convOutDirs(conv)) paintBeltFlow(x, y, z, d, conv.color);
         if (conv.item) {
-          const [ax, ay] = BELT_AXIS[conv.dir];
+          const [ax, ay] = BELT_AXIS[convNextOut(conv)];
           const len = Math.hypot(ax, ay);
           const ix = x + (ax / len) * (conv.t - 0.5) * 22 * z;
           const iy = y + (ay / len) * (conv.t - 0.5) * 22 * z - 4 * z;
@@ -206,7 +208,7 @@ function render() {
     ctx.fillStyle = ok ? 'rgba(94,255,138,0.25)' : 'rgba(255,80,80,0.25)'; ctx.fill();
     ctx.strokeStyle = ok ? '#5eff8a' : '#ff5050'; ctx.lineWidth = 2; ctx.stroke();
     if (ok) {
-      if (S.placing.kind === 'conveyor') Atlas.drawTile(ctx, S.placing.id, x, y, z, 0.55);
+      if (S.placing.kind === 'conveyor') Atlas.drawTileDir(ctx, S.placing.id, x, y, z, S.placeDir, 0.55);
       // v36: hantu benih digambar sebagai kecambah (bukan ikon tas).
       else if (S.placing.kind === 'seed') Atlas.draw(ctx, 'sapling', x, y + 6 * z, z, 0, 0, 0.55);
       else Atlas.draw(ctx, S.placing.id, x, y + 6 * z, z, 0, 0, 0.55);

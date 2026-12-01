@@ -370,6 +370,8 @@ const MACHINES = {
 // dibeli dengan uang.
 const BUILD_COST = {
   conveyor: 100, conveyorTilt: 100, sorter: 150,
+  // v64: bangunan conveyor baru (bukan upgrade) — Dual $150, Tri $200.
+  conveyorDual: 150, conveyorTri: 200,
   box: 20, container: 60, rack: 150, barrel: 40, rackAdv: 0,
   wallWood: 10, wallIron: 30, lantern: 15, flowers: 5,
   statueLion: 500, statueMiner: 1000, statueLumber: 1000, statueSmith: 2000, statueLiberty: 5000,
@@ -381,6 +383,10 @@ const CATEGORIES = [
     { id: 'conveyor', kind: 'conveyor', name: 'Conveyor', sub: '$100', color: '#e8b64c' },
     { id: 'conveyorTilt', kind: 'conveyor', name: 'Inclined Conveyor', sub: '$100', color: '#e8b64c' },
     { id: 'sorter', kind: 'conveyor', name: 'Sorter', sub: '$150', color: '#9a6a9a' },
+    // v64: dua bangunan baru (bukan upgrade conveyor) — masuk belakang,
+    // keluar ke beberapa arah bergantian. Lihat convOutDirs (09-mesin.js).
+    { id: 'conveyorDual', kind: 'conveyor', name: 'Dual Conveyor', sub: '$150', color: '#e8b64c' },
+    { id: 'conveyorTri', kind: 'conveyor', name: 'Tri Conveyor', sub: '$200', color: '#e8b64c' },
   ] },
   { id: 'machines', name: 'Machines', items: [
     { id: 'sawhorse', kind: 'machine', name: 'Sawhorse', sub: 'Gratis', color: '#a8763e' },
@@ -545,6 +551,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v64', 'Pintu keluar lahan (8, h-1) jadi jalan + gerbang (dulu rumput kosong, gerbangnya tidak kelihatan); papan gerbang ganti TOWN jadi LEMBAH; gerbang ikut tepi bawah di semua ukuran lahan. Tombol taruh X/putar/centang dapat CSS position fixed jadi melayang di dekat bayangan (dulu jatuh ke dasar layar). Conveyor digambar ulang: rangka kayu, belt kuning emas, chevron gelap, papan di atas belt. Dua bangunan conveyor baru: Dual $150 (masuk belakang, keluar kiri + kanan bergantian mulai kiri) dan Tri $200 (masuk belakang, keluar kiri + tengah + kanan bergantian mulai kiri).'],
   ['v62', 'Padang Ilalang (Blok 7) dan Savana Selatan (Blok 8) pisah jadi map sendiri-sendiri; tiap blok sekarang punya map sendiri (9 blok, 10 map); pintu utara Blok 8 ke Kota (jalan Savana-Kota nyambung dua arah, tidak lagi lewat Blok 4); jalan Blok 7 diteruskan sampai pintu timur.'],
   ['v61', 'Lembah Hijau pisah jadi map sendiri (Blok 3 cuma jalan, Blok 6 jalan + Plot); jalan Blok 3 diteruskan sampai pintu timur; pintu utara Savana ke Hutan Kapas (jalan ke Blok 4 nyambung dua arah); tikungan rel Savana pakai sprite belokan.'],
   ['v60', 'Pintu barat Blok 3 ke Hutan Lebat (bukan Kota); jalan Lembah Hijau persis (11,1-5) sesuai angka, Plot (11,11) di Blok 6; rel Savana tegak (11-20,19) nyambung ke rel Kota; nama blok di atas layar ganti pas jalan kaki masuk blok lain.'],

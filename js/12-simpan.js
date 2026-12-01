@@ -244,7 +244,13 @@ function loadGame() {
   // ada", supaya lahan baru tidak dibangun ulang tiap muat). Mesin dan
   // ekspansi tetap (mesin tersimpan terpisah di S.machines, bukan di grid).
   const pg = S.maps.plot ? gatePos() : null;
-  const plotStale = S.maps.plot && (S.maps.plot.grid[pg.gy][pg.gx].t === 'road'
+  // v64: gerbang keluar lahan di (8, h-1) sekarang JALAN + objek `gate`.
+  // Kuncinya "HARUS ada" (bukan "masih ada") karena petaknya memang harus
+  // selalu jadi gerbang sesudah v64; simpan v56-v63 yang masih rumput
+  // kosong di situ dibangun ulang SEKALI, sesudah itu tidak lagi.
+  const pgT = pg ? S.maps.plot.grid[pg.gy][pg.gx] : null;
+  const plotStale = S.maps.plot && (pgT.t !== 'road'
+    || pgT.obj !== 'gate'
     || S.maps.plot.grid[0][8].t === 'road'
     || S.maps.plot.grid[Math.floor(S.maps.plot.h / 2)][1].t === 'water'
     || S.maps.plot.grid[Math.floor(S.maps.plot.h / 2)][9].t === 'railY'
@@ -260,8 +266,8 @@ function loadGame() {
   }
   if (plotStale) {
     // Lahan: rumput semua di ukuran lahan saat ini (ekspansi ikut terjaga),
-    // gerbang keluar tetap di (8, h-1) = Agus (1,9) dan (8,0) — keduanya
-    // gerbang koordinat, bukan terrain.
+    // gerbang keluar di (8, h-1) = JALAN + objek `gate` (v64, Agus (1,9))
+    // dan (8,0) — (8,0) gerbang koordinat saja, bukan terrain.
     const m = S.maps.plot;
     const g = makeGrid(m.w, m.h);
     stampPlotColumns(g);

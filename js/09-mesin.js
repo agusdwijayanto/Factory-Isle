@@ -127,6 +127,28 @@ function harvestNearestTree(m, gx, gy) {
 function frontCell(gx, gy, dir) {
   return { gx: gx + DIRS[dir].dx, gy: gy + DIRS[dir].dy };
 }
+// v64: arah KELUAR satu conveyor. Conveyor biasa cuma satu (dir). Dual:
+// masuk dari belakang, keluar KIRI + KANAN. Tri: masuk dari belakang,
+// keluar KIRI + TENGAH (depan) + KANAN. Urutan array = urutan giliran;
+// giliran mulai dari elemen pertama (kiri) — lihat convNextOut.
+function convOutDirs(c) {
+  if (c.id === 'conveyorDual') return [(c.dir + 3) % 4, (c.dir + 1) % 4];
+  if (c.id === 'conveyorTri') return [(c.dir + 3) % 4, c.dir, (c.dir + 1) % 4];
+  return [c.dir];
+}
+// Arah keluar berikutnya menurut giliran (c.alt). Dipakai memilih tujuan
+// dorong dan arah animasi barang di render.
+function convNextOut(c) {
+  const outs = convOutDirs(c);
+  return outs[(c.alt || 0) % outs.length];
+}
+// Arah tarik barang dari mesin. Dual/Tri cuma menarik dari BELAKANG: kiri,
+// kanan, dan depan adalah mulut keluar, tidak boleh sekaligus jadi mulut
+// masuk. Conveyor lama tetap menarik dari belakang, kiri, lalu kanan.
+function convPullDirs(c) {
+  if (c.id === 'conveyorDual' || c.id === 'conveyorTri') return [(c.dir + 2) % 4];
+  return [(c.dir + 2) % 4, (c.dir + 3) % 4, (c.dir + 1) % 4];
+}
 // Depan bisa menerima barang ini? Syaratnya sama dengan cabang dorong:
 // conveyor kosong, mesin yang menerima barangnya, atau storage yang muat.
 function frontAccepts(gx, gy, dir, itemId) {
@@ -144,6 +166,26 @@ function frontAccepts(gx, gy, dir, itemId) {
   if (st && bufferTotal(st.items) < STORAGE_CAP[st.id]) return true;
   return false;
 }
+// Dorong barang ke SATU arah keluar. Satu tempat untuk aturan tujuan
+// (conveyor kosong / mesin yang menerima / storage yang muat).
+function tryDeliver(c, gx, gy, dir, itemId) {
+  const f = frontCell(gx, gy, dir);
+  const fk = key(f.gx, f.gy);
+  const nextConv = S.conveyors.get(fk);
+  // v36: dorong ke Sorter hanya kalau barangnya cocok dengan filter.
+  if (nextConv && !nextConv.item && (!nextConv.filter || nextConv.filter === itemId)) { nextConv.item = itemId; c.item = null; return true; }
+  const m = S.machines.get(fk);
+  if (m && machineAccepts(m, itemId)) {
+    m.input[itemId] = (m.input[itemId] || 0) + 1;
+    c.item = null; return true;
+  }
+  const st = S.storages.get(fk);
+  if (st && bufferTotal(st.items) < STORAGE_CAP[st.id]) {
+    st.items[itemId] = (st.items[itemId] || 0) + 1;
+    c.item = null; return true;
+  }
+  return false;
+}
 function updateConveyors(dt) {
   for (const [k, c] of S.conveyors) {
     const [gx, gy] = k.split(',').map(Number);
@@ -151,20 +193,15 @@ function updateConveyors(dt) {
     if (c.t < 1) continue;
     c.t = 0;
     if (c.item) {
-      const f = frontCell(gx, gy, c.dir);
-      const fk = key(f.gx, f.gy);
-      const nextConv = S.conveyors.get(fk);
-      // v36: dorong ke Sorter hanya kalau barangnya cocok dengan filter.
-      if (nextConv && !nextConv.item && (!nextConv.filter || nextConv.filter === c.item)) { nextConv.item = c.item; c.item = null; continue; }
-      const m = S.machines.get(fk);
-      if (m && machineAccepts(m, c.item)) {
-        m.input[c.item] = (m.input[c.item] || 0) + 1;
-        c.item = null; continue;
-      }
-      const st = S.storages.get(fk);
-      if (st && bufferTotal(st.items) < STORAGE_CAP[st.id]) {
-        st.items[c.item] = (st.items[c.item] || 0) + 1;
-        c.item = null; continue;
+      // v64: giliran keluar. Dual/Tri punya beberapa arah keluar; coba dari
+      // arah giliran sekarang, lanjut ke arah berikutnya kalau tujuan itu
+      // belum bisa menerima (jangan macet gara-gara satu cabang penuh).
+      // Giliran (c.alt) baru maju kalau barang BENAR-BENAR pindah.
+      const outs = convOutDirs(c);
+      for (let i = 0; i < outs.length; i++) {
+        if (!tryDeliver(c, gx, gy, outs[((c.alt || 0) + i) % outs.length], c.item)) continue;
+        if (outs.length > 1) c.alt = ((c.alt || 0) + 1) % outs.length;
+        break;
       }
     } else {
       // Tarik dari mesin di belakang, kiri, lalu kanan. Depan tidak:
@@ -173,11 +210,15 @@ function updateConveyors(dt) {
       // jadi sekali nyangkut dengan barang yang ditolak depannya,
       // rantainya mati selamanya. Barang yang belum bisa diantar
       // dibiarkan di output mesin sampai depan kosong (backpressure).
-      const pullDirs = [(c.dir + 2) % 4, (c.dir + 3) % 4, (c.dir + 1) % 4];
+      // v64: Dual/Tri cuma menarik dari belakang, dan "bisa diantar" dicek
+      // ke SEMUA arah keluarnya.
+      const pullDirs = convPullDirs(c);
+      const outs = convOutDirs(c);
       for (const d of pullDirs) {
         const m = S.machines.get(key(gx + DIRS[d].dx, gy + DIRS[d].dy));
         if (!m) continue;
-        const outId = Object.keys(m.output).find((id) => m.output[id] > 0 && (!c.filter || c.filter === id) && frontAccepts(gx, gy, c.dir, id));
+        const outId = Object.keys(m.output).find((id) => m.output[id] > 0 && (!c.filter || c.filter === id)
+          && outs.some((od) => frontAccepts(gx, gy, od, id)));
         if (!outId) continue;
         m.output[outId]--;
         if (m.output[outId] <= 0) delete m.output[outId];

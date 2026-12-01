@@ -8,7 +8,17 @@
 // v52: bangunan beli wagon KELUAR dari lahan (pindah ke kota) — jadi tidak
 // ada lagi objek tetap di lahan.
 function stampPlotColumns(g) {
-  // v56: tidak ada kolom lagi — lahan rumput semua.
+  // v64: petak keluar selatan (8, h-1) = JALAN + GERBANG (objek `gate`).
+  // Dulu cuma koordinat (rumput kosong), jadi pintu keluar lahan tidak
+  // kelihatan di layar. Petaknya selalu di tepi BAWAH di semua ukuran:
+  // ekspansi menambah baris di atas, tepi bawah tidak bergerak — lihat
+  // expandPlotGrid (01-core.js), yang menyalin grid lama lalu memanggil
+  // fungsi ini lagi supaya gerbang ikut ukuran baru.
+  const h = g.length;
+  if (!h || g[0].length <= 8) return;
+  const t = g[h - 1][8];
+  t.t = 'road'; t.obj = 'gate';
+  t.hp = 0; t.regrowIn = 0; t.stage = 0; t.growIn = 0;
 }
 function buildPlot() {
   const plot = makeGrid(PLOT_BASE_W, PLOT_BASE_H);

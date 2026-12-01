@@ -17,8 +17,14 @@ Object.assign(UI, {
     if (m) return this.renderMachineInspect(m, gx, gy, body);
     const c = S.conveyors.get(inspectKey);
     if (c) {
-      $('insp-name').textContent = c.id === 'conveyorTilt' ? 'Inclined Conveyor' : c.id === 'sorter' ? 'Sorter' : 'Conveyor';
-      body.appendChild(el('div', c.id === 'sorter' ? 'Hanya melewatkan 1 jenis barang (pilih di bawah).' : 'Mengalirkan item searah panah.', 'mp-desc'));
+      $('insp-name').textContent = c.id === 'conveyorTilt' ? 'Inclined Conveyor'
+        : c.id === 'sorter' ? 'Sorter'
+        : c.id === 'conveyorDual' ? 'Dual Conveyor'
+        : c.id === 'conveyorTri' ? 'Tri Conveyor' : 'Conveyor';
+      body.appendChild(el('div', c.id === 'sorter' ? 'Hanya melewatkan 1 jenis barang (pilih di bawah).'
+        : c.id === 'conveyorDual' ? 'Masuk dari belakang; keluar kiri + kanan bergantian, mulai dari kiri.'
+        : c.id === 'conveyorTri' ? 'Masuk dari belakang; keluar kiri + tengah + kanan bergantian, mulai dari kiri.'
+        : 'Mengalirkan item searah panah.', 'mp-desc'));
       // v36: warna conveyor (visual saja) — border tombol = warnanya.
       const colorRow = el('div', null, 'mp-recipes');
       for (const [cid, cname] of Object.entries(CONVEYOR_COLOR_NAMES)) {

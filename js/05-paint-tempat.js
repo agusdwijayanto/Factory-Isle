@@ -476,7 +476,11 @@ Object.assign(PAINTERS, {
     g.fillStyle = P_shade('#8A6B4C', 0.95);
     g.fillRect(cx - 20, gy - 38, 5, 38); g.fillRect(cx + 15, gy - 38, 5, 38);
     P_box(g, cx, gy - 30, 46, 6, '#B57A4E');
-    PAINTERS._paintSign(g, cx, gy - 30, 30, 11, 'TOWN', 8, '#FDF6E7', '#5A4432');
+    // v64: gerbang lahan keluar ke LEMBAH HIJAU, bukan ke kota. Papan selebar
+    // balok (46) supaya tulisan 6 aksara muat tanpa menyusut ke 6px —
+    // "LEMBAH HIJAU" (12 aksara) tidak muat: 59,1px di font 8, papan cuma
+    // 38px bersih. _paintSign tetap menyusutkan sendiri kalau perlu.
+    PAINTERS._paintSign(g, cx, gy - 30, 46, 11, 'LEMBAH', 9, '#FDF6E7', '#5A4432');
   },
 
   plotpad: (g, ox, oy) => {

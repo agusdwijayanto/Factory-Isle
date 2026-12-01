@@ -22,7 +22,7 @@ const Atlas = {
     this._ready = (async () => {
       let m = null;
       try {
-        const r = await fetch('assets/atlas-manifest.json?v=55');
+        const r = await fetch('assets/atlas-manifest.json?v=64');
         if (r.ok) m = await r.json();
       } catch (_) { /* file:// atau offline: pakai salinan darurat */ }
       this.manifest = m || MANIFEST_EMBEDDED;
@@ -84,6 +84,17 @@ const Atlas = {
     if (alpha !== 1) ctx.globalAlpha = 1;
   },
 
+  // v64: ubin berarah (conveyor Dual/Tri — selnya 4 baris, dir 0..3).
+  // Dipakai render untuk belt yang bentuknya beda per arah.
+  drawTileDir(ctx, name, x, y, scale, dir, alpha = 1) {
+    const r = this.rect(name, 0, dir || 0);
+    if (!r) return;
+    const w = r.sw * scale, h = r.sh * scale;
+    if (alpha !== 1) ctx.globalAlpha = alpha;
+    ctx.drawImage(this.canvas, r.sx, r.sy, r.sw, r.sh, x - w / 2, y - (r.cellH * scale) / 2, w, h);
+    if (alpha !== 1) ctx.globalAlpha = 1;
+  },
+
   // Ikon untuk panel DOM: potong SEL SAJA (tanpa bantalan luapan) dari
   // atlas ke canvas kecil. Pelukis ikon wajib muat di dalam selnya.
   iconCanvas(name, size = 28) {
@@ -102,7 +113,7 @@ const Atlas = {
 // Salinan darurat manifest, sama isinya dengan assets/atlas-manifest.json.
 const MANIFEST_EMBEDDED = {
   name: 'indotopia-tycoon-atlas-v1', atlasFile: 'atlas.png', source: 'procedural',
-  cell: 64, cols: 8, rows: 26, anchor: 'bottom-center',
+  cell: 64, cols: 8, rows: 30, anchor: 'bottom-center',
   sprites: {
     tree: { col: 0, row: 0, w: 1, h: 1 }, oreIron: { col: 1, row: 0, w: 1, h: 1 },
     oreCopper: { col: 2, row: 0, w: 1, h: 1 }, oreTin: { col: 3, row: 0, w: 1, h: 1 },
@@ -188,5 +199,9 @@ const MANIFEST_EMBEDDED = {
     wagonShop: { col: 0, row: 24, w: 2, h: 2 },
     // v52: gerbong penumpang lepas (lokomotif dan gerbong dipisah).
     trainCar: { col: 7, row: 22, w: 1, h: 1 },
+    // v64: conveyor Dual + Tri — 4 varian arah (frames: 1, dirs: 4 = 4 baris
+    // per sprite: baris 26..29). Baris 26-29 baru, kolom lain tetap kosong.
+    conveyorDual: { col: 0, row: 26, w: 1, h: 1, frames: 1, dirs: 4 },
+    conveyorTri: { col: 1, row: 26, w: 1, h: 1, frames: 1, dirs: 4 },
   },
 };

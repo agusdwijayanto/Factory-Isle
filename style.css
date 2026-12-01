@@ -297,6 +297,34 @@ position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
 #buildbar button:hover  { background: var(--bg-panel2); filter: brightness(1.1); }
 #buildbar button:active { filter: brightness(0.85); }
 
+/* --- Tombol taruh (X / putar / centang) --- */
+/* v64: #place-btns tidak punya aturan posisi sama sekali, jadi <div> ini
+   ikut aliran dokumen dan jatuh ke dasar halaman (di luar layar).
+   position: fixed — kiri/top diisi UI.positionPlaceButtons (13-ui-tick.js)
+   supaya klaster berputar-putar dekat bayangan petak. pointer-events mati
+   di wadah, hidup di tombolnya, agar canvas di belakang tetap bisa diseret. */
+#place-btns {
+  position: fixed;
+  left: 0; top: 0;
+  display: flex; gap: 8px;
+  z-index: 900;
+  pointer-events: none;
+}
+#place-btns button {
+  width: 44px; height: 44px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  font: 800 20px/1 'Nunito', sans-serif;
+  color: var(--text-main);
+  background: var(--bg-hud);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  pointer-events: auto;
+}
+#place-btns button:hover  { filter: brightness(1.15); }
+#place-btns button:active { filter: brightness(0.85); }
+
 /* =============================================
    SAVE SLOT
    ============================================= */
