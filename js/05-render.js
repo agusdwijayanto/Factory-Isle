@@ -110,6 +110,11 @@ function render() {
           const gs = isYoung ? growthScale(t) : 1;
           if (sprite === 'plotpad') {
             Atlas.drawTile(ctx, 'plotpad', x, y, z);
+          } else if (sprite === 'train') {
+            // v74: satu rangkaian nempel dari petak lokomotif.
+            P_trainSet(ctx, x, y + 6 * z, z);
+          } else if (sprite === 'trainCar') {
+            // gambarnya sudah menyatu di rangkaian lokomotif.
           } else {
             Atlas.draw(ctx, sprite, x, y + 6 * z, z * gs);
             // v48: hanya Mayor yang masih pakai label mengambang — toko dan

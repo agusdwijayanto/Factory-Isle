@@ -18,10 +18,10 @@ function buildHarbor() {
   terrain(harbor, rng(0, 9).map((gx) => [gx, 5]), 'road');
   // Rel terminus: mendatar baris 9 (barat ke Blok 8).
   railXAt(harbor, 9, 0, 9);
-  harbor[8][9].obj = 'station'; // (9,8), utara gerbong
+  harbor[8][9].obj = 'station'; // (9,8), utara lokomotif
   harbor[7][9].obj = 'conductor'; // (13,10), utara stasiun, petak kosong
-  harbor[9][8].obj = 'train'; // (8,9), lokomotif menghadap timur
-  harbor[9][9].obj = 'trainCar'; // (9,9), gerbong di timur lokomotif
+  harbor[9][9].obj = 'train'; // (9,9), lokomotif di ujung depan (v74)
+  harbor[9][8].obj = 'trainCar'; // (8,9), gerbong di belakang lokomotif
   for (const s of SHOP_SPOTS.filter((s) => s.map === 'harbor')) harbor[s.gy][s.gx].obj = 'shop_' + s.id;
   // Laut: tepi selatan + jalur timur + teluk tenggara.
   terrain(harbor, [...rng(0, MAP_W - 1).flatMap((gx) => [[gx, 18], [gx, 19]])], 'water');

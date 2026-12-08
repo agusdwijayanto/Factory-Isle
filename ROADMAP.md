@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v73.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v74.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -477,3 +477,9 @@ Tes: headless 9/9 (`node ~/workspace/tmp-tests/verify-v72.js`): kuda 0/1/2, leve
 - [x] Kereta ganti desain 2D datar uap klasik pilihan Agus (contoh HTML dirapikan dulu atas permintaannya): lokomotif hitam cerobong berasap, kubah + lampu emas, penangkap sapi + roda merah berbatang; gerbong maroon jendela krem bertuliskan TRADING CO. (`js/05-paint-tempat.js`.)
 
 Tes: headless 4/4 (`node ~/workspace/tmp-tests/verify-v73.js`): lokomotif gelap+merah+emas, gerbong maroon dominan, tidak luber sel, nol pageerror. Dump gambar dilihat sendiri. Versi aset: ?v=73.
+
+## Sudah live — v74 (8 Des 2026)
+
+- [x] Kereta digambar satu rangkaian nempel dari petak lokomotif (`P_trainSet` di `js/05-paint-tempat.js`, render khusus di `js/05-render.js`); petak gerbong tetap ada buat klik/penghalang. Pelabuhan dibalik: lokomotif (9,9) di ujung depan, gerbong (8,9) di belakang; stale check save lama di `js/12-simpan.js`.
+
+Tes: headless 7/7 (`node ~/workspace/tmp-tests/verify-v74.js`): rangkaian tanpa celah, posisi 3 map, save lama Pelabuhan ikut dibalik, nol pageerror. Dump rangkaian dilihat sendiri. Versi aset: ?v=74.

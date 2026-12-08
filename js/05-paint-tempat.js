@@ -1,6 +1,19 @@
 // Tempat di map: toko, gunung, stasiun, kereta, Mayor, gerbang,
 // kotak plot. v48: semua bangunan lewat P_box (3 tona dari satu warna),
 // alas batu, atap menjorok, papan nama krem, garis tepi coklat lembut.
+// v74: kereta digambar satu rangkaian nempel (gerbong kiri, lokomotif
+// kanan) dari petak lokomotif; petak gerbong tetap ada buat klik dan
+// penghalang, gambarnya saja yang menyatu. cx tengah lokomotif, gy tanah.
+function P_trainSet(g, cx, gy, s) {
+  g.save();
+  g.translate(cx, gy);
+  g.scale(s, s);
+  PAINTERS.trainCar(g, -88, -62, 64, {});
+  g.fillStyle = '#3A3D40';
+  g.fillRect(-30, -14, 10, 4);
+  PAINTERS.train(g, -28, -62, 64, {});
+  g.restore();
+}
 Object.assign(PAINTERS, {
   shop: (g, ox, oy) => PAINTERS.shop_exchange(g, ox, oy),
 

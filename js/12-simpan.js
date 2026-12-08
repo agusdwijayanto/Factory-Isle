@@ -225,6 +225,7 @@ function loadGame() {
     || S.maps.harbor.grid[6][9].obj === 'train'
     || S.maps.harbor.grid[6][17].obj === 'train'
     || S.maps.harbor.grid[7][9].obj !== 'conductor'
+    || S.maps.harbor.grid[9][9].obj !== 'train'
     || S.maps.harbor.grid[0][8].t === 'road');
   // v57: Gunung Es rombak total (rel mendatar baris 5, jalan baris 8 +
   // kolom 5) — simpan lama yang masih punya lokomotif (9,7) / jalan baris

@@ -552,6 +552,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v74', 'Kereta sekarang digambar satu rangkaian nempel, gerbong di kiri lokomotif di kanan. Di Pelabuhan posisi dibalik, lokomotif di ujung depan dan gerbong di belakangnya.'],
   ['v73', 'Kereta ganti desain 2D datar uap klasik: lokomotif hitam cerobong berasap, kubah dan lampu emas, penangkap sapi dan roda merah, gerbong maroon bertuliskan TRADING CO.'],
   ['v72', 'Tampilan wagon ikut level kapasitas: level 1 gerobak polos tanpa kanvas, level 2 kanvas kotak, level 3 kanvas beraksen lis merah, level 4 mewah lis dan bola emas. Kuda kedua digeser agak ke atas dengan warna cokelat dekat supaya kelihatan.'],
   ['v71', 'Wagon ganti desain 2D datar: kanvas kotak ujung agak bulat, badan kayu, roda jari-jari, dan kuda di depan yang jumlahnya ikut upgrade, belum beli kuda tampil tanpa kuda, beli satu tampil satu, beli dua tampil dua.'],
