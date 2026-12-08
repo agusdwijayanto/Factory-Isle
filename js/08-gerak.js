@@ -13,8 +13,8 @@ function blockedForWalk(gx, gy) {
   // Bangunan hanya ada di plot; di kota koordinat yang sama adalah rumput.
   if (S.map === 'plot' && (S.machines.has(k) || S.storages.has(k) || S.walls.has(k))) return true;
   const t = S.grid[gy][gx];
-  // v36: air bisa dilewati dengan berenang (lambat) — pulau palem di
-  // pelabuhan hanya dicapai lewat air. Jembatan tetap jalan tercepat.
+  // Air tidak bisa dilewati. Jembatan dan dermaga yang bisa diinjak.
+  if (t.t === 'water') return true;
   if (t.obj === 'mayor' || t.obj === 'conductor' || t.obj === 'train' || t.obj === 'station' || t.obj === 'mountain') return true;
   // v49: papan COMING SOON menutup jalan buntu timur/barat kota.
   if (t.obj === 'signClosed') return true;

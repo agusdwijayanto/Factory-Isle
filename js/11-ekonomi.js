@@ -15,16 +15,21 @@ function sellPrice(id) {
 const SELL_TIMER_SHOPS = ['exchange', 'harbor', 'desert', 'pirate'];
 const SELL_TIMER_MAX = 5;
 const SELL_TIMER_SECS = 180;
+const SELL_REFILL_SECS = 36; // kuota balik 1 tiap 36 detik, penuh 3 menit
 function sellTimerState(shopId, id) {
   if (!SELL_TIMER_SHOPS.includes(shopId)) return null;
   S.sellTimer = S.sellTimer || {};
   const k = shopId + ':' + id;
   const st = S.sellTimer[k];
-  if (!st || S.time >= st.until) {
-    if (st) delete S.sellTimer[k];
-    return { count: 0, left: SELL_TIMER_MAX, remain: 0 };
-  }
-  return { count: st.count, left: Math.max(0, SELL_TIMER_MAX - st.count), remain: Math.ceil(st.until - S.time) };
+  if (!st) return { count: 0, left: SELL_TIMER_MAX, remain: 0, frac: 1 };
+  // Save lama bentuk {count, until}: ubah jadi jadwal nambah satu-satu.
+  if (st.next === undefined) { st.next = st.until - SELL_TIMER_SECS + SELL_REFILL_SECS; delete st.until; }
+  st.count = Math.min(st.count, SELL_TIMER_MAX);
+  while (st.count > 0 && S.time >= st.next) { st.count--; st.next += SELL_REFILL_SECS; }
+  if (st.count <= 0) { delete S.sellTimer[k]; return { count: 0, left: SELL_TIMER_MAX, remain: 0, frac: 1 }; }
+  const left = SELL_TIMER_MAX - st.count;
+  const progress = 1 - Math.max(0, st.next - S.time) / SELL_REFILL_SECS;
+  return { count: st.count, left, remain: Math.ceil(st.next - S.time), frac: (left + progress) / SELL_TIMER_MAX };
 }
 function shopSellPrice(shopId, id) {
   const shop = SHOPS[shopId];
@@ -53,7 +58,8 @@ function sellItemAt(shopId, id, qty) {
   if (st) {
     const normal = Math.min(n, st.left);
     gain = normal * base + (n - normal) * Math.floor(base / 2);
-    S.sellTimer[shopId + ':' + id] = { count: st.count + n, until: S.time + SELL_TIMER_SECS };
+    const prev = S.sellTimer[shopId + ':' + id];
+    S.sellTimer[shopId + ':' + id] = { count: Math.min(SELL_TIMER_MAX, st.count + n), next: prev && prev.next ? prev.next : S.time + SELL_REFILL_SECS };
   } else {
     gain = base * n;
   }

@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v93.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v94.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -597,3 +597,9 @@ Versi aset: ?v=92.
 - [x] Rel pelabuhan balik, pasir pelabuhan lantai tidak bisa digali, rumah desa + sumur dikecilin, tulisan Book Factory Isle, Mode Admin klik kotak peta teleport.
 
 Versi aset: ?v=93.
+
+## Sudah live — v94 (9 Des 2026)
+
+- [x] Timer jual bar hijau di atas garis cokelat, tulisan sisa dihapus, kuota balik 1 tiap 36 detik penuh 3 menit. Air tidak bisa dilewati, Kapal Toko nempel dermaga, pulau palem hiasan.
+
+Versi aset: ?v=94.

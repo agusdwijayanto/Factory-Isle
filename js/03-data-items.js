@@ -166,7 +166,7 @@ const SHOP_SPOTS = [
   { map: 'town', gx: 16, gy: 12, id: 'textile' },
   { map: 'town', gx: 4, gy: 15, id: 'carpenter' },
   { map: 'town', gx: 12, gy: 16, id: 'supply' },
-  { map: 'harbor', gx: 10, gy: 18, id: 'pirate' }, // v52: kapal bajak laut di air dekat dermaga
+  { map: 'harbor', gx: 9, gy: 18, id: 'pirate' }, // v52: kapal bajak laut di air dekat dermaga
 ];
 
 // Pintu keluar antar map: injak petak (gx,gy) pindah ke map `to`, lahir di

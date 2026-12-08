@@ -164,8 +164,17 @@ Object.assign(UI, {
       const icon = iconEl(id);
       if (icon) left.appendChild(icon);
       const st = sellTimerState(shopId, id);
-      const note = st ? (st.left > 0 ? '  harga normal sisa ' + st.left : '  harga setengah, normal lagi ' + st.remain + ' dtk') : '';
-      left.appendChild(document.createTextNode(ITEMS[id].name + ' x' + invCount(id) + '  ($' + fmt(price) + ')' + note));
+      left.appendChild(document.createTextNode(ITEMS[id].name + ' x' + invCount(id) + '  ($' + fmt(price) + ')'));
+      if (st) {
+        // Bar hijau di atas garis cokelat: penuh = kuota 5 harga normal,
+        // tidak penuh = harga setengah sampai timer habis.
+        const pct = st.frac * 100;
+        const bar = el('div', null, 'timer-bar');
+        const fill = el('div', null, 'timer-fill');
+        fill.style.width = pct + '%';
+        bar.appendChild(fill);
+        left.appendChild(bar);
+      }
       row.appendChild(left);
       const btns = el('span', null, 'shop-btns');
       for (const n of [1, 10, Infinity]) {
