@@ -1,5 +1,8 @@
 // Mesin, conveyor, storage, dinding, peti. Pecahan 05-render.js (v16).
 // ---------- v64: conveyor baru (referensi: rangka kayu + belt kuning emas) ----------
+// v65: papan di atas belt dihapus (belt kosong), ujung belt dikasih garis
+// tebal: hijau = masuk (belakang), merah = keluar. Conveyor biasa ikut
+// punya 4 varian arah seperti Dual/Tri supaya garisnya ikut arah hadap.
 // Vektor satuan arah GRID (0..3, lihat DIRS) di proyeksikan ke layar iso:
 // 0 = +x kanan-bawah, 1 = +y kiri-bawah, 2 = -x kiri-atas, 3 = -y kanan-atas.
 const BELT_U = [[0.894, 0.447], [-0.894, 0.447], [-0.894, -0.447], [0.894, -0.447]];
@@ -15,13 +18,15 @@ function P_beltQuad(g, cx, cy, ax, ay, bx, by, fill, stroke) {
   g.fillStyle = fill; g.fill();
   if (stroke) { g.strokeStyle = stroke; g.lineWidth = 1; g.stroke(); }
 }
-// Satu petak conveyor: rangka kayu, belt kuning emas, garis chevron gelap,
-// papan kayu di atas belt. `armDirs` = arah grid yang dipakai petak ini
-// (kosong = petak lurus: belah ketupat penuh, netral arah). Semua koordinat
-// dijepit di dalam sel 64 (uji luber atlas: tidak boleh keluar sel).
-function P_beltTile(g, ox, oy, armDirs) {
+// Satu petak conveyor: rangka kayu, belt kuning emas kosong, garis chevron
+// gelap, garis ujung hijau (masuk) + merah (keluar). `armDirs` = arah grid
+// yang dipakai petak ini (kosong = petak lurus: belah ketupat penuh, `dir`
+// = arah hadapnya; lengan pertama armDirs selalu yang masuk). Semua
+// koordinat dijepit di dalam sel 64 (uji luber atlas: tidak boleh keluar).
+function P_beltTile(g, ox, oy, armDirs, dir) {
   const cx = ox + 32, cy = oy + 32;
   const wood = '#8A6B4C', woodDark = '#5F3D22', gold = '#D3A64B', goldHi = '#E0B45C', ink = '#4E4234';
+  const greenIn = '#2FBF4A', redOut = '#E23B3B';
   const A = BELT_U[0], Bv = BELT_U[3];
   if (!armDirs.length) {
     // Setengah-lebar belah ketupat = 0.894 * s (s = pengali BELT_U). Petak
@@ -31,8 +36,8 @@ function P_beltTile(g, ox, oy, armDirs) {
     P_beltQuad(g, cx, cy, A[0] * 31, A[1] * 31, Bv[0] * 31, Bv[1] * 31, wood);
     P_beltQuad(g, cx, cy, A[0] * 26.5, A[1] * 26.5, Bv[0] * 26.5, Bv[1] * 26.5, gold);
     P_beltQuad(g, cx, cy, A[0] * 21, A[1] * 21, Bv[0] * 21, Bv[1] * 21, goldHi);
-    // chevron: garis silang dua arah supaya petak lurus tetap netral arah
-    // (petak ini dipakai untuk keempat arah; arah alir ditandai overlay).
+    // chevron: garis silang dua arah sebagai tekstur belt (arah alir
+    // ditandai garis ujung di bawah + overlay chevron bergerak).
     g.strokeStyle = ink; g.lineWidth = 1.2;
     for (const o of [-9, 0, 9]) {
       g.beginPath();
@@ -44,30 +49,58 @@ function P_beltTile(g, ox, oy, armDirs) {
       g.lineTo(cx + Bv[0] * o + A[0] * 5, cy + Bv[1] * o + A[1] * 5);
       g.stroke();
     }
+    // v65: garis tebal di ujung belt — hijau di belakang (masuk), merah di
+    // depan (keluar), selebar belt. Titik tengah sisi emas ada di jarak
+    // ~13.2 dari pusat, jadi garis di 10.5 tebal 7 menempel ke ujung.
+    const d = dir || 0;
+    const u = BELT_U[d], v = BELT_U[(d + 1) % 4];
+    P_beltQuad(g, cx - u[0] * 10.5, cy - u[1] * 10.5, u[0] * 7, u[1] * 7, v[0] * 22, v[1] * 22, greenIn);
+    P_beltQuad(g, cx + u[0] * 10.5, cy + u[1] * 10.5, u[0] * 7, u[1] * 7, v[0] * 22, v[1] * 22, redOut);
   } else {
-    // petak cabang (Dual/Tri): lengan belt per arah + pelat sambungan pusat
-    for (const k of armDirs) {
+    // petak cabang (Dual/Tri): lengan belt per arah + pelat sambungan pusat.
+    // Chevron lengan menunjuk arah alirnya: lengan masuk (pertama) ke pusat,
+    // lengan keluar menjauhi pusat.
+    armDirs.forEach((k, i) => {
       const [ux, uy] = BELT_U[k];
       const [vx, vy] = BELT_U[(k + 1) % 4];
       const mx = cx + ux * 14, my = cy + uy * 14;
       P_beltQuad(g, mx, my, ux * 26, uy * 26, vx * 12, vy * 12, woodDark, 'rgba(0,0,0,0.25)');
       P_beltQuad(g, mx, my, ux * 22, uy * 22, vx * 8, vy * 8, gold);
+      const sgn = i === 0 ? -1 : 1;
       g.strokeStyle = ink; g.lineWidth = 1.2;
       for (const o of [-7, 2]) {
         g.beginPath();
         g.moveTo(mx + ux * o - vx * 4, my + uy * o - vy * 4);
-        g.lineTo(mx + ux * (o + 6), my + uy * (o + 6));
+        g.lineTo(mx + ux * (o + 6 * sgn), my + uy * (o + 6 * sgn));
         g.lineTo(mx + ux * o + vx * 4, my + uy * o + vy * 4);
         g.stroke();
       }
+    });
+    // Pelat pusat dikecilkan di v65 (dulu 34/24): pelat lama menutup lengan
+    // sampai ujungnya, jadi garis ujung kelihatan melayang lepas dari belt.
+    P_beltQuad(g, cx, cy, A[0] * 26, A[1] * 26, Bv[0] * 26, Bv[1] * 26, wood, 'rgba(0,0,0,0.25)');
+    P_beltQuad(g, cx, cy, A[0] * 19, A[1] * 19, Bv[0] * 19, Bv[1] * 19, goldHi);
+    g.strokeStyle = ink; g.lineWidth = 1.2;
+    for (const o of [-5, 0, 5]) {
+      g.beginPath();
+      g.moveTo(cx + A[0] * o - Bv[0] * 3.5, cy + A[1] * o - Bv[1] * 3.5);
+      g.lineTo(cx + A[0] * o + Bv[0] * 3.5, cy + A[1] * o + Bv[1] * 3.5);
+      g.stroke();
+      g.beginPath();
+      g.moveTo(cx + Bv[0] * o - A[0] * 3.5, cy + Bv[1] * o - A[1] * 3.5);
+      g.lineTo(cx + Bv[0] * o + A[0] * 3.5, cy + Bv[1] * o + A[1] * 3.5);
+      g.stroke();
     }
-    P_beltQuad(g, cx, cy, A[0] * 34, A[1] * 34, Bv[0] * 34, Bv[1] * 34, wood, 'rgba(0,0,0,0.25)');
-    P_beltQuad(g, cx, cy, A[0] * 24, A[1] * 24, Bv[0] * 24, Bv[1] * 24, goldHi);
+    // v65: garis tebal di ujung tiap lengan — lengan pertama (belakang)
+    // hijau masuk, lengan lain merah keluar. Digambar sesudah pelat pusat
+    // supaya tidak ketutup. Ujung lengan emas ada di jarak 25 dari pusat,
+    // garis di 21.5 tebal 7 menutup ujungnya, lebar 11 di dalam rangka 12.
+    armDirs.forEach((k, i) => {
+      const [ux, uy] = BELT_U[k];
+      const [vx, vy] = BELT_U[(k + 1) % 4];
+      P_beltQuad(g, cx + ux * 21.5, cy + uy * 21.5, ux * 7, uy * 7, vx * 11, vy * 11, i === 0 ? greenIn : redOut);
+    });
   }
-  // papan kayu lepas di atas belt (referensi: papan miring di atas belt)
-  const px = cx - 3, py = cy - 5;
-  P_beltQuad(g, px, py + 3, A[0] * 21, A[1] * 21, Bv[0] * 12, Bv[1] * 12, '#8A6B4C');
-  P_beltQuad(g, px, py, A[0] * 21, A[1] * 21, Bv[0] * 12, Bv[1] * 12, '#C99A63', 'rgba(0,0,0,0.3)');
 }
 Object.assign(PAINTERS, {
   sawhorse: (g, ox, oy) => {
@@ -138,7 +171,9 @@ Object.assign(PAINTERS, {
     g.fillStyle = '#7a5230'; g.fillRect(cx - 12, gy - 6, 24, 6);
     g.fillStyle = '#c9a86a'; g.beginPath(); g.arc(cx + 12, gy - 3, 3, 0, 6.29); g.fill();
   },
-  conveyor: (g, ox, oy) => P_beltTile(g, ox, oy, []),
+  // v65: conveyor biasa ikut 4 varian arah (dirs: 4) supaya garis hijau
+  // masuk + merah keluar ikut arah hadap, sama seperti Dual/Tri.
+  conveyor: (g, ox, oy, cell, opts) => P_beltTile(g, ox, oy, [], (opts && opts.dir) || 0),
   conveyorTilt: (g, ox, oy) => {
     const cx = ox + 32, cy = oy + 32;
     g.beginPath();

@@ -93,9 +93,11 @@
       "w": 1
     },
     "conveyor": {
-      "col": 6,
+      "col": 2,
+      "dirs": 4,
+      "frames": 1,
       "h": 1,
-      "row": 1,
+      "row": 26,
       "w": 1
     },
     "conveyorDual": {

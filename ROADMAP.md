@@ -411,8 +411,14 @@ Tes: headless 313/313 (`node ~/workspace/indotopia-cek-v49.js`, mencakup v49-v52
 
 Tes: headless 40/40 (`node ~/workspace/factory-isle-cek-v64.js`). Browser (Chromium, cache dimatikan, `?v=64`): gerbang di (8,11) = `road`/`gate`, jalan kaki dari titik lahir menembus gerbang -> pindah ke `meadow_e` di (10,5 dtk), warna piksel petak gerbang [171,144,94] (cokelat jalan + bayangan gerbang) bukan hijau rumput [166-196, 207-232, 98-140]; `#place-btns` `position: fixed`, rect 148x44 di (584,195) = 40px kanan + 22px dari pusat bayangan, tombol 44x44 `display: flex`; pasang Dual + Tri lewat alur UI: uang 5.000 -> 4.650 (=$150+$200), id `conveyorDual`/`conveyorTri` benar; lengan sprite: Dual tiap arah kurang tepat 1 sisi (d0 sisi 0, d1 sisi 1, d2 sisi 2, d3 sisi 3), Tri 4 sisi di semua arah; uji luber 149 sprite; migrasi simpan gaya v63 (lahan 18x13, gerbang masih rumput): uang 1.234, tas Log 7, mesin (3,3), conveyor merah, ekspansi 1 semuanya tetap, gerbang muncul di (8,12); muat ulang kedua TIDAK membangun ulang lahan (penanda (2,2) tetap); nol error konsol. Versi aset: ?v=64.
 
+## Sudah live — v65 (8 Des 2026)
+
+- [x] Conveyor: papan kayu di atas belt dihapus, belt sekarang kosong. Ujung belt dikasih garis tebal supaya arahnya kebaca: hijau = masuk (belakang), merah = keluar. Conveyor biasa belakang hijau depan merah; Dual belakang hijau, kiri + kanan merah; Tri belakang hijau, kiri + tengah + kanan merah. Conveyor biasa sekarang punya 4 varian gambar arah (dirs: 4, pindah ke atlas col 2 baris 26-29) supaya garisnya ikut arah hadap. Pelat pusat Dual/Tri dikecilkan (34/24 jadi 26/19) supaya lengan dan garis ujungnya kelihatan nyambung ke belt (pelat lama menutup lengan sampai ujung, garisnya kelihatan melayang), chevron lengan masuk dibalik menunjuk ke pusat. (`js/05-paint-mesin.js`, `js/04-atlas.js`, `assets/atlas-manifest.json`, `js/03-data-items.js`, `index.html`.)
+
+Tes: headless 57/57 (`node ~/workspace/tmp-tests/verify-v65.js`): manifest json = embedded = termuat; 12 varian sprite (biasa/Dual/Tri x 4 arah) piksel ujung masuk hijau, ujung keluar merah, warna papan nol, luas garis cukup; bbox lukisan langsung di dalam sel 64 (nol luber); giliran Dual 3/3, Tri 2/2/2; harga 100/150/200; menu lengkap; CHANGELOG teratas v65; nol error konsol game. Screenshot dunia + dump sel atlas dilihat sendiri. Versi aset: ?v=65.
+
 - Rantai tekstil + Bronze Cannon, quest/trust NPC, Fuel meter terpisah, irigasi, bangunan logika, multi-save
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v64.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v65.
