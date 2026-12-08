@@ -317,75 +317,79 @@ Object.assign(PAINTERS, {
     g.fillRect(cx + 7, gy - 6, 2, 4); g.fillRect(cx + 13, gy - 6, 2, 4);
   },
 
-  // v51: kereta digambar ulang gaya isometrik cozy ikut referensi game asli.
-  // v52: lokomotif dan gerbong DIPISAH (masing-masing 1 petak di rel) dan
-  // semua tulisan dihapus — tidak ada lagi "TRADING CO." maupun "130".
-  // menghadap kanan (+x = layar kanan); gerbong duduk di petak selatan.
+  // v73: kereta 2D datar pilihan Agus (uap klasik + gerbong maroon),
+  // sekeluarga wagon. Lokomotif dan gerbong masing-masing 1 petak,
+  // menghadap kanan.
   train: (g, ox, oy) => {
     const cx = ox + 32, gy = oy + 62;
-    P_shadow(g, cx, gy + 2, 20);
-    g.fillStyle = '#33333A'; g.fillRect(cx - 16, gy - 7, 32, 3); // papan lari
-    // boiler (kapsul biru batu tulis, punggung lebih terang)
-    g.beginPath();
-    g.moveTo(cx - 6, gy - 17); g.lineTo(cx + 11, gy - 17);
-    g.quadraticCurveTo(cx + 16, gy - 17, cx + 16, gy - 11.5);
-    g.quadraticCurveTo(cx + 16, gy - 6, cx + 11, gy - 6);
-    g.lineTo(cx - 6, gy - 6); g.closePath();
-    g.fillStyle = '#7C9CB8'; g.fill();
-    g.strokeStyle = P_OL; g.lineWidth = 1; g.stroke();
-    g.fillStyle = '#9AB8D0'; g.fillRect(cx - 4, gy - 17, 14, 3); // kilau atas
-    g.fillStyle = '#2E3038'; // smokebox depan
-    g.beginPath(); g.ellipse(cx + 16, gy - 11.5, 2.6, 5.5, 0, 0, 6.29); g.fill();
-    // cerobong hitam + mulut + pita kuningan
-    g.fillStyle = '#2E3038'; g.fillRect(cx + 2, gy - 29, 6, 12);
-    g.fillRect(cx + 0.5, gy - 32, 9, 3);
-    g.fillStyle = '#D8A94A'; g.fillRect(cx + 2, gy - 26, 6, 2);
+    P_shadow(g, cx, gy + 1, 22);
     // asap
-    g.fillStyle = 'rgba(255,255,255,0.7)';
-    g.beginPath(); g.arc(cx + 5, gy - 35, 3.5, 0, 6.29); g.fill();
-    g.beginPath(); g.arc(cx + 9, gy - 41, 4.5, 0, 6.29); g.fill();
-    g.beginPath(); g.arc(cx + 13, gy - 46, 3, 0, 6.29); g.fill();
-    // kabin biru tua + atap navy + jendela + lis kuningan
-    P_box(g, cx - 11, gy - 2, 15, 15, '#6E8AA6', { top: P_shade('#6E8AA6', 1.12), left: P_shade('#6E8AA6', 0.92), right: P_shade('#6E8AA6', 0.78) });
-    P_box(g, cx - 11, gy - 17, 17, 4, '#3A4050', { top: P_shade('#3A4050', 1.25) });
-    g.fillStyle = '#4A5A6A'; g.fillRect(cx - 16, gy - 13, 5, 5); // jendela kabin
-    g.fillStyle = '#D8A94A'; g.fillRect(cx - 18, gy - 6, 15, 1.5); // lis kuningan
-    // cowcatcher
-    g.fillStyle = '#2E3038';
-    g.beginPath(); g.moveTo(cx + 14, gy - 3); g.lineTo(cx + 22, gy - 3); g.lineTo(cx + 22, gy - 9); g.closePath(); g.fill();
-    g.strokeStyle = '#6A6E76'; g.lineWidth = 1;
-    g.beginPath(); g.moveTo(cx + 16, gy - 3); g.lineTo(cx + 20, gy - 8); g.stroke();
-    // roda (pelek terang)
-    for (const rx of [cx - 8, cx + 2]) {
-      g.fillStyle = '#33333A'; g.beginPath(); g.arc(rx, gy - 1.5, 4.4, 0, 6.29); g.fill();
-      g.strokeStyle = '#8A8F98'; g.lineWidth = 1; g.stroke();
-      g.fillStyle = '#8A8F98'; g.beginPath(); g.arc(rx, gy - 1.5, 1.4, 0, 6.29); g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.85)';
+    g.beginPath(); g.arc(cx + 17, gy - 50, 5, 0, 6.29); g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.65)';
+    g.beginPath(); g.arc(cx + 24, gy - 54, 6, 0, 6.29); g.fill();
+    // boiler
+    g.fillStyle = '#2E3138'; g.strokeStyle = '#14161A'; g.lineWidth = 1.6;
+    g.beginPath(); g.roundRect(cx - 8, gy - 26, 34, 15, 5); g.fill(); g.stroke();
+    g.fillStyle = '#3F434B'; g.fillRect(cx - 8, gy - 26, 34, 4);
+    // kabin
+    g.fillStyle = '#3A3D40';
+    g.beginPath(); g.roundRect(cx - 28, gy - 42, 22, 31, 3); g.fill(); g.stroke();
+    g.fillStyle = '#14161A'; g.fillRect(cx - 30, gy - 46, 26, 5);
+    g.fillStyle = '#F2D492'; g.fillRect(cx - 22, gy - 37, 10, 9);
+    g.strokeStyle = '#14161A'; g.lineWidth = 1.2; g.strokeRect(cx - 22, gy - 37, 10, 9);
+    // kubah emas + cerobong
+    g.fillStyle = '#D3A64B'; g.strokeStyle = '#8A6B2A'; g.lineWidth = 1.2;
+    g.beginPath(); g.arc(cx + 4, gy - 26, 6, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#2E3138'; g.strokeStyle = '#14161A'; g.lineWidth = 1.4;
+    g.fillRect(cx + 15, gy - 42, 7, 17); g.strokeRect(cx + 15, gy - 42, 7, 17);
+    g.fillStyle = '#14161A';
+    g.beginPath();
+    g.moveTo(cx + 12, gy - 42); g.lineTo(cx + 25, gy - 42); g.lineTo(cx + 23, gy - 47); g.lineTo(cx + 14, gy - 47);
+    g.closePath(); g.fill();
+    // lampu depan + penangkap sapi
+    g.fillStyle = '#D3A64B'; g.strokeStyle = '#8A6B2A';
+    g.beginPath(); g.arc(cx + 27, gy - 20, 3.6, 0, 6.29); g.fill(); g.stroke();
+    g.fillStyle = '#FFF3C4';
+    g.beginPath(); g.arc(cx + 27, gy - 20, 1.6, 0, 6.29); g.fill();
+    g.fillStyle = '#8A2F2F'; g.strokeStyle = '#5A1F1F'; g.lineWidth = 1.4;
+    g.beginPath();
+    g.moveTo(cx + 23, gy - 12); g.lineTo(cx + 31, gy - 1); g.lineTo(cx + 17, gy - 1);
+    g.closePath(); g.fill(); g.stroke();
+    // roda besar merah + batang
+    for (const rx of [cx - 18, cx + 2]) {
+      g.fillStyle = '#8A2F2F'; g.strokeStyle = '#5A1F1F'; g.lineWidth = 1.6;
+      g.beginPath(); g.arc(rx, gy - 7, 7.5, 0, 6.29); g.fill(); g.stroke();
+    }
+    g.fillStyle = '#8A2F2F'; g.strokeStyle = '#5A1F1F';
+    g.beginPath(); g.arc(cx + 18, gy - 5, 5.5, 0, 6.29); g.fill(); g.stroke();
+    g.strokeStyle = '#D9B078'; g.lineWidth = 2.2; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(cx - 18, gy - 7); g.lineTo(cx + 2, gy - 7); g.lineTo(cx + 18, gy - 5); g.stroke();
+    g.fillStyle = '#D9B078';
+    for (const rx of [cx - 18, cx + 2, cx + 18]) {
+      g.beginPath(); g.arc(rx, rx === cx + 18 ? gy - 5 : gy - 7, 2, 0, 6.29); g.fill();
     }
   },
 
-  // v52: gerbong penumpang lepas (1 petak) — digambar di petak rel selatan
-  // lokomotif. Badan krem, pita merah-oranye, strip jendela gelap, atap kubah
-  // ber ventilasi, rangka + roda kecil. Tanpa tulisan.
+  // v73: gerbong maroon 2D datar, tulisan TRADING CO.
   trainCar: (g, ox, oy) => {
     const cx = ox + 32, gy = oy + 62;
-    P_shadow(g, cx, gy + 2, 20);
-    P_box(g, cx, gy - 2, 34, 15, '#E8DCC8', { top: P_shade('#E8DCC8', 1.10), left: P_shade('#E8DCC8', 0.94), right: P_shade('#E8DCC8', 0.80) });
-    g.fillStyle = '#C1502E'; g.fillRect(cx - 16, gy - 8, 32, 4);   // pita merah-oranye
-    g.fillStyle = '#4A4A52'; g.fillRect(cx - 15, gy - 17, 30, 5);  // strip jendela
-    g.fillStyle = 'rgba(255,255,255,0.35)';
-    for (let i = 0; i < 5; i++) g.fillRect(cx - 13 + i * 6, gy - 17, 3, 5); // kaca
-    // atap kubah gelap + dua ventilasi
-    g.beginPath(); g.moveTo(cx - 17, gy - 18); g.quadraticCurveTo(cx, gy - 26, cx + 17, gy - 18); g.closePath();
-    g.fillStyle = '#6B6156'; g.fill();
-    g.strokeStyle = P_OL; g.lineWidth = 1; g.stroke();
-    g.fillStyle = '#5A5148';
-    g.beginPath(); g.arc(cx - 8, gy - 22, 2.2, 0, 6.29); g.fill();
-    g.beginPath(); g.arc(cx + 8, gy - 22, 2.2, 0, 6.29); g.fill();
-    // rangka + roda
-    g.fillStyle = '#33333A'; g.fillRect(cx - 17, gy - 6, 34, 2.5);
-    for (const rx of [cx - 12, cx + 4]) {
-      g.fillStyle = '#33333A'; g.beginPath(); g.arc(rx, gy - 1.5, 3.2, 0, 6.29); g.fill();
-      g.strokeStyle = '#8A8F98'; g.lineWidth = 1; g.stroke();
+    P_shadow(g, cx, gy + 1, 22);
+    g.fillStyle = '#6E2B2B'; g.strokeStyle = '#3A1A1A'; g.lineWidth = 1.6;
+    g.beginPath(); g.roundRect(cx - 27, gy - 34, 54, 24, 3); g.fill(); g.stroke();
+    g.fillStyle = '#3A3D40'; g.fillRect(cx - 29, gy - 38, 58, 5);
+    g.fillStyle = '#F2D492'; g.strokeStyle = '#3A1A1A'; g.lineWidth = 1.2;
+    for (const wx of [cx - 21, cx - 6, cx + 9]) {
+      g.fillRect(wx, gy - 29, 11, 10); g.strokeRect(wx, gy - 29, 11, 10);
+    }
+    g.fillStyle = '#D3A64B'; g.fillRect(cx - 27, gy - 14, 54, 2.5);
+    g.fillStyle = '#F2D492'; g.font = '800 6.5px system-ui, sans-serif'; g.textAlign = 'center';
+    g.fillText('TRADING CO', cx, gy - 15.5);
+    for (const rx of [cx - 16, cx + 14]) {
+      g.fillStyle = '#2E3138'; g.strokeStyle = '#14161A'; g.lineWidth = 1.4;
+      g.beginPath(); g.arc(rx, gy - 5, 5.5, 0, 6.29); g.fill(); g.stroke();
+      g.fillStyle = '#D9B078';
+      g.beginPath(); g.arc(rx, gy - 5, 1.8, 0, 6.29); g.fill();
     }
   },
 

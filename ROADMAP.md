@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v72.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v73.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -471,3 +471,9 @@ Tes: headless 5/5 (`node ~/workspace/tmp-tests/verify-v71.js`): 0 kuda kanvas+ba
 - [x] Tampilan wagon ikut level kapasitas: level 1 gerobak polos bak terbuka berisi karung, level 2 kanvas kotak, level 3 kanvas beraksen lis merah, level 4 mewah lis + bola emas dan badan cokelat tua. Kuda kedua digeser agak ke atas, warna cokelat dekat kuda pertama, supaya kelihatan. (`js/05-paint-node.js`, `js/05-render.js`.)
 
 Tes: headless 9/9 (`node ~/workspace/tmp-tests/verify-v72.js`): kuda 0/1/2, level 1 tanpa kanvas, level 2 kanvas polos, level 3 lis merah, level 4 emas, nol pageerror. Dump gambar 4 level dilihat sendiri. Versi aset: ?v=72.
+
+## Sudah live — v73 (8 Des 2026)
+
+- [x] Kereta ganti desain 2D datar uap klasik pilihan Agus (contoh HTML dirapikan dulu atas permintaannya): lokomotif hitam cerobong berasap, kubah + lampu emas, penangkap sapi + roda merah berbatang; gerbong maroon jendela krem bertuliskan TRADING CO. (`js/05-paint-tempat.js`.)
+
+Tes: headless 4/4 (`node ~/workspace/tmp-tests/verify-v73.js`): lokomotif gelap+merah+emas, gerbong maroon dominan, tidak luber sel, nol pageerror. Dump gambar dilihat sendiri. Versi aset: ?v=73.
