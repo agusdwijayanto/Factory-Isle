@@ -156,7 +156,17 @@ function render() {
         // v41: gambar sprite toko itu sendiri (shop_carpenter, shop_blacksmith, ...),
         // bukan lagi 'shop' generik — v40 bikin gambarnya tapi render masih pakai yang lama.
         // v48: label teks mengambang dihapus; nama toko ada di papan sprite.
-        Atlas.draw(ctx, t.obj === 'shop_pirate' ? 'ship' : t.obj, x, y + 6 * z, z);
+        // v87: posko, pedagang emas, Exchange digambar langsung, tidak
+        // lewat atlas, jadi tidak ada kotak gambar yang bisa nabrak.
+        if (t.obj === 'shop_exchange' || t.obj === 'shop_posko' || t.obj === 'shop_gold') {
+          ctx.save();
+          ctx.translate(x, y + 6 * z);
+          ctx.scale(z, z);
+          PAINTERS[t.obj](ctx, -64, -110);
+          ctx.restore();
+        } else {
+          Atlas.draw(ctx, t.obj === 'shop_pirate' ? 'ship' : t.obj, x, y + 6 * z, z);
+        }
       }
       const m = onPlot ? S.machines.get(key(gx, gy)) : null;
       if (m) {

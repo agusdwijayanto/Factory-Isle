@@ -182,7 +182,7 @@ const MANIFEST_EMBEDDED = {
     shop_blacksmith: { col: 2, row: 18, w: 2, h: 2 },
     shop_toolshop: { col: 4, row: 18, w: 2, h: 2 },
     shop_textile: { col: 6, row: 18, w: 2, h: 2 },
-    shop_saloon: { col: 0, row: 20, w: 2, h: 2 }, shop_exchange: { col: 4, row: 24, w: 2, h: 2 }, shop_posko: { col: 0, row: 27, w: 2, h: 2 }, shop_gold: { col: 2, row: 27, w: 2, h: 2 },
+    shop_saloon: { col: 0, row: 20, w: 2, h: 2 },
     shop_supply: { col: 2, row: 20, w: 2, h: 2 },
     shop_desert: { col: 4, row: 20, w: 2, h: 2 },
     shop_harbor: { col: 6, row: 20, w: 2, h: 2 },

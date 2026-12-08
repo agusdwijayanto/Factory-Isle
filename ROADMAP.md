@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v86.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v87.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -555,3 +555,9 @@ Tes: headless 5/5 (`node ~/workspace/tmp-tests/verify-v85.js`). Versi aset: ?v=8
 - [x] Sel atlas shop_exchange tumpang tindih shop_desert diperbaiki, bangunan kepotong hilang. Posko Hutan pondok kayu Padang Ilalang (17,7) beli Bibit $10, Log $10, Kapas $30. Pedagang Emas wagon merah Belantara Sunyi (14,7) jual beli Gold Ore/Ingot/Plate harga papan.
 
 Tes: headless 9/9 (`node ~/workspace/tmp-tests/verify-v86.js`). Versi aset: ?v=86.
+
+## Sudah live — v87 (9 Des 2026)
+
+- [x] Posko Hutan, Pedagang Emas, Exchange digambar langsung tanpa atlas (painter di js/05-paint-tempat.js, render cabang khusus js/05-render.js). Sel atlas ketiganya dihapus dari kedua manifest. Audit overlap atlas termasuk frames/dirs = 0. Screenshot tiga bangunan dilihat Muse, bersih.
+
+Tes: `node ~/workspace/tmp-tests/shot-v87.js`. Versi aset: ?v=87.

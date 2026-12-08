@@ -570,6 +570,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v87', 'Posko Hutan, Pedagang Emas, dan Exchange digambar langsung tanpa atlas, gambar kepotong dan nyasar hilang.'],
   ['v86', 'Bangunan kepotong di atas pedagang Exchange diperbaiki. Posko Hutan di Padang Ilalang (17, 7) jual Bibit, Log, Kapas. Pedagang Emas wagon merah di Belantara Sunyi (14, 7).'],
   ['v85', 'Pedagang Exchange diperkecil seukuran wagon pemain. Efek makanan tampil ikon saja di bawah uang, angka sisa waktu di atas ikon.'],
   ['v84', 'SALOON khusus makan: Kopi, Roti Daging, Sup Panas, Steak dengan efek jalan dan kerja cepat. Exchange jadi pedagang keliling 2D tenda garis merah di Lembah Hijau (14, 4). Panel semua toko jadi tab Jual dan Beli.'],
