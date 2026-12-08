@@ -112,12 +112,17 @@ section.panel, .panel {
 
 /* panel-head: judul kiri, tombol X kanan, satu baris */
 .panel-head {
+  position: sticky; top: -16px; z-index: 2;
+  background: var(--bg-panel);
+  padding-top: 16px; margin-top: -16px;
   display: flex; align-items: center; justify-content: space-between;
   gap: 8px;
   border-bottom: 1px solid var(--border);
   padding-bottom: 10px; margin-bottom: 14px;
 }
 
+.shop-tabs { position: sticky; top: 42px; z-index: 2; background: var(--bg-panel); padding: 6px 0; }
+.shop-search { position: sticky; top: 92px; z-index: 2; }
 .panel-title {
   font-size: 15px; font-weight: 800;
   color: var(--accent2);

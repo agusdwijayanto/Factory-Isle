@@ -64,6 +64,8 @@ cv.addEventListener('wheel', (e) => {
 }, { passive: false });
 
 function handleTap(sx, sy) {
+  // Panel lagi kebuka, klik di luar panel nutup panel saja.
+  if (document.querySelector('.panel:not(.hidden)')) { UI.closeAll(); return; }
   const g = screenToGrid(sx, sy, S.cam);
   if (!inGrid(g.gx, g.gy)) { UI.closeAll(); return; }
   // Saat menaruh, ketuk cuma memilih petak bayangan; centang baru taro.

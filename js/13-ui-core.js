@@ -114,7 +114,7 @@ if (btnBuild) btnBuild.classList.toggle('hidden', S.map !== 'plot');
     const panels = [
       'build-menu', 'inspect-panel', 'storage-panel', 'shop-panel', 'tas-panel',
       'burger-menu', 'admin-panel', 'settings-panel', 'help-panel', 
-      'mayor-panel', 'train-panel', 'plot-panel', 'badge-panel', 'book-panel'
+      'mayor-panel', 'train-panel', 'plot-panel', 'badge-panel', 'book-panel', 'map-panel', 'save-panel'
     ];
     panels.forEach((p) => {
       const el = $(p);
@@ -137,7 +137,7 @@ if (btnBuild) btnBuild.classList.toggle('hidden', S.map !== 'plot');
     const panels = [
       'build-menu', 'inspect-panel', 'storage-panel', 'shop-panel', 'tas-panel',
       'burger-menu', 'admin-panel', 'settings-panel', 'help-panel', 
-      'mayor-panel', 'train-panel', 'plot-panel', 'badge-panel', 'book-panel'
+      'mayor-panel', 'train-panel', 'plot-panel', 'badge-panel', 'book-panel', 'map-panel', 'save-panel'
     ];
     panels.forEach((id) => this.closePanel(id));
     S.selected = null; 

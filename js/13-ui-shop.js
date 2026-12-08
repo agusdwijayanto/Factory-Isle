@@ -41,6 +41,7 @@ Object.assign(UI, {
       const search = document.createElement('input');
       search.type = 'search';
       search.placeholder = 'Cari barang...';
+      search.className = 'shop-search';
       search.value = this.adminQuery || '';
       search.style.cssText = 'width:100%;padding:8px;margin:6px 0;border-radius:8px;box-sizing:border-box';
       search.addEventListener('input', () => {
@@ -102,6 +103,7 @@ Object.assign(UI, {
       const search = document.createElement('input');
       search.type = 'search';
       search.placeholder = 'Cari barang...';
+      search.className = 'shop-search';
       search.style.cssText = 'width:100%;padding:8px;margin:6px 0;border-radius:8px;box-sizing:border-box';
       search.addEventListener('input', () => {
         const q = search.value.toLowerCase();
@@ -150,9 +152,11 @@ Object.assign(UI, {
     }
     // v89: tab Jual selalu tampil daftar yang dibeli toko, walau tas kosong.
     // Exchange dan Pelabuhan beli semua, daftarnya dari tas saja.
+    // Daftar jual selalu tampil semua barang yang dibeli toko, walau
+    // barangnya tidak ada di tas.
     const sellable = this.shopTab !== 'Jual' ? []
-      : shop.sell === 'ALL' || shopId === 'harbor'
-        ? Object.keys(S.inv).filter((id) => shopSellPrice(shopId, id) !== null)
+      : shop.sell === 'ALL'
+        ? Object.keys(ITEMS).filter((id) => shopSellPrice(shopId, id) !== null)
         : Object.keys(shop.sell || {});
     if (this.shopTab === 'Jual' && !sellable.length) {
       body.appendChild(el('div', 'Toko ini tidak membeli barang yang ada di tasmu.', 'mp-desc'));

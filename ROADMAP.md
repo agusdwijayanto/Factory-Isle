@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v96.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v97.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -615,3 +615,9 @@ Versi aset: ?v=95.
 - [x] Stasiun Kota bisa didatangi radius 2. Wagon perbatasan tidak teleport. Bar hijau timer tampil beneran.
 
 Versi aset: ?v=96.
+
+## Sudah live — v97 (9 Des 2026)
+
+- [x] Klik luar panel nutup panel. Kepala panel, tab Jual/Beli, pencarian nempel waktu scroll. Daftar jual Exchange semua barang walau tas kosong.
+
+Versi aset: ?v=97.
