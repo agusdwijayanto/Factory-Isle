@@ -18,7 +18,7 @@ function blockedForWalk(gx, gy) {
   if (t.obj === 'mayor' || t.obj === 'conductor' || t.obj === 'train' || t.obj === 'station' || t.obj === 'mountain') return true;
   // v49: papan COMING SOON menutup jalan buntu timur/barat kota.
   if (t.obj === 'signClosed') return true;
-  if (t.obj === 'wagonShop') return true; // v51: bangunan, bukan petak yang bisa diinjak
+  if (t.obj === 'wagonShop' || (t.obj && t.obj.startsWith('desert'))) return true; // v51: bangunan, bukan petak yang bisa diinjak
   if (t.obj === 'trainCar') return true;  // v52: gerbong kereta, memblokir seperti bangunan
   if (t.obj && t.obj.startsWith('shop')) return true;
   if (t.blocked) return true; // petak visual 2×2 toko yang tidak punya obj

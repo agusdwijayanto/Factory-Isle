@@ -14,7 +14,12 @@ function goTo(gx, gy, onArrive) {
   p.path = findPath(from.gx, from.gy, gx, gy);
   p.onArrive = onArrive || null;
   if (!p.path.length && p.onArrive) {
-    const cb = p.onArrive; p.onArrive = null; cb();
+    // Panel cuma kebuka kalau memang sudah dekat. Jalan buntu atau
+    // tujuan tidak terjangkau tidak boleh membuka panel dari jauh.
+    const near = Math.abs(from.gx - gx) + Math.abs(from.gy - gy) <= 1;
+    const cb = p.onArrive; p.onArrive = null;
+    if (near) cb();
+    else UI.toast('Tidak bisa sampai ke sana.');
   }
 }
 

@@ -14,7 +14,31 @@ function P_trainSet(g, cx, gy, s) {
   PAINTERS.train(g, -28, -62, 64, {});
   g.restore();
 }
+function P_desertHouse(g, ox, oy, roof) {
+  const cx = ox + 64, gy = oy + 110;
+  g.fillStyle = 'rgba(0,0,0,.18)';
+  g.beginPath(); g.ellipse(cx, gy, 34, 9, 0, 0, 7); g.fill();
+  g.fillStyle = '#C98F5A'; g.fillRect(cx - 26, gy - 42, 52, 42);
+  g.fillStyle = roof;
+  g.beginPath(); g.moveTo(cx - 32, gy - 42); g.lineTo(cx, gy - 66); g.lineTo(cx + 32, gy - 42); g.closePath(); g.fill();
+  g.fillStyle = '#5A3A22'; g.fillRect(cx - 7, gy - 24, 14, 24);
+  g.fillStyle = '#FFE9A8'; g.fillRect(cx - 20, gy - 34, 10, 10); g.fillRect(cx + 10, gy - 34, 10, 10);
+}
 Object.assign(PAINTERS, {
+  desertHouse: (g, ox, oy) => P_desertHouse(g, ox, oy, '#8A5A33'),
+  desertHouse2: (g, ox, oy) => P_desertHouse(g, ox, oy, '#A9744F'),
+  desertWell: (g, ox, oy) => {
+    const cx = ox + 64, gy = oy + 110;
+    g.fillStyle = 'rgba(0,0,0,.18)';
+    g.beginPath(); g.ellipse(cx, gy, 22, 7, 0, 0, 7); g.fill();
+    g.fillStyle = '#7A7A7A'; g.fillRect(cx - 16, gy - 18, 32, 18);
+    g.fillStyle = '#4A90C2';
+    g.beginPath(); g.ellipse(cx, gy - 18, 16, 6, 0, 0, 7); g.fill();
+    g.strokeStyle = '#5A3A22'; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(cx - 14, gy - 18); g.lineTo(cx - 14, gy - 42); g.moveTo(cx + 14, gy - 18); g.lineTo(cx + 14, gy - 42); g.stroke();
+    g.fillStyle = '#B56545';
+    g.beginPath(); g.moveTo(cx - 20, gy - 42); g.lineTo(cx, gy - 56); g.lineTo(cx + 20, gy - 42); g.closePath(); g.fill();
+  },
   shop: (g, ox, oy) => PAINTERS.shop_exchange(g, ox, oy),
 
   // ---------- Papan nama: krem + tepi coklat, font menyusut kalau sempit ----------

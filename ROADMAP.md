@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v91.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v92.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -585,3 +585,9 @@ Versi aset: ?v=90.
 - [x] Bantuan diringkas 5 baris. Bug kolom cari: WASD saat ngetik tidak lagi jalan. Peta mini burger kotak besar nama di tengah, hijau lokasi sekarang. Gerbong kereta masih PR kata Agus.
 
 Versi aset: ?v=91.
+
+## Sudah live — v92 (9 Des 2026)
+
+- [x] Book v1 ringkas. Burger tombol Peta membuka panel Peta di tengah, kotak 3x3 hijau lokasi sekarang. Panel bangunan cuma kebuka kalau sudah dekat. Pelabuhan pasir semua, desa gurun hiasan dua rumah + sumur, toko darat dihapus toko cuma Kapal Toko diperbesar 1,6x, stasiun tetap.
+
+Versi aset: ?v=92.

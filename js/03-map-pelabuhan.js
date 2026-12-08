@@ -10,10 +10,8 @@
 // Rumput Selatan), turun kolom 18 ke teluk.
 function buildHarbor() {
   const harbor = makeGrid(MAP_W, MAP_H);
-  // Gurun + desa: pasir di timur laut.
-  terrain(harbor, [...rng(9, 17).flatMap((gx) => rng(1, 5).map((gy) => [gx, gy]))], 'sand');
-  // Pantai di selatan.
-  terrain(harbor, [...rng(0, 12).flatMap((gx) => rng(12, 17).map((gy) => [gx, gy]))], 'sand');
+  // Seluruh daratan pelabuhan pasir.
+  terrain(harbor, [...rng(0, MAP_W - 1).flatMap((gx) => rng(0, MAP_H - 1).map((gy) => [gx, gy]))], 'sand');
   // Jalan: baris 5 dari pintu barat (Blok 8) ke tengah map.
   terrain(harbor, rng(0, 9).map((gx) => [gx, 5]), 'road');
   // Rel terminus: mendatar baris 9 (barat ke Blok 8).
@@ -34,8 +32,12 @@ function buildHarbor() {
   // Dermaga menjorok ke laut.
   terrain(harbor, [[7, 17], [8, 17], [7, 18], [8, 18]], 'dock');
   // Pulau palem di teluk: 3 petak rumput, 2 palem, 1 petak mendarat (15,17).
-  terrain(harbor, [[15, 16], [16, 16], [15, 17]], 'grass');
+  terrain(harbor, [[15, 16], [16, 16], [15, 17]], 'sand');
   put(harbor, [[15, 16], [16, 16]], 'palm');
   put(harbor, [[10, 8]], 'lantern');
+  // Desa gurun hiasan: dua rumah pasir + sumur, toko cuma di kapal.
+  harbor[2][11].obj = 'desertHouse';
+  harbor[3][14].obj = 'desertHouse2';
+  harbor[4][12].obj = 'desertWell';
   return harbor;
 }

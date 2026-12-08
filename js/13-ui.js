@@ -31,16 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const m = $('burger-menu');
       if (!m) return;
       if (m.classList.contains('hidden')) {
-        const mm = $('minimap');
-        if (mm) {
-          mm.innerHTML = '';
-          for (let i = 1; i <= 9; i++) {
-            const c = document.createElement('div');
-            c.textContent = BLOCKS[i].name;
-            c.style.cssText = 'font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 2px;border-radius:8px;border:2px solid ' + (currentBlock() === i ? '#1E7A34' : 'rgba(127,127,127,.4)') + ';background:' + (currentBlock() === i ? '#2FBF4A' : 'rgba(127,127,127,.18)') + ';color:' + (currentBlock() === i ? '#fff' : 'inherit');
-            mm.appendChild(c);
-          }
-        }
         UI.openPanel('burger-menu');
       } else {
         UI.closePanel('burger-menu');
@@ -97,6 +87,17 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (act === 'Simpan') UI.openSave();
       else if (act === 'Badge') UI.openBadges();
       else if (act === 'Book') UI.openBook();
+      else if (act === 'Peta') {
+        const mm = $('minimap');
+        mm.innerHTML = '';
+        for (let i = 1; i <= 9; i++) {
+          const c = document.createElement('div');
+          c.textContent = BLOCKS[i].name;
+          c.style.cssText = 'font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:8px 4px;border-radius:10px;border:2px solid ' + (currentBlock() === i ? '#1E7A34' : 'rgba(127,127,127,.4)') + ';background:' + (currentBlock() === i ? '#2FBF4A' : 'rgba(127,127,127,.18)') + ';color:' + (currentBlock() === i ? '#fff' : 'inherit');
+          mm.appendChild(c);
+        }
+        UI.openPanel('map-panel');
+      }
     });
   });
 
