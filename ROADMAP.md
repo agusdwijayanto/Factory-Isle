@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v84.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v85.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -543,3 +543,9 @@ Tes: headless 7/7 (`node ~/workspace/tmp-tests/verify-v83.js`). Versi aset: ?v=8
 - [x] SALOON khusus makan: Kopi $20 jalan +25% 1 mnt, Roti $30 +50% 3 mnt, Sup $50 kerja 2x 3 mnt, Steak $120 dua efek 3 mnt; efek tampil di HUD, makan lagi nambah waktu, tersimpan di save. Exchange pedagang keliling 2D tenda garis merah tanpa tulisan di Lembah Hijau (14,4). Panel semua toko tab Jual/Beli, SALOON tab Makan.
 
 Tes: headless 11/11 (`node ~/workspace/tmp-tests/verify-v84.js`). Versi aset: ?v=84.
+
+## Sudah live — v85 (9 Des 2026)
+
+- [x] Pedagang Exchange diperkecil seukuran wagon pemain. Efek makanan ikon saja di bawah uang, angka di atas ikon.
+
+Tes: headless 5/5 (`node ~/workspace/tmp-tests/verify-v85.js`). Versi aset: ?v=85.

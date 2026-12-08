@@ -29,10 +29,11 @@ function frame(now) {
   const buffEl = document.getElementById('buff');
   if (buffEl) {
     const parts = [];
-    if (S.buffSpeed > 0) parts.push('Jalan cepat ' + Math.ceil(S.buffSpeed) + ' dtk');
-    if (S.buffWork > 0) parts.push('Kerja 2x ' + Math.ceil(S.buffWork) + ' dtk');
-    buffEl.textContent = parts.join(' | ');
-    buffEl.style.display = parts.length ? '' : 'none';
+    if (S.buffSpeed > 0) parts.push('<div class="buff-icon"><b>' + Math.ceil(S.buffSpeed) + '</b><span>\u{1F45F}</span></div>');
+    if (S.buffWork > 0) parts.push('<div class="buff-icon"><b>' + Math.ceil(S.buffWork) + '</b><span>\u{1FA93}</span></div>');
+    const html = parts.join('');
+    if (buffEl.innerHTML !== html) buffEl.innerHTML = html;
+    buffEl.style.display = parts.length ? 'flex' : 'none';
   }
   S.floaters = S.floaters.filter((f) => S.time - f.born < 0.9);
   UI.tick(dt);

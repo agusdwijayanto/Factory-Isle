@@ -566,6 +566,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v85', 'Pedagang Exchange diperkecil seukuran wagon pemain. Efek makanan tampil ikon saja di bawah uang, angka sisa waktu di atas ikon.'],
   ['v84', 'SALOON khusus makan: Kopi, Roti Daging, Sup Panas, Steak dengan efek jalan dan kerja cepat. Exchange jadi pedagang keliling 2D tenda garis merah di Lembah Hijau (14, 4). Panel semua toko jadi tab Jual dan Beli.'],
   ['v83', 'Perbaikan: panel toko SUPPLY macet karena Bibit Pohon belum terdaftar sebagai barang. Sekarang bibit bisa dibeli normal, lengkap dengan ikonnya.'],
   ['v82', 'Harvester diam kalau tidak ada pohon di areanya, bar cuma jalan waktu menebang. Uang Auto Seller langsung nambah di layar tanpa refresh.'],

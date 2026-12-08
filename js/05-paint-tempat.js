@@ -171,6 +171,9 @@ Object.assign(PAINTERS, {
     // v84 pilihan Agus nomor 1: pedagang keliling 2D datar, tenda garis
     // merah, tanpa tulisan. Sel 2x2, gambar di tengah bawah.
     const cx = ox + 64, gy = oy + 110;
+    // v85: seukuran wagon pemain, bukan 2 petak penuh.
+    g.save();
+    g.translate(cx, gy); g.scale(0.55, 0.55); g.translate(-cx, -gy);
     g.fillStyle = 'rgba(0,0,0,0.18)';
     g.beginPath(); g.ellipse(cx, gy + 4, 52, 9, 0, 0, 6.29); g.fill();
     // tenda garis merah putih
@@ -214,6 +217,7 @@ Object.assign(PAINTERS, {
     g.fillStyle = '#4A6741'; g.fillRect(cx + 43, gy - 37, 14, 24);
     g.fillStyle = '#5A4432'; g.fillRect(cx + 41, gy - 54, 18, 5);
     g.fillRect(cx + 45, gy - 61, 10, 8);
+    g.restore();
   },
 
   shop_carpenter: (g, ox, oy) => {
