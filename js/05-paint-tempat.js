@@ -220,6 +220,86 @@ Object.assign(PAINTERS, {
     g.restore();
   },
 
+  shop_posko: (g, ox, oy) => {
+    // v86 pilihan Agus nomor 1: pondok kayu, seukuran wagon.
+    const cx = ox + 64, gy = oy + 112;
+    g.save(); g.translate(cx, gy); g.scale(0.62, 0.62); g.translate(-cx, -gy);
+    g.fillStyle = 'rgba(0,0,0,0.18)';
+    g.beginPath(); g.ellipse(cx, gy + 3, 54, 9, 0, 0, 6.29); g.fill();
+    g.fillStyle = '#A8763E'; g.fillRect(cx - 46, gy - 52, 92, 52);
+    g.strokeStyle = '#6B4A32'; g.lineWidth = 2;
+    for (const dy of [-40, -28, -16]) { g.beginPath(); g.moveTo(cx - 46, gy + dy); g.lineTo(cx + 46, gy + dy); g.stroke(); }
+    g.strokeRect(cx - 46, gy - 52, 92, 52);
+    g.beginPath();
+    g.moveTo(cx - 56, gy - 50); g.lineTo(cx, gy - 88); g.lineTo(cx + 56, gy - 50);
+    g.closePath(); g.fillStyle = '#6B4A32'; g.fill();
+    g.strokeStyle = '#4A2E1E'; g.stroke();
+    g.strokeStyle = '#4A2E1E'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(cx, gy - 88); g.lineTo(cx, gy - 106); g.stroke();
+    g.beginPath();
+    g.moveTo(cx, gy - 106); g.lineTo(cx + 22, gy - 100); g.lineTo(cx, gy - 94);
+    g.closePath(); g.fillStyle = '#4FAE6B'; g.fill();
+    g.fillStyle = '#5A4432'; g.fillRect(cx - 11, gy - 34, 22, 34);
+    g.fillStyle = '#FFF3C4';
+    g.fillRect(cx - 38, gy - 44, 18, 15); g.fillRect(cx + 20, gy - 44, 18, 15);
+    g.strokeStyle = '#6B4A32'; g.lineWidth = 2;
+    g.strokeRect(cx - 38, gy - 44, 18, 15); g.strokeRect(cx + 20, gy - 44, 18, 15);
+    // log tumpuk di samping
+    for (const [dx, dy] of [[52, -8], [52, -20], [64, -14]]) {
+      g.fillStyle = '#D9B078'; g.beginPath(); g.arc(cx + dx, gy + dy, 8, 0, 6.29); g.fill();
+      g.strokeStyle = '#8A5A33'; g.stroke();
+      g.beginPath(); g.arc(cx + dx, gy + dy, 3.5, 0, 6.29); g.stroke();
+    }
+    g.restore();
+  },
+
+  shop_gold: (g, ox, oy) => {
+    // v86: pedagang emas, wagon merah, seukuran wagon pemain.
+    const cx = ox + 64, gy = oy + 110;
+    g.save(); g.translate(cx, gy); g.scale(0.55, 0.55); g.translate(-cx, -gy);
+    g.fillStyle = 'rgba(0,0,0,0.18)';
+    g.beginPath(); g.ellipse(cx, gy + 4, 52, 9, 0, 0, 6.29); g.fill();
+    g.beginPath();
+    g.moveTo(cx - 52, gy - 34); g.lineTo(cx - 34, gy - 78); g.lineTo(cx + 34, gy - 78); g.lineTo(cx + 52, gy - 34);
+    g.closePath(); g.fillStyle = '#8E3B33'; g.fill();
+    g.save(); g.clip();
+    g.fillStyle = '#D3A64B';
+    for (const dx of [-38, -14, 10, 34]) {
+      g.beginPath();
+      g.moveTo(cx + dx, gy - 34); g.lineTo(cx + dx + 8, gy - 80); g.lineTo(cx + dx + 18, gy - 80); g.lineTo(cx + dx + 12, gy - 34);
+      g.closePath(); g.fill();
+    }
+    g.restore();
+    g.strokeStyle = '#5E2620'; g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(cx - 52, gy - 34); g.lineTo(cx - 34, gy - 78); g.lineTo(cx + 34, gy - 78); g.lineTo(cx + 52, gy - 34);
+    g.stroke();
+    g.fillStyle = '#A93226'; g.fillRect(cx - 46, gy - 34, 92, 26);
+    g.fillStyle = '#C4614A'; g.fillRect(cx - 46, gy - 34, 92, 7);
+    g.strokeStyle = '#5E2620'; g.strokeRect(cx - 46, gy - 34, 92, 26);
+    g.fillStyle = '#FFD75E';
+    g.fillRect(cx - 38, gy - 24, 20, 14); g.fillRect(cx - 12, gy - 24, 20, 14); g.fillRect(cx + 14, gy - 24, 20, 14);
+    g.strokeStyle = '#B8860B'; g.lineWidth = 1.5;
+    g.strokeRect(cx - 38, gy - 24, 20, 14); g.strokeRect(cx - 12, gy - 24, 20, 14); g.strokeRect(cx + 14, gy - 24, 20, 14);
+    for (const dx of [-30, 30]) {
+      g.strokeStyle = '#5A4432'; g.lineWidth = 4;
+      g.beginPath(); g.arc(cx + dx, gy - 2, 12, 0, 6.29); g.stroke();
+      g.lineWidth = 2;
+      for (let i = 0; i < 4; i++) {
+        const a = i * Math.PI / 4;
+        g.beginPath();
+        g.moveTo(cx + dx - Math.cos(a) * 11, gy - 2 - Math.sin(a) * 11);
+        g.lineTo(cx + dx + Math.cos(a) * 11, gy - 2 + Math.sin(a) * 11);
+        g.stroke();
+      }
+    }
+    g.fillStyle = '#FFDB9E'; g.beginPath(); g.arc(cx + 50, gy - 44, 8, 0, 6.29); g.fill();
+    g.fillStyle = '#8E3B33'; g.fillRect(cx + 43, gy - 37, 14, 24);
+    g.fillStyle = '#5A4432'; g.fillRect(cx + 41, gy - 54, 18, 5);
+    g.fillRect(cx + 45, gy - 61, 10, 8);
+    g.restore();
+  },
+
   shop_carpenter: (g, ox, oy) => {
     // CARPENTER: kayu biru pastel + cart papan harga
     PAINTERS._paintWesternShop(g, ox, oy, {

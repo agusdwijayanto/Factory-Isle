@@ -27,5 +27,7 @@ function buildForest() {
   roadAt(forest, rng(0, 15).map((gx) => [gx, 14]));
   roadAt(forest, rng(9, 19).map((gy) => [15, gy]));
   roadAt(forest, rng(15, 19).map((gx) => [gx, 9]));
+  forest[6][6].obj = 'shop_gold'; // v86 pedagang emas (14,7)
+  forest[5][6].blocked = true; forest[6][5].blocked = true; forest[5][5].blocked = true;
   return forest;
 }

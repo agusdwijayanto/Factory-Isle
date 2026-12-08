@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v85.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v86.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -549,3 +549,9 @@ Tes: headless 11/11 (`node ~/workspace/tmp-tests/verify-v84.js`). Versi aset: ?v
 - [x] Pedagang Exchange diperkecil seukuran wagon pemain. Efek makanan ikon saja di bawah uang, angka di atas ikon.
 
 Tes: headless 5/5 (`node ~/workspace/tmp-tests/verify-v85.js`). Versi aset: ?v=85.
+
+## Sudah live — v86 (9 Des 2026)
+
+- [x] Sel atlas shop_exchange tumpang tindih shop_desert diperbaiki, bangunan kepotong hilang. Posko Hutan pondok kayu Padang Ilalang (17,7) beli Bibit $10, Log $10, Kapas $30. Pedagang Emas wagon merah Belantara Sunyi (14,7) jual beli Gold Ore/Ingot/Plate harga papan.
+
+Tes: headless 9/9 (`node ~/workspace/tmp-tests/verify-v86.js`). Versi aset: ?v=86.

@@ -130,6 +130,8 @@ const FOODS = [
 
 const SHOPS = {
   saloon:     { name: 'SALOON', sell: {}, buy: {} },
+  posko:      { name: 'Posko Hutan', sell: {}, buy: { TreeSeed: 10, Log: 10, Cotton: 30 } },
+  gold:       { name: 'Pedagang Emas', sell: { GoldOre: 40, GoldIngot: 120, GoldPlate: 300 }, buy: { GoldOre: 40, GoldIngot: 120, GoldPlate: 300 } },
   carpenter:  { name: 'Carpenter',  sell: { Log: 7, Pillar: 12, Plank: 6, WoodFrame: 28 }, buy: {} },
   blacksmith: { name: 'Blacksmith', sell: { Firelog: 6, IronIngot: 24 }, buy: { Nails: 31, GrindingWheel: 50 } }, // v30: 31 di atas premi pelabuhan 30; v36: Grinding Wheel 50 (NamuWiki, tanpa resep — resep turunan di bawah)
   toolshop:   { name: 'Tool Shop',  sell: { IronBeam: 72 }, buy: { IronBeam: 150, Engine: 192, DrillHead: 141 } }, // v35: jual Iron Beam/Engine/Drill Head (wiki Tools Shop: 103/192/141); Iron Beam 150 di atas beli Exchange 125 supaya tidak ada arbitrase (aturan v30)
@@ -159,6 +161,8 @@ const SHOPS = {
 const SHOP_SPOTS = [
   { map: 'town', gx: 7, gy: 11, id: 'saloon' },  // v84: SALOON khusus makan (x9,z8), utara Mayor
   { map: 'meadow_e', gx: 3, gy: 6, id: 'exchange' }, // v84: pedagang keliling Lembah Hijau (14,4)
+  { map: 'meadow_s', gx: 6, gy: 3, id: 'posko' }, // v86: posko hutan Padang Ilalang (17,7)
+  { map: 'forest', gx: 6, gy: 6, id: 'gold' }, // v86: pedagang emas Belantara Sunyi (14,7)
   { map: 'town', gx: 16, gy: 4, id: 'toolshop' }, // v59: (14,4)->(16,4), jalan z=15
   { map: 'town', gx: 3, gy: 8, id: 'blacksmith' },
   { map: 'town', gx: 16, gy: 12, id: 'textile' },
@@ -566,6 +570,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v86', 'Bangunan kepotong di atas pedagang Exchange diperbaiki. Posko Hutan di Padang Ilalang (17, 7) jual Bibit, Log, Kapas. Pedagang Emas wagon merah di Belantara Sunyi (14, 7).'],
   ['v85', 'Pedagang Exchange diperkecil seukuran wagon pemain. Efek makanan tampil ikon saja di bawah uang, angka sisa waktu di atas ikon.'],
   ['v84', 'SALOON khusus makan: Kopi, Roti Daging, Sup Panas, Steak dengan efek jalan dan kerja cepat. Exchange jadi pedagang keliling 2D tenda garis merah di Lembah Hijau (14, 4). Panel semua toko jadi tab Jual dan Beli.'],
   ['v83', 'Perbaikan: panel toko SUPPLY macet karena Bibit Pohon belum terdaftar sebagai barang. Sekarang bibit bisa dibeli normal, lengkap dengan ikonnya.'],

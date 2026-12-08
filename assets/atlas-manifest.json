@@ -728,7 +728,7 @@
     "shop_exchange": {
       "col": 4,
       "h": 2,
-      "row": 21,
+      "row": 24,
       "w": 2
     },
     "shop_harbor": {
@@ -935,6 +935,18 @@
       "col": 0,
       "h": 2,
       "row": 20,
+      "w": 2
+    },
+    "shop_posko": {
+      "col": 0,
+      "h": 2,
+      "row": 27,
+      "w": 2
+    },
+    "shop_gold": {
+      "col": 2,
+      "h": 2,
+      "row": 27,
       "w": 2
     }
   }

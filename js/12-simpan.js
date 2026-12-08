@@ -164,7 +164,8 @@ function loadGame() {
   // v55: stasiun kereta pindah dari Hutan Lebat ke Hutan Kapas (Forestry).
   // Hutan Lebat baru TIDAK punya stasiun/kereta; simpan lama yang masih
   // menyimpannya dibangun ulang sekali (cek "masih ada", bukan "harus ada").
-  const forestStale = S.maps.forest && (S.maps.forest.grid[7][9].obj === 'train'
+  const forestStale = S.maps.forest && (S.maps.forest.grid[6][6].obj !== 'shop_gold'
+    || S.maps.forest.grid[7][9].obj === 'train'
     || S.maps.forest.grid[7][10].obj === 'station'
     // v57: jangkar jalan pindah ke kolom 17 (kanan) + dyeplant pindah ke
     // (12,6) (rel baris 5); simpan lama yang masih punya jalan kolom 8 /
@@ -198,7 +199,8 @@ function loadGame() {
   // v62: Blok 7 pisah dari Blok 8 — simpan lama yang masih punya rel di
   // meadow_s (map gabungan v61: rel kolom 18 + tikungan (18,9)) dibangun
   // ulang. meadow_s baru TIDAK punya rel.
-  const meadowSStale = S.maps.meadow_s && (S.maps.meadow_s.grid[0][18].t === 'water'
+  const meadowSStale = S.maps.meadow_s && (S.maps.meadow_s.grid[3][6].obj !== 'shop_posko'
+    || S.maps.meadow_s.grid[0][18].t === 'water'
     || S.maps.meadow_s.grid[11][1].t !== 'water'
     || S.maps.meadow_s.grid[0][8].t === 'road'
     || S.maps.meadow_s.grid[0][9].t === 'railY'

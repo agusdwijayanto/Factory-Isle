@@ -56,8 +56,10 @@ function buildMeadowS() {
   roadAt(g, rng(14, 19).map((gx) => [gx, 5]));
   roadAt(g, rng(0, 5).map((gy) => [14, gy]));
   put(g, [[3, 4], [4, 8], [15, 4], [16, 10], [3, 15], [14, 16], [6, 12], [17, 8]], 'tree');
-  put(g, [[6, 3], [12, 4], [7, 9], [14, 13], [4, 17], [11, 18]], 'flowers');
+  put(g, [[12, 4], [7, 9], [14, 13], [4, 17], [11, 18]], 'flowers');
   put(g, [[10, 7], [12, 14]], 'lantern');
+  g[3][6].obj = 'shop_posko'; // v86 posko hutan (17,7)
+  g[2][6].blocked = true; g[3][5].blocked = true; g[2][5].blocked = true;
   return g;
 }
 
