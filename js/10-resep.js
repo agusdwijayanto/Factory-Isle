@@ -31,10 +31,13 @@ function outputRoom(m) {
 // v36: jumlah barang aktif di dunia (wiki: mesin berhenti kalau sudah
 // 150, tidak termasuk yang di dalam chest) — output mesin + barang di
 // conveyor. Bukan storage, bukan peti wagon, bukan tas.
+let activeCache = { t: -1, n: 0 };
 function activeItemCount() {
+  if (activeCache.t === S.time) return activeCache.n;
   let n = 0;
   for (const m of S.machines.values()) n += bufferTotal(m.output);
   for (const c of S.conveyors.values()) if (c.item) n++;
+  activeCache = { t: S.time, n };
   return n;
 }
 

@@ -10,57 +10,57 @@
 // kemungkinan sudah dikali 2 gamepass). Yang tidak teramati di papan
 // ditandai "turunan" dan nilainya dipertahankan dari versi lama.
 const ITEMS = {
-  Log:       { name: 'Log',        color: '#a8763e', price: 7 },   // papan
-  Pillar:    { name: 'Pillar',     color: '#8a5a33', price: 12 },  // papan
-  Plank:     { name: 'Plank',      color: '#c9a86a', price: 6 },   // papan
-  Firelog:   { name: 'Firelog',    color: '#e07b39', price: 11 },  // papan
+  Log:       { name: 'Log',        color: '#a8763e', price: 6 },   // papan
+  Pillar:    { name: 'Pillar',     color: '#8a5a33', price: 10 },  // papan
+  Plank:     { name: 'Plank',      color: '#c9a86a', price: 5 },   // papan
+  Firelog:   { name: 'Firelog',    color: '#e07b39', price: 9 },  // papan
   TreeSeed:  { name: 'Bibit Pohon', color: '#4fae6b', price: 5 }, // v83: beli di SUPPLY $10
-  Brick:     { name: 'Brick',      color: '#b06040', price: 30 },  // turunan
+  Brick:     { name: 'Brick',      color: '#b06040', price: 24 },  // turunan
   Glass:     { name: 'Glass',      color: '#9fd4e8', price: 15 },  // turunan
   IronOre:   { name: 'Iron Ore',   color: '#e07b39', price: 8 },   // turunan
   CopperOre: { name: 'Copper Ore', color: '#4fae9d', price: 6 },   // turunan
   TinOre:    { name: 'Tin Ore',    color: '#b8c4cc', price: 10 },  // turunan
   Sand:      { name: 'Sand',       color: '#e8d9a0', price: 4 },   // turunan
   Clay:      { name: 'Clay',       color: '#a5613f', price: 5 },   // turunan
-  Cotton:    { name: 'Cotton',     color: '#f2ede0', price: 25 },  // papan
-  IronIngot:   { name: 'Iron Ingot',   color: '#8d99a8', price: 24 }, // papan
+  Cotton:    { name: 'Cotton',     color: '#f2ede0', price: 17 },  // papan
+  IronIngot:   { name: 'Iron Ingot',   color: '#8d99a8', price: 17 }, // papan
   CopperIngot: { name: 'Copper Ingot', color: '#e08a5a', price: 18 }, // turunan
   BronzeIngot: { name: 'Bronze Ingot', color: '#c98f2e', price: 50 }, // turunan
   Coil:      { name: 'Coil',       color: '#d97b4f', price: null },
   Gear:      { name: 'Gear',       color: '#c9a86a', price: null },
-  IronBeam:  { name: 'Iron Beam',  color: '#7d8894', price: 92 },  // papan
-  IronFrame: { name: 'Iron Frame', color: '#6e7683', price: 82 },  // turunan
+  IronBeam:  { name: 'Iron Beam',  color: '#7d8894', price: 74 },  // papan
+  IronFrame: { name: 'Iron Frame', color: '#6e7683', price: 46 },  // turunan
   Nails:     { name: 'Nails',      color: '#b8b0a0', price: 25 },  // turunan
   Motor:     { name: 'Motor',      color: '#e8b64c', price: 225 }, // PRD: 200-250, turunan
-  WoodFrame: { name: 'Wood Frame', color: '#d9b06a', price: 47 },  // papan
-  Table:     { name: 'Table',      color: '#a8763e', price: 73 },  // papan (wood table)
-  Bench:     { name: 'Bench',      color: '#8a5a33', price: 70 },  // papan (wood bench)
-  Window:    { name: 'Window',     color: '#9fd4e8', price: 84 },  // papan
+  WoodFrame: { name: 'Wood Frame', color: '#d9b06a', price: 38 },  // papan
+  Table:     { name: 'Table',      color: '#a8763e', price: 51 },  // papan (wood table)
+  Bench:     { name: 'Bench',      color: '#8a5a33', price: 49 },  // papan (wood bench)
+  Window:    { name: 'Window',     color: '#9fd4e8', price: 59 },  // papan
   // v29: rantai tekstil + meriam. Harga jual ikut riset 4.2 (toko Textile
   // beli / kapal bajak laut); Wheel/Mold/Barrel komponen saja (price null,
   // seperti Coil/Gear). Cannon 1.500 = riset 4.2 ("Cannon s.d. 1.500"),
   // tetap item jual termahal (berikutnya Motor 225).
-  Textiles:     { name: 'Textiles',      color: '#f2ede0', price: 35 },  // riset 4.2
-  DyedTextiles: { name: 'Dyed Textiles', color: '#e07b9d', price: 16 },  // v30: papan 16 (bukan 55 harga kapal bajak laut di riset) supaya beli 24 di toko Textile tidak bisa dijual untung di Exchange/pelabuhan
-  DyeCan:       { name: 'Dye Can',       color: '#4fae9d', price: 16 },  // riset 4.2
-  Wheel:        { name: 'Wheel',         color: '#8d99a8', price: null },
+  Textiles:     { name: 'Textiles',      color: '#f2ede0', price: 42 },  // riset 4.2
+  DyedTextiles: { name: 'Dyed Textiles', color: '#e07b9d', price: 70 },  // v30: papan 16 (bukan 55 harga kapal bajak laut di riset) supaya beli 24 di toko Textile tidak bisa dijual untung di Exchange/pelabuhan
+  DyeCan:       { name: 'Dye Can',       color: '#4fae9d', price: 39 },  // riset 4.2
+  Wheel:        { name: 'Wheel',         color: '#8d99a8', price: 186 },
   CannonMold:   { name: 'Cannon Casting Mold', color: '#e8d9a0', price: null },
   CannonBarrel: { name: 'Cannon Barrel', color: '#3a3f47', price: null },
-  BronzeCannon: { name: 'Bronze Cannon', color: '#c98f2e', price: 1500 }, // riset 4.2
-  Bed:          { name: 'Bed',           color: '#a8763e', price: 109 }, // riset 4.2 (kapal bajak laut)
-  Piano:        { name: 'Piano',         color: '#2c2833', price: 360 }, // riset 4.2 (kapal 360; NamuWiki 350-400)
+  BronzeCannon: { name: 'Bronze Cannon', color: '#c98f2e', price: 1174 }, // riset 4.2
+  Bed:          { name: 'Bed',           color: '#a8763e', price: 153 }, // riset 4.2 (kapal bajak laut)
+  Piano:        { name: 'Piano',         color: '#2c2833', price: 289 }, // riset 4.2 (kapal 360; NamuWiki 350-400)
   // v35: komponen Toko Perkakas (wiki Tools Shop): dijual toko ke pemain
   // 192/141, harga papan di bawahnya supaya tidak ada arbitrase (aturan v30).
-  Engine:       { name: 'Engine',        color: '#7d8894', price: 150 }, // turunan, di bawah harga toko 186
-  DrillHead:    { name: 'Drill Head',    color: '#c98f2e', price: 110 }, // turunan, di bawah harga toko 133
+  Engine:       { name: 'Engine',        color: '#7d8894', price: 144 }, // turunan, di bawah harga toko 186
+  DrillHead:    { name: 'Drill Head',    color: '#c98f2e', price: 92 }, // turunan, di bawah harga toko 133
   // v36: rantai emas (GoldOre dari Gunung, olah di Smelter) — harga Ingot
   // $120 / Plate $300 TURUNAN (NamuWiki dicek 2026-11-19, tidak ada harga
   // emas); Stone untuk Drill Head + Grinding Wheel; rantai pewarna;
   // Rack/Barrel/RackAdv bahan Storage Rack Advanced (price null seperti
   // Coil/Gear, tidak bisa dijual — tidak bisa dijadiin lubang arbitrase).
   GoldOre:      { name: 'Gold Ore',   color: '#ffd75e', price: 40 },  // turunan
-  GoldIngot:    { name: 'Gold Ingot', color: '#ffd75e', price: 120 }, // turunan
-  GoldPlate:    { name: 'Gold Plate', color: '#ffd75e', price: 300 }, // turunan
+  GoldIngot:    { name: 'Gold Ingot', color: '#ffd75e', price: 181 }, // turunan
+  GoldPlate:    { name: 'Gold Plate', color: '#ffd75e', price: 399 }, // turunan
   Stone:        { name: 'Stone',      color: '#9aa3ad', price: 5 },   // turunan
   DyeFlower:    { name: 'Dye Flower', color: '#e07b9d', price: 6 },   // turunan
   Dye:          { name: 'Dye',        color: '#4fae9d', price: 8 },   // turunan
@@ -132,15 +132,15 @@ const SHOPS = {
   // v88: tiap toko tema sendiri, isi beda. Jual ke toko khusus lebih
   // mahal dari papan, beli lebih murah dari Exchange.
   saloon:     { name: 'SALOON', sell: {}, buy: {} },
-  posko:      { name: 'Posko Hutan', sell: { Log: 9, Firelog: 12, Cotton: 28 }, buy: { TreeSeed: 10, Log: 10, Firelog: 14, Cotton: 30 } },
+  posko:      { name: 'Posko Hutan', sell: { Log: 6, Firelog: 9, Cotton: 17 }, buy: { TreeSeed: 10, Log: 14, Firelog: 22, Cotton: 49 } },
   gold:       { name: 'Pedagang Emas', sell: { GoldOre: 44, GoldIngot: 132, GoldPlate: 330 }, buy: { GoldOre: 48, GoldIngot: 144, GoldPlate: 360 } },
-  carpenter:  { name: 'Carpenter',  sell: { Plank: 8, Pillar: 14, WoodFrame: 52 }, buy: { Plank: 9, Pillar: 16, WoodFrame: 58 } },
-  blacksmith: { name: 'Blacksmith', sell: { IronIngot: 27, CopperIngot: 20, BronzeIngot: 55 }, buy: { IronIngot: 30, CopperIngot: 23, BronzeIngot: 60, Nails: 31 } },
-  toolshop:   { name: 'Tool Shop',  sell: { IronBeam: 95 }, buy: { IronBeam: 112, Engine: 186, DrillHead: 133 } },
-  textile:    { name: 'Textile',    sell: { Textiles: 39, DyedTextiles: 18, Dye: 9, DyeCan: 18 }, buy: { Textiles: 42, DyedTextiles: 21, Dye: 11, DyeCan: 21 } },
-  exchange:   { name: 'Exchange',   sell: 'ALL', buy: { Plank: 10, Pillar: 20, Brick: 37, WoodFrame: 58, IronFrame: 100, IronBeam: 125, Coil: 38, Rack: 150, Barrel: 40, SeedOak: 5, DrillHead: 140, Engine: 195 } },
+  carpenter:  { name: 'Carpenter',  sell: { Plank: 5, Pillar: 10, WoodFrame: 38 }, buy: { Plank: 13, Pillar: 24, WoodFrame: 95 } },
+  blacksmith: { name: 'Blacksmith', sell: { IronIngot: 17 }, buy: { IronIngot: 48, CopperIngot: 31, BronzeIngot: 87, Nails: 63 } },
+  toolshop:   { name: 'Tool Shop',  sell: { IronBeam: 74, DrillHead: 92, Engine: 144 }, buy: { IronBeam: 185, Engine: 360, DrillHead: 262 } },
+  textile:    { name: 'Textile',    sell: { Textiles: 42, DyedTextiles: 70, DyeCan: 39 }, buy: { Textiles: 119, DyedTextiles: 175, DyeCan: 112 } },
+  exchange:   { name: 'Exchange',   sell: 'ALL', buy: { Plank: 13, Pillar: 24, Brick: 59, WoodFrame: 95, IronFrame: 116, IronBeam: 185, Coil: 59, DrillHead: 262, Engine: 360 } },
   harbor:     { name: 'Pelabuhan',  sell: harborSellTable(), buy: {} },
-  supply:     { name: 'SUPPLY',     sell: { Sand: 5, Clay: 6, Brick: 33, Stone: 6, IronOre: 9, CopperOre: 7, TinOre: 11 }, buy: { Sand: 6, Clay: 8, Brick: 37, Stone: 8, IronOre: 12, CopperOre: 10, TinOre: 14, Rack: 140, Barrel: 38 } },
+  supply:     { name: 'SUPPLY',     sell: { Brick: 24 }, buy: { Sand: 7, Clay: 14, Brick: 59, Stone: 7, IronOre: 11, CopperOre: 14, TinOre: 14 } },
   // v36: desa gurun + kapal bajak laut di Pelabuhan — lokasi jual premium
   // (hanya jual, tidak beli), harga ikut NamuWiki (dicek 2026-11-19).
   // PERINGATAN: Dyed 60 di kapal > beli Textile 24 = LUBANG ARBITRASE
@@ -148,7 +148,7 @@ const SHOPS = {
   // harga Textile 24 sudah ada (jangan ubah harga lama, perintah Agus).
   // Perbaikan: naikkan beli Dyed di Textile jadi 65, atau batasi stok.
   desert:     { name: 'Desert Village', sell: { WoodFrame: 60, Log: 9, Firelog: 14, Wheel: 293 }, buy: {} },
-  pirate:     { name: 'Kapal Toko', sell: Object.assign(harborSellTable(), { DyedTextiles: 20, Bed: 140, Engine: 185, Piano: 450, WoodFrame: 57, Wheel: 293 }), buy: {} }, // v37: Dyed 60->20 tutup arbitrase (premium pelabuhan: papan 16 x 1,2 = 19,2 dibulatkan 20)
+  pirate:     { name: 'Kapal Toko', sell: Object.assign(harborSellTable(), { DyedTextiles: 70, Bed: 153, Engine: 144, Piano: 289, WoodFrame: 38, Wheel: 186 }), buy: {} },
 };
 // Posisi toko: obj di grid = 'shop_' + id.
 // v50: toko kota disebar ke empat arah (tidak lagi menumpuk di baris utara).
@@ -261,8 +261,8 @@ const AUTO_SELLER_EVERY = 5; // detik antar penjualan otomatis
 // Sawhorse: 1 kayu = 3 plank (NamuWiki, Advanced Saw); Pillar 2 turunan.
 const RECIPES = {
   sawhorse: [
-    { id: 'plank',  out: 'Plank',  n: 3, in: { Log: 1 }, secs: 6 },
-    { id: 'pillar', out: 'Pillar', n: 2, in: { Log: 1 }, secs: 6 },
+    { id: 'pillar', out: 'Pillar', n: 1, in: { Log: 1 }, secs: 6 },
+    { id: 'plank',  out: 'Plank',  n: 2, in: { Pillar: 1 }, secs: 6 },
   ],
   splitter: [
     { id: 'firelog', out: 'Firelog', n: 6, in: { Log: 1 }, secs: 7 },
@@ -292,7 +292,7 @@ const RECIPES = {
   ],
   blacksmith: [
     { id: 'coil',  out: 'Coil',  n: 1, in: { CopperIngot: 1 }, secs: 20 },
-    { id: 'beam',  out: 'IronBeam',  n: 1, in: { IronIngot: 1 }, secs: 20 },
+    { id: 'beam',  out: 'IronBeam',  n: 1, in: { IronIngot: 3 }, secs: 20 },
     { id: 'frame', out: 'IronFrame', n: 1, in: { IronIngot: 2 }, secs: 30 },
     { id: 'gear',  out: 'Gear',  n: 1, in: { BronzeIngot: 1 }, secs: 25 },
     { id: 'nails', out: 'Nails', n: 10, in: { IronIngot: 1 }, secs: 20 }, // 10: NamuWiki
@@ -302,7 +302,7 @@ const RECIPES = {
     // pewarna). Drill Head: 5 Stone + Iron Beam, 50 dtk (riset wiki).
     { id: 'grindwheel', out: 'GrindingWheel', n: 1, in: { IronIngot: 1, Stone: 1 }, secs: 15 },
     { id: 'tincan', out: 'TinCan', n: 1, in: { TinOre: 1 }, secs: 10 },
-    { id: 'drillhead', out: 'DrillHead', n: 1, in: { Stone: 5, IronBeam: 1 }, secs: 50 },
+    { id: 'drillhead', out: 'DrillHead', n: 100, in: { Stone: 5, IronBeam: 1 }, secs: 50 },
   ],
   // v29: mesin baru. Electric Saw = resep Sawhorse 2x lebih cepat (3 dtk).
   // Advanced Saw: 2 Log jadi 7 Plank 10 dtk (riset); Pillar 4 turunan simetris.
@@ -311,12 +311,14 @@ const RECIPES = {
     { id: 'pillar', out: 'Pillar', n: 2, in: { Log: 1 }, secs: 3 },
   ],
   advSaw: [
-    { id: 'plank',  out: 'Plank',  n: 7, in: { Log: 2 }, secs: 10 },
-    { id: 'pillar', out: 'Pillar', n: 4, in: { Log: 2 }, secs: 10 },
+    { id: 'plank',  out: 'Plank',  n: 5, in: { Log: 2 }, secs: 10 },
+    { id: 'plank2', out: 'Plank',  n: 7, in: { Pillar: 2 }, secs: 10 },
+    { id: 'pillar', out: 'Pillar', n: 1, in: { Log: 1 }, secs: 3 },
+    { id: 'plank3', out: 'Plank',  n: 3, in: { Pillar: 1 }, secs: 5 },
   ],
   textiles: [
     { id: 'textiles', out: 'Textiles', n: 5, in: { Cotton: 50 }, secs: 7 },
-    { id: 'dyed', out: 'DyedTextiles', n: 5, in: { Textiles: 5, DyeCan: 1 }, secs: 10 },
+    { id: 'dyed', out: 'DyedTextiles', n: 5, in: { Textiles: 5, DyeCan: 1 }, secs: 30 },
   ],
   // Mining Drill: disederhanakan dari riset (tanpa Drill Head dan tanpa
   // Steam Engine, keduanya belum ada) — angka pertama riset (Drill Head)

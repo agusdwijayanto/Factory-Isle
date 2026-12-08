@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v98.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v99.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -627,3 +627,9 @@ Versi aset: ?v=97.
 - [x] Audit Claude: arbitrase Engine/WoodFrame/Dyed ditutup, buffer output mentok 30, petak mati pintu Kota dibersihkan, komentar harga disamakan.
 
 Versi aset: ?v=98.
+
+## Sudah live — v99 (9 Des 2026)
+
+- [x] Harga jual ikut AllSellPanel, harga beli ikut AllBuyPanel, resep ikut GameInfoCraft. Drill Head sekali bikin 100. Performa hitung item aktif sekali per frame.
+
+Versi aset: ?v=99.
