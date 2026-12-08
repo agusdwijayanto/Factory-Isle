@@ -445,10 +445,17 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v69.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v70.
 
 ## Sudah live — v69 (8 Des 2026)
 
 - [x] Conveyor ganti desain Agus sendiri (Capture1 sebelum, Capture2 sesudah): permukaan belt tan polos, chevron gelap besar di tengah, warna hijau masuk + merah keluar cuma garis tipis di pinggiran ujung. Berlaku conveyor biasa, Dual, Tri (warna di pinggiran ujung lengan). Blob hijau di gambar Agus diabaikan atas katanya. (`js/05-paint-mesin.js`.)
 
 Tes: headless 15/15 (`node ~/workspace/tmp-tests/verify-v69.js`): 12 varian arah hijau+merah+tan+chevron gelap ada, emas lama nol piksel, tidak luber sel, hijau conveyor biasa lebih tipis dari pita v65, nol pageerror. Screenshot dunia + crop dilihat sendiri. Versi aset: ?v=69.
+
+## Sudah live — v70 (8 Des 2026)
+
+- [x] Dual/Tri desainnya sama kayak conveyor biasa (koreksi Agus): pelat belah ketupat penuh tanpa lengan, hijau tipis di pinggir masuk, merah tipis di pinggir tiap arah keluar, chevron gelap menunjuk tiap arah keluar (Dual 2, Tri 3). (`js/05-paint-mesin.js`.)
+- [x] Naik wagon orang hilang masuk wagon, turun orang muncul di samping wagon (petak tetangga kosong pertama). (`js/05-render-overlay.js`, `js/07-pemain.js`.)
+
+Tes: headless 6/6 (`node ~/workspace/tmp-tests/verify-v70.js`): Dual hijau 1 pinggir merah 2 pinggir, Tri hijau 1 merah 3, pelat tan penuh, tidak luber; naik riding, turun di petak tetangga wagon; nol pageerror. Dump sel + screenshot dunia dilihat sendiri. Versi aset: ?v=70.

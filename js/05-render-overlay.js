@@ -54,6 +54,8 @@ function paintDirArrow(x, y, z, dir) {
 }
 
 function paintPlayer() {
+  // v70 kata Agus: naik wagon orang hilang (masuk wagon), turun muncul lagi.
+  if (isRiding()) return;
   const p = S.player, z = S.cam.zoom;
   const { x, y } = isoPoint(p.fx, p.fy, S.cam);
   const bob = p.path.length ? Math.abs(Math.sin(p.walkT * 10)) * 2 * z : 0;

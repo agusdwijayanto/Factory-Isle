@@ -54,31 +54,25 @@ function P_beltTile(g, ox, oy, armDirs, dir) {
     P_beltQuad(g, cx - u[0] * 13, cy - u[1] * 13, u[0] * 4, u[1] * 4, v[0] * 26, v[1] * 26, greenIn);
     P_beltQuad(g, cx + u[0] * 13, cy + u[1] * 13, u[0] * 4, u[1] * 4, v[0] * 26, v[1] * 26, redOut);
   } else {
-    // petak cabang (Dual/Tri): lengan belt per arah + pelat sambungan pusat.
-    armDirs.forEach((k) => {
-      const [ux, uy] = BELT_U[k];
-      const [vx, vy] = BELT_U[(k + 1) % 4];
-      const mx = cx + ux * 14, my = cy + uy * 14;
-      P_beltQuad(g, mx, my, ux * 26, uy * 26, vx * 12, vy * 12, frame, 'rgba(0,0,0,0.25)');
-      P_beltQuad(g, mx, my, ux * 22, uy * 22, vx * 8, vy * 8, tan);
-    });
-    // Pelat pusat tan, chevron per lengan: lengan masuk menunjuk pusat,
-    // lengan keluar menunjuk keluar.
-    P_beltQuad(g, cx, cy, A[0] * 26, A[1] * 26, Bv[0] * 26, Bv[1] * 26, frame, 'rgba(0,0,0,0.25)');
-    P_beltQuad(g, cx, cy, A[0] * 22, A[1] * 22, Bv[0] * 22, Bv[1] * 22, tanHi);
+    // v70 kata Agus: Dual/Tri desainnya SAMA kayak conveyor biasa — pelat
+    // belah ketupat penuh, bukan lengan. Hijau tipis di pinggir masuk
+    // (lengan pertama), merah tipis di pinggir tiap arah keluar, chevron
+    // gelap menunjuk tiap arah keluar (Dual 2 arah, Tri 3 arah).
+    P_beltQuad(g, cx, cy, A[0] * 33.5, A[1] * 33.5, Bv[0] * 33.5, Bv[1] * 33.5, frame, 'rgba(0,0,0,0.25)');
+    P_beltQuad(g, cx, cy, A[0] * 30.5, A[1] * 30.5, Bv[0] * 30.5, Bv[1] * 30.5, tan);
+    P_beltQuad(g, cx, cy, A[0] * 24, A[1] * 24, Bv[0] * 24, Bv[1] * 24, tanHi);
     armDirs.forEach((k, i) => {
       const [ux, uy] = BELT_U[k];
       const [vx, vy] = BELT_U[(k + 1) % 4];
-      const sgn = i === 0 ? -1 : 1;
-      chevron(cx + ux * 5 * sgn, cy + uy * 5 * sgn, ux * sgn, uy * sgn, vx, vy, 4, 4.5);
-    });
-    // v69: warna cuma garis tipis di pinggiran ujung tiap lengan, lengan
-    // pertama (belakang) hijau masuk, lengan lain merah keluar. Digambar
-    // sesudah pelat pusat supaya tidak ketutup.
-    armDirs.forEach((k, i) => {
-      const [ux, uy] = BELT_U[k];
-      const [vx, vy] = BELT_U[(k + 1) % 4];
-      P_beltQuad(g, cx + ux * 23.5, cy + uy * 23.5, ux * 3.5, uy * 3.5, vx * 11, vy * 11, i === 0 ? greenIn : redOut);
+      if (i === 0) {
+        // masuk: hijau di pinggir, chevron kecil menunjuk ke pusat
+        P_beltQuad(g, cx + ux * 13, cy + uy * 13, ux * 4, uy * 4, vx * 20, vy * 20, greenIn);
+        chevron(cx + ux * 9, cy + uy * 9, -ux, -uy, vx, vy, 3.5, 4);
+      } else {
+        // keluar: merah di pinggir, chevron menunjuk keluar
+        P_beltQuad(g, cx + ux * 13, cy + uy * 13, ux * 4, uy * 4, vx * 20, vy * 20, redOut);
+        chevron(cx + ux * 5.5, cy + uy * 5.5, ux, uy, vx, vy, 4, 4.5);
+      }
     });
   }
 }

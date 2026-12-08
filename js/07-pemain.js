@@ -99,6 +99,17 @@ function toggleWagon() {
     S.wagon.map = S.map; S.wagon.gx = cur.gx; S.wagon.gy = cur.gy;
     TOAST('Naik wagon — jalan lebih cepat.');
   } else {
+    // v70: turun = orang muncul di samping wagon (petak tetangga kosong
+    // pertama), bukan di petak wagonnya.
+    const w = S.wagon;
+    for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) {
+      const gx = w.gx + dx, gy = w.gy + dy;
+      if (!inGrid(gx, gy)) continue;
+      const t = S.grid[gy][gx];
+      if (t.t === 'water' || blockedForWalk(gx, gy)) continue;
+      S.player.fx = gx + 0.5; S.player.fy = gy + 0.5; S.player.path = [];
+      break;
+    }
     TOAST('Turun dari wagon.');
   }
   saveSoon();
