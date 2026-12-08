@@ -59,7 +59,9 @@ Object.assign(UI, {
       const left = el('span', null, 'shop-item');
       const icon = iconEl(id);
       if (icon) left.appendChild(icon);
-      left.appendChild(document.createTextNode(ITEMS[id].name + ' x' + invCount(id) + '  ($' + fmt(price) + ')'));
+      const st = sellTimerState(shopId, id);
+      const note = st ? (st.left > 0 ? '  harga normal sisa ' + st.left : '  harga setengah, normal lagi ' + st.remain + ' dtk') : '';
+      left.appendChild(document.createTextNode(ITEMS[id].name + ' x' + invCount(id) + '  ($' + fmt(price) + ')' + note));
       row.appendChild(left);
       const btns = el('span', null, 'shop-btns');
       for (const n of [1, 10, Infinity]) {

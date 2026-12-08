@@ -10,23 +10,53 @@ function sellPrice(id) {
 
 // Harga toko membeli dari pemain. Exchange ('ALL') memakai harga papan
 // untuk semua barang yang bisa dijual.
+// v88: timer jual Exchange dan Pelabuhan. Lima pertama per barang harga
+// normal, lewat itu setengah harga, timer 3 menit lalu normal lagi.
+const SELL_TIMER_SHOPS = ['exchange', 'harbor'];
+const SELL_TIMER_MAX = 5;
+const SELL_TIMER_SECS = 180;
+function sellTimerState(shopId, id) {
+  if (!SELL_TIMER_SHOPS.includes(shopId)) return null;
+  S.sellTimer = S.sellTimer || {};
+  const k = shopId + ':' + id;
+  const st = S.sellTimer[k];
+  if (!st || S.time >= st.until) {
+    if (st) delete S.sellTimer[k];
+    return { count: 0, left: SELL_TIMER_MAX, remain: 0 };
+  }
+  return { count: st.count, left: Math.max(0, SELL_TIMER_MAX - st.count), remain: Math.ceil(st.until - S.time) };
+}
 function shopSellPrice(shopId, id) {
   const shop = SHOPS[shopId];
   if (!shop) return null;
-  if (shop.sell === 'ALL') return sellPrice(id);
-  const p = shop.sell[id];
-  return p === undefined ? null : p;
+  let p;
+  if (shop.sell === 'ALL') p = sellPrice(id);
+  else p = shop.sell[id] === undefined ? null : shop.sell[id];
+  if (p === null || p === undefined) return null;
+  const st = sellTimerState(shopId, id);
+  if (st && st.left <= 0) return Math.floor(p / 2);
+  return p;
 }
 
 // Jual qty item ke satu toko. Kembalikan uang yang didapat (0 kalau gagal).
 function sellItemAt(shopId, id, qty) {
-  const price = shopSellPrice(shopId, id);
-  if (price === null || price === undefined) return 0;
+  const shop = SHOPS[shopId];
+  if (!shop) return 0;
+  const base = shop.sell === 'ALL' ? sellPrice(id) : shop.sell[id];
+  if (base === null || base === undefined) return 0;
   const have = invCount(id);
   const n = Math.min(qty, have);
   if (n <= 0) return 0;
   invAdd(id, -n);
-  const gain = price * n;
+  let gain;
+  const st = sellTimerState(shopId, id);
+  if (st) {
+    const normal = Math.min(n, st.left);
+    gain = normal * base + (n - normal) * Math.floor(base / 2);
+    S.sellTimer[shopId + ':' + id] = { count: st.count + n, until: S.time + SELL_TIMER_SECS };
+  } else {
+    gain = base * n;
+  }
   S.money += gain;
   S.stats.sold[id] = (S.stats.sold[id] || 0) + n;
   if (gain > 0 && typeof Sound !== 'undefined') Sound.play('sell');

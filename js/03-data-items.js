@@ -129,20 +129,18 @@ const FOODS = [
 ];
 
 const SHOPS = {
+  // v88: tiap toko tema sendiri, isi beda. Jual ke toko khusus lebih
+  // mahal dari papan, beli lebih murah dari Exchange.
   saloon:     { name: 'SALOON', sell: {}, buy: {} },
-  posko:      { name: 'Posko Hutan', sell: {}, buy: { TreeSeed: 10, Log: 10, Cotton: 30 } },
-  gold:       { name: 'Pedagang Emas', sell: { GoldOre: 40, GoldIngot: 120, GoldPlate: 300 }, buy: { GoldOre: 40, GoldIngot: 120, GoldPlate: 300 } },
-  carpenter:  { name: 'Carpenter',  sell: { Log: 7, Pillar: 12, Plank: 6, WoodFrame: 28 }, buy: {} },
-  blacksmith: { name: 'Blacksmith', sell: { Firelog: 6, IronIngot: 24 }, buy: { Nails: 31, GrindingWheel: 50 } }, // v30: 31 di atas premi pelabuhan 30; v36: Grinding Wheel 50 (NamuWiki, tanpa resep — resep turunan di bawah)
-  toolshop:   { name: 'Tool Shop',  sell: { IronBeam: 72 }, buy: { IronBeam: 150, Engine: 192, DrillHead: 141 } }, // v35: jual Iron Beam/Engine/Drill Head (wiki Tools Shop: 103/192/141); Iron Beam 150 di atas beli Exchange 125 supaya tidak ada arbitrase (aturan v30)
-  textile:    { name: 'Textile',    sell: { Cotton: 25, Textiles: 35, DyeCan: 16, DyedTextiles: 16 }, buy: { Cotton: 31, Textiles: 50, DyeCan: 24, DyedTextiles: 24 } }, // v30: beli Dyed 55->16 (tutup arbitrase); Cotton 25->31 di atas premi pelabuhan 30
-  exchange:   { name: 'Exchange',   sell: 'ALL', buy: { Log: 12, Pillar: 20, Plank: 10, Brick: 37, WoodFrame: 58, IronFrame: 100, IronBeam: 125, Coil: 38, Rack: 150, Barrel: 40 } }, // v30: Brick 37, WoodFrame 58, IronFrame 100, di atas premi pelabuhan (36/57/99); v36: jual Rack/Barrel bahan Storage Rack Advanced
+  posko:      { name: 'Posko Hutan', sell: { Log: 9, Firelog: 12, Cotton: 28 }, buy: { TreeSeed: 10, Log: 10, Firelog: 14, Cotton: 30 } },
+  gold:       { name: 'Pedagang Emas', sell: { GoldOre: 44, GoldIngot: 132, GoldPlate: 330 }, buy: { GoldOre: 48, GoldIngot: 144, GoldPlate: 360 } },
+  carpenter:  { name: 'Carpenter',  sell: { Plank: 8, Pillar: 14, WoodFrame: 52 }, buy: { Plank: 9, Pillar: 16, WoodFrame: 58 } },
+  blacksmith: { name: 'Blacksmith', sell: { IronIngot: 27, CopperIngot: 20, BronzeIngot: 55 }, buy: { IronIngot: 30, CopperIngot: 23, BronzeIngot: 60, Nails: 31 } },
+  toolshop:   { name: 'Tool Shop',  sell: { IronBeam: 95 }, buy: { IronBeam: 112, Engine: 186, DrillHead: 133 } },
+  textile:    { name: 'Textile',    sell: { Textiles: 39, DyedTextiles: 18, Dye: 9, DyeCan: 18 }, buy: { Textiles: 42, DyedTextiles: 21, Dye: 11, DyeCan: 21 } },
+  exchange:   { name: 'Exchange',   sell: 'ALL', buy: { Plank: 10, Pillar: 20, Brick: 37, WoodFrame: 58, IronFrame: 100, IronBeam: 125, Coil: 38, Rack: 150, Barrel: 40 } },
   harbor:     { name: 'Pelabuhan',  sell: harborSellTable(), buy: {} },
-  // v36: toko SUPPLY di sebelah rel kota — toko uang biasa seperti toko
-  // lain (keputusan Agus): jual/beli bahan dasar harga papan. Harga beli
-  // (toko menjual ke pemain) di atas harga jual tertinggi tiap barang
-  // (aturan v30: tidak boleh ada arbitrase).
-  supply:     { name: 'SUPPLY',     sell: { Log: 7, Plank: 6, Pillar: 12, Firelog: 11, Brick: 30, Sand: 4, Clay: 5, IronOre: 8, CopperOre: 6, TinOre: 10, Cotton: 25 }, buy: { TreeSeed: 10, Log: 12, Plank: 10, Pillar: 20, Firelog: 15, Brick: 37, Sand: 6, Clay: 8, IronOre: 12, CopperOre: 10, TinOre: 14, Cotton: 32 } },
+  supply:     { name: 'SUPPLY',     sell: { Sand: 5, Clay: 6, Brick: 33, Stone: 6, IronOre: 9, CopperOre: 7, TinOre: 11 }, buy: { Sand: 6, Clay: 8, Brick: 37, Stone: 8, IronOre: 12, CopperOre: 10, TinOre: 14, Rack: 140, Barrel: 38 } },
   // v36: desa gurun + kapal bajak laut di Pelabuhan — lokasi jual premium
   // (hanya jual, tidak beli), harga ikut NamuWiki (dicek 2026-11-19).
   // PERINGATAN: Dyed 60 di kapal > beli Textile 24 = LUBANG ARBITRASE
@@ -570,6 +568,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v88', 'Isi tiap toko beda tema: Posko Hutan, Carpenter, Blacksmith, Tool Shop, Textile, SUPPLY, Pedagang Emas, SALOON. Exchange dan Pelabuhan timer jual: 5 pertama harga normal, lewat itu setengah, 3 menit normal lagi.'],
   ['v87', 'Posko Hutan, Pedagang Emas, dan Exchange digambar langsung tanpa atlas, gambar kepotong dan nyasar hilang.'],
   ['v86', 'Bangunan kepotong di atas pedagang Exchange diperbaiki. Posko Hutan di Padang Ilalang (17, 7) jual Bibit, Log, Kapas. Pedagang Emas wagon merah di Belantara Sunyi (14, 7).'],
   ['v85', 'Pedagang Exchange diperkecil seukuran wagon pemain. Efek makanan tampil ikon saja di bawah uang, angka sisa waktu di atas ikon.'],

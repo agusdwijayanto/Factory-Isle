@@ -42,7 +42,7 @@ function saveGame() {
     const maps = {};
     for (const [name, m] of Object.entries(S.maps)) maps[name] = { w: m.w, h: m.h, nodes: flatNodes(m.grid) };
     const data = {
-      v: 2, money: S.money, inv: S.inv, unlocked: S.unlocked, buffSpeed: S.buffSpeed || 0, buffWork: S.buffWork || 0, buffSpeedMult: S.buffSpeedMult || 1,
+      v: 2, money: S.money, inv: S.inv, unlocked: S.unlocked, buffSpeed: S.buffSpeed || 0, buffWork: S.buffWork || 0, buffSpeedMult: S.buffSpeedMult || 1, sellTimer: S.sellTimer || {}, time: S.time || 0,
       map: S.map, expansion: S.expansion, autoSeller: S.autoSeller, admin: S.admin,
       machines: [...S.machines], conveyors: [...S.conveyors],
       storages: [...S.storages], walls: [...S.walls], decor: [...S.decor],
@@ -78,7 +78,7 @@ function loadGame() {
   S.inv = data.inv || {};
   S.unlocked = data.unlocked || {};
   S.expansion = data.expansion || 0;
-  S.buffSpeed = data.buffSpeed || 0; S.buffWork = data.buffWork || 0; S.buffSpeedMult = data.buffSpeedMult || 1;
+  S.buffSpeed = data.buffSpeed || 0; S.buffWork = data.buffWork || 0; S.buffSpeedMult = data.buffSpeedMult || 1; S.sellTimer = data.sellTimer || {}; S.time = data.time || 0;
   S.autoSeller = !!data.autoSeller;
   S.admin = !!data.admin; // simpan lama tanpa kunci admin = OFF
   S.tools = Object.assign({ axe: 1, shovel: 1, pickaxe: 1 }, data.tools || {});
