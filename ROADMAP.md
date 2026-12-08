@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v95.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v96.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -609,3 +609,9 @@ Versi aset: ?v=94.
 - [x] Jembatan sungai Pelabuhan ke dermaga kapal. Hapus bangunan tidak balik uang. Exchange jual Seed Oak, Drill Head, Engine. Housing dasar 300.
 
 Versi aset: ?v=95.
+
+## Sudah live — v96 (9 Des 2026)
+
+- [x] Stasiun Kota bisa didatangi radius 2. Wagon perbatasan tidak teleport. Bar hijau timer tampil beneran.
+
+Versi aset: ?v=96.

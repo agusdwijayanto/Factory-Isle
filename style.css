@@ -163,14 +163,14 @@ section.panel, .panel {
   margin-bottom: 8px;
 }
 .mayor-row span, .shop-row span { flex: 1; font-size: 13px; line-height: 1.4; }
-.timer-bar { height: 4px; margin-top: 4px; border-radius: 2px; background: rgba(127,127,127,.35); overflow: hidden; }
+.timer-bar { flex-basis: 100%; order: 3; height: 5px; margin-top: 4px; border-radius: 2px; background: rgba(127,127,127,.35); overflow: hidden; }
 .timer-fill { height: 100%; background: #2FBF4A; border-radius: 2px; }
 .mayor-row button, .shop-row button { flex-shrink: 0; }
 
 /* item dalam daftar shop */
 .shop-item {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 10px;
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 4px 10px;
   padding: 8px 0;
   border-bottom: 1px solid var(--border-light);
   font-size: 13px;

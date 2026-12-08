@@ -12,6 +12,18 @@ function goTo(gx, gy, onArrive) {
   p.working = null;
   const from = playerTile();
   p.path = findPath(from.gx, from.gy, gx, gy);
+  // Tujuan dikelilingi bangunan atau pintu map (stasiun Kota): jalan ke
+  // petak bebas terdekat radius 2, panel tetap kebuka sesudah sampai.
+  if (!p.path.length && onArrive && Math.abs(from.gx - gx) + Math.abs(from.gy - gy) > 1) {
+    let best = null;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+      const tx = gx + dx, ty = gy + dy;
+      if (!inGrid(tx, ty) || blockedForWalk(tx, ty) || isExitTile(tx, ty)) continue;
+      const path = findPath(from.gx, from.gy, tx, ty);
+      if (path.length && (!best || path.length < best.length)) best = path;
+    }
+    if (best) p.path = best;
+  }
   p.onArrive = onArrive || null;
   if (!p.path.length && p.onArrive) {
     // Panel cuma kebuka kalau memang sudah dekat. Jalan buntu atau
@@ -111,7 +123,7 @@ function toggleWagon() {
       const gx = w.gx + dx, gy = w.gy + dy;
       if (!inGrid(gx, gy)) continue;
       const t = S.grid[gy][gx];
-      if (t.t === 'water' || blockedForWalk(gx, gy)) continue;
+      if (t.t === 'water' || blockedForWalk(gx, gy) || isExitTile(gx, gy)) continue;
       S.player.fx = gx + 0.5; S.player.fy = gy + 0.5; S.player.path = [];
       break;
     }
@@ -299,6 +311,18 @@ function interactAt(gx, gy) {
 
   // v35: ketuk wagon = naik/turun (di map mana pun wagon berada).
   if (S.wagon && S.wagon.map === S.map && S.wagon.gx === gx && S.wagon.gy === gy) {
+    // Wagon parkir di petak perbatasan: jangan injak petaknya, nanti
+    // ke-teleport pindah map. Naik dari petak sebelahnya saja.
+    if (!S.wagon.riding && isExitTile(gx, gy)) {
+      const from = playerTile();
+      if (Math.abs(from.gx - gx) + Math.abs(from.gy - gy) <= 2) { toggleWagon(); return; }
+      for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+        const tx = gx + dx, ty = gy + dy;
+        if (inGrid(tx, ty) && !blockedForWalk(tx, ty) && !isExitTile(tx, ty)) { goTo(tx, ty, () => toggleWagon()); return; }
+      }
+      toggleWagon();
+      return;
+    }
     goTo(gx, gy, () => toggleWagon());
     return;
   }
