@@ -208,7 +208,11 @@ Object.assign(PAINTERS, {
   // v75: Auto Seller bangunan pilihan Agus: peti emas corong.
   autoSeller: (g, ox, oy) => {
     const cx = ox + 32, gy = oy + 62;
-    P_shadow(g, cx, gy, 16);
+    P_shadow(g, cx, gy, 13);
+    g.save();
+    g.translate(cx, gy);
+    g.scale(0.75, 0.75);
+    g.translate(-cx, -gy);
     // corong
     g.fillStyle = '#8D99A8'; g.strokeStyle = '#4A5560'; g.lineWidth = 1.6;
     g.beginPath();
@@ -228,6 +232,7 @@ Object.assign(PAINTERS, {
     for (const [dx, dy] of [[-15, -24], [15, -24], [-15, -5], [15, -5]]) {
       g.beginPath(); g.arc(cx + dx, gy + dy, 1.8, 0, 6.29); g.fill();
     }
+    g.restore();
   },
   crate: (g, ox, oy) => {
     const cx = ox + 32, gy = oy + 62;
