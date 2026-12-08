@@ -107,7 +107,7 @@ Object.assign(UI, {
       // Storage Crane): jalan otomatis, tidak ada resep untuk dipilih dan
       // tidak ada bahan untuk dimasukkan.
       const AUTO_TEXT = {
-        treeGen: 'Otomatis: makan 1 Bibit Pohon, menumbuhkan 1 pohon tiap 20 detik di petak rumput sebelah. Bibit beli di SUPPLY.',
+        treeGen: 'Diisi Bibit Pohon maks 10 (beli di SUPPLY). Bibit kelihatan di mesin, tumbuh jadi pohon di mesin, ditebang Harvester atau kamu. Tanpa bibit mesin diam.',
         harvester: 'Otomatis: menebang pohon di belakang mesin radius 3 petak jadi 3 Log tiap 12 detik.',
         crane: 'Otomatis: mengambil 1 barang dari storage di sebelah tiap 5 detik ke output.',
       };
@@ -133,8 +133,13 @@ Object.assign(UI, {
       ['Eject', () => { ejectMachine(m); SFX.play('place'); this.renderInspect(); this.refreshHUD(); }],
       [m.stopped ? 'Lanjutkan' : 'Stop', () => { m.stopped = !m.stopped; this.renderInspect(); saveSoon(); }],
     ]));
-    body.appendChild(this.actionRow([
-      ['Putar', () => { m.dir = (m.dir + 1) % 4; saveSoon(); }],
+    const acts3 = [];
+    if (m.id === 'harvester') acts3.push([S.areaKey === inspectKey ? 'Area: Nyala' : 'Area', () => {
+      S.areaKey = S.areaKey === inspectKey ? null : inspectKey;
+      this.renderInspect();
+    }]);
+    acts3.push(['Putar', () => { m.dir = (m.dir + 1) % 4; saveSoon(); }]);
+    body.appendChild(this.actionRow(acts3.concat([
       ['Pindah', () => {
         S.placing = { kind: 'machine', id: m.id, fromKey: inspectKey };
         S.placeDir = m.dir;
@@ -148,9 +153,10 @@ Object.assign(UI, {
       ['Hapus', () => {
         ejectMachine(m);
         S.machines.delete(inspectKey);
+        if (S.areaKey === inspectKey) S.areaKey = null;
         this.closeMachine(); this.refreshHUD(); saveSoon();
       }],
-    ]));
+    ])));
     lastBufSig = '';
     this.updateInspectLive();
   },
@@ -178,7 +184,7 @@ Object.assign(UI, {
     }
     if (m && st) {
       st.textContent = m.stopped ? 'Dihentikan (Stop). Tekan Lanjutkan untuk jalan lagi.'
-        : !RECIPES[m.id] ? (m.id === 'treeGen' ? 'Menumbuhkan pohon di petak sebelah.' : m.id === 'crane' ? 'Mengambil barang dari storage sebelah.' : 'Menebang pohon di lahan.')
+        : !RECIPES[m.id] ? (m.id === 'treeGen' ? ((m.input.TreeSeed || 0) > 0 ? 'Ada bibit, sedang menumbuhkan pohon.' : 'Menunggu Bibit Pohon.') : m.id === 'crane' ? 'Mengambil barang dari storage sebelah.' : 'Menebang pohon di lahan.')
         : m.progress > 0 ? 'Sedang mengolah.'
         : !inputsOk(m) ? 'Menunggu bahan: ' + missingList(m) + '.'
         : !outputRoom(m) ? 'Output penuh — Ambil hasil atau sambung conveyor/storage.'
@@ -209,7 +215,8 @@ function depositTo(m) {
   if (!ids.length) return;
   const moved = [];
   for (const id of ids) {
-    const take = invCount(id);
+    let take = invCount(id);
+    if (m.id === 'treeGen') take = Math.min(take, 10 - (m.input.TreeSeed || 0));
     if (take <= 0) continue;
     if (!adminOn()) invAdd(id, -take); // Mode Admin: bahan disalin, tas tidak berkurang
     m.input[id] = (m.input[id] || 0) + take;

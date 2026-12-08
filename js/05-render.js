@@ -69,6 +69,23 @@ function render() {
       if (x < -90 || x > VW + 90 || y < -90 || y > VH + 90) continue;
       const ground = groundSprite(t.t, gx, gy);
       Atlas.drawTile(ctx, ground, x, y, z);
+      // v81: outline hijau area Harvester yang tombol Area-nya nyala.
+      if (onPlot && S.areaKey) {
+        const hm = S.machines.get(S.areaKey);
+        if (hm && hm.id === 'harvester') {
+          const [hx, hy] = S.areaKey.split(',').map(Number);
+          const back = DIRS[(hm.dir + 2) % 4], side = DIRS[(hm.dir + 1) % 4];
+          const dx = gx - hx, dy = gy - hy;
+          const depth = dx * back.dx + dy * back.dy;
+          const lat = dx * side.dx + dy * side.dy;
+          if (depth >= 1 && depth <= 3 && lat >= -1 && lat <= 1) {
+            ctx.strokeStyle = '#2FBF4A'; ctx.lineWidth = 2.5 * z;
+            ctx.beginPath();
+            ctx.moveTo(x, y - 16 * z); ctx.lineTo(x + 32 * z, y); ctx.lineTo(x, y + 16 * z); ctx.lineTo(x - 32 * z, y);
+            ctx.closePath(); ctx.stroke();
+          }
+        }
+      }
 
       const conv = onPlot ? S.conveyors.get(key(gx, gy)) : null;
       if (conv) {
@@ -155,7 +172,17 @@ function render() {
             ctx.globalAlpha = 1;
           }
         }
-        if (m.progress > 0 && !m.stopped) paintMiniBar(x, y - 52 * z, z, m.progress);
+        if (m.id === 'treeGen' && (m.input.TreeSeed || 0) > 0 && t.obj !== 'tree') {
+          // v81: bibit kelihatan di mesin = masih ada isi.
+          ctx.fillStyle = '#6B4A2A';
+          ctx.beginPath(); ctx.ellipse(x, y - 18 * z, 7 * z, 4 * z, 0, 0, 6.29); ctx.fill();
+          ctx.strokeStyle = '#2F6B33'; ctx.lineWidth = 2 * z;
+          ctx.beginPath(); ctx.moveTo(x, y - 20 * z); ctx.lineTo(x, y - 30 * z); ctx.stroke();
+          ctx.fillStyle = '#4FAE6B';
+          ctx.beginPath(); ctx.ellipse(x - 5 * z, y - 32 * z, 6 * z, 3.5 * z, -0.6, 0, 6.29); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(x + 5 * z, y - 32 * z, 6 * z, 3.5 * z, 0.6, 0, 6.29); ctx.fill();
+        }
+        if (m.id !== 'treeGen' && m.progress > 0 && !m.stopped) paintMiniBar(x, y - 52 * z, z, m.progress);
       }
       const st = onPlot ? S.storages.get(key(gx, gy)) : null;
       if (st) Atlas.draw(ctx, st.id, x, y + 6 * z, z);

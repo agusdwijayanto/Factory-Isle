@@ -354,7 +354,7 @@ const MACHINES = {
   textiles:  { name: 'Textiles Machine', desc: 'Kapas jadi kain, kain + Dye Can jadi kain celup.', color: '#f2ede0', research: { money: 500 } },
   drill:     { name: 'Mining Drill',   desc: 'Menggali 10 bijih per siklus, bahan Firelog dan Drill Head.', color: '#7d8894', research: { money: 500 } },
   harvester: { name: 'Harvester',      desc: 'Menebang pohon di belakang mesin, radius 3 petak, jadi 3 Log.', color: '#4fae6b', research: { money: 1000 } },
-  treeGen:   { name: 'Tree Generator', desc: 'Menumbuhkan pohon di petak rumput sebelah, makan 1 Bibit Pohon per pohon.', color: '#2f6b33', research: { money: 500 } },
+  treeGen:   { name: 'Tree Generator', desc: 'Pohon tumbuh di mesin dari Bibit Pohon, isi maks 10.', color: '#2f6b33', research: { money: 500 } },
   crafter:   { name: 'Construction Crafter', desc: 'Membuat roda, cetakan meriam, dan Bronze Cannon.', color: '#8d99a8', research: { money: 2000 } },
   // v36: Mixing Machine (rantai pewarna, riset $300 turunan), Ore Generator
   // ($5.000, hasilkan bijih otomatis seperti Tree Generator hasilkan pohon),
@@ -555,6 +555,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v81', 'Tree Generator: pohon tumbuh di mesinnya sendiri. Bibit kelihatan di mesin kalau masih ada isi (maks 10), tanpa bibit mesin diam, tanpa bar. Harvester dapat tombol Area di panelnya, outline hijau area belakang radius 3 petak kelihatan di lahan.'],
   ['v80', 'Tidak ada mesin gratis: Sawhorse dan Log Splitter riset $25, bangun $25. Sawhorse manual, hanya jalan kalau kamu berdiri di sebelahnya. Harvester cuma menebang pohon di belakangnya radius 3 petak. Tree Generator makan 1 Bibit Pohon (beli di SUPPLY) jadi 1 pohon. Ore Generator dihapus, Mining Drill makan Firelog dan Drill Head, sekali jalan 10 bijih.'],
   ['v79', 'Riset mesin sekarang uang saja, bahan buat riset dihapus. Bangun mesin bayar uang per bangunan, Sawhorse dan Log Splitter tetap gratis.'],
   ['v78', 'Inclined Conveyor dihapus dari menu, yang sudah terpasang jadi conveyor biasa. Sorter diganti cara kerja: desain sama conveyor biasa, barang pilihan belok kiri atau kanan pakai tombol < dan > di panelnya, barang lain lurus.'],

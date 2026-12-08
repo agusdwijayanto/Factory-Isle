@@ -42,15 +42,31 @@ function updateMachines(dt) {
 // Siklus mesin tanpa resep: pewaktu jalan terus; gagal (tidak ada petak /
 // tidak ada pohon) berarti coba lagi siklus berikut, bukan macet.
 function updateAutoMachine(m, gx, gy, dt) {
-  const secs = m.id === 'treeGen' ? TREEGEN_SECS : m.id === 'harvester' ? HARVESTER_SECS : CRANE_SECS;
+  // v81 Tree Generator: pohon tumbuh DI mesin. Tanpa bibit diam total,
+  // pohon masih berdiri mesin berhenti. Keadaan dibaca dari gambar
+  // bibit/pohon di mesin, tanpa bar.
+  if (m.id === 'treeGen') {
+    const t = S.maps.plot.grid[gy][gx];
+    if (t.obj === 'tree' && t.hp > 0) { m.progress = 0; return; }
+    if (!((m.input.TreeSeed || 0) > 0)) { m.progress = 0; return; }
+    m.progress += dt / TREEGEN_SECS;
+    if (m.progress < 1) return;
+    m.progress = 0;
+    m.input.TreeSeed--;
+    if (m.input.TreeSeed <= 0) delete m.input.TreeSeed;
+    t.obj = 'tree'; t.hp = NODES.tree.hp; t.regrowIn = 0;
+    S.pulses.set(key(gx, gy), S.time);
+    saveSoon();
+    return;
+  }
+  const secs = m.id === 'harvester' ? HARVESTER_SECS : CRANE_SECS;
   m.progress += dt / secs;
   if (m.progress < 1) return;
   m.progress = 0;
   // v36: mesin yang menghasilkan barang berhenti kalau item aktif sudah 150
   // (pohon Tree Generator bukan barang, tidak kena batas). Admin bebas.
   if (m.id !== 'treeGen' && !adminOn() && activeItemCount() >= ACTIVE_ITEM_LIMIT) return;
-  if (m.id === 'treeGen') { if ((m.input.TreeSeed || 0) > 0 && growTree(gx, gy)) { m.input.TreeSeed--; if (m.input.TreeSeed <= 0) delete m.input.TreeSeed; } }
-  else if (m.id === 'harvester') harvestNearestTree(m, gx, gy);
+  if (m.id === 'harvester') harvestNearestTree(m, gx, gy);
   else cranePull(m, gx, gy);
   SFX.play('craft');
 }

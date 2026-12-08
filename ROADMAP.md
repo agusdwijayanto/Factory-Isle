@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v80.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v81.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -519,3 +519,9 @@ Tes: headless 7/7 (`node ~/workspace/tmp-tests/verify-v79.js`): tanpa bahan rise
 - [x] Tidak ada mesin gratis: Sawhorse + Log Splitter riset $25 bangun $25 (save lama tetap terbuka). Sawhorse manual hanya jalan kalau pemain berdiri di sebelahnya di lahan. Harvester cuma pohon di belakang radius 3 petak (3 dalam, 3 lebar). Tree Generator makan 1 Bibit Pohon (item baru, beli SUPPLY $10, masuk lewat panel/conveyor) jadi 1 pohon, tebang 3 Log. Ore Generator dihapus (terpasang jadi Mining Drill). Drill makan Firelog + Drill Head, hasil 10 bijih per siklus.
 
 Tes: headless 13/13 (`node ~/workspace/tmp-tests/verify-v80.js`). Versi aset: ?v=80.
+
+## Sudah live — v81 (8 Des 2026)
+
+- [x] Tree Generator: pohon tumbuh di mesinnya sendiri, bibit kelihatan di mesin kalau masih ada isi (maks 10, panel + conveyor), tanpa bibit diam total, tanpa bar di mesin/panel. Pohon berdiri mesin berhenti, ditebang Harvester/pemain lalu bibit berikutnya tumbuh. Harvester tombol Area di panel, outline hijau area belakang radius 3 petak di lahan.
+
+Tes: headless 8/8 (`node ~/workspace/tmp-tests/verify-v81.js`) + screenshot outline terlihat. Versi aset: ?v=81.
