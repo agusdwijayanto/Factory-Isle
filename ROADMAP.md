@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v97.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v98.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -621,3 +621,9 @@ Versi aset: ?v=96.
 - [x] Klik luar panel nutup panel. Kepala panel, tab Jual/Beli, pencarian nempel waktu scroll. Daftar jual Exchange semua barang walau tas kosong.
 
 Versi aset: ?v=97.
+
+## Sudah live — v98 (9 Des 2026)
+
+- [x] Audit Claude: arbitrase Engine/WoodFrame/Dyed ditutup, buffer output mentok 30, petak mati pintu Kota dibersihkan, komentar harga disamakan.
+
+Versi aset: ?v=98.

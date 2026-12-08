@@ -51,8 +51,8 @@ const ITEMS = {
   Piano:        { name: 'Piano',         color: '#2c2833', price: 360 }, // riset 4.2 (kapal 360; NamuWiki 350-400)
   // v35: komponen Toko Perkakas (wiki Tools Shop): dijual toko ke pemain
   // 192/141, harga papan di bawahnya supaya tidak ada arbitrase (aturan v30).
-  Engine:       { name: 'Engine',        color: '#7d8894', price: 150 }, // turunan, di bawah harga toko 192
-  DrillHead:    { name: 'Drill Head',    color: '#c98f2e', price: 110 }, // turunan, di bawah harga toko 141
+  Engine:       { name: 'Engine',        color: '#7d8894', price: 150 }, // turunan, di bawah harga toko 186
+  DrillHead:    { name: 'Drill Head',    color: '#c98f2e', price: 110 }, // turunan, di bawah harga toko 133
   // v36: rantai emas (GoldOre dari Gunung, olah di Smelter) — harga Ingot
   // $120 / Plate $300 TURUNAN (NamuWiki dicek 2026-11-19, tidak ada harga
   // emas); Stone untuk Drill Head + Grinding Wheel; rantai pewarna;
@@ -148,7 +148,7 @@ const SHOPS = {
   // harga Textile 24 sudah ada (jangan ubah harga lama, perintah Agus).
   // Perbaikan: naikkan beli Dyed di Textile jadi 65, atau batasi stok.
   desert:     { name: 'Desert Village', sell: { WoodFrame: 60, Log: 9, Firelog: 14, Wheel: 293 }, buy: {} },
-  pirate:     { name: 'Kapal Toko', sell: Object.assign(harborSellTable(), { DyedTextiles: 22, Bed: 140, Engine: 190, Piano: 450, WoodFrame: 60, Wheel: 293 }), buy: {} }, // v37: Dyed 60->20 tutup arbitrase (premium pelabuhan: papan 16 x 1,2 = 19,2 dibulatkan 20)
+  pirate:     { name: 'Kapal Toko', sell: Object.assign(harborSellTable(), { DyedTextiles: 20, Bed: 140, Engine: 185, Piano: 450, WoodFrame: 57, Wheel: 293 }), buy: {} }, // v37: Dyed 60->20 tutup arbitrase (premium pelabuhan: papan 16 x 1,2 = 19,2 dibulatkan 20)
 };
 // Posisi toko: obj di grid = 'shop_' + id.
 // v50: toko kota disebar ke empat arah (tidak lagi menumpuk di baris utara).
