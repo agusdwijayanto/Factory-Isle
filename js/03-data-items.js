@@ -138,7 +138,7 @@ const SHOPS = {
   blacksmith: { name: 'Blacksmith', sell: { IronIngot: 27, CopperIngot: 20, BronzeIngot: 55 }, buy: { IronIngot: 30, CopperIngot: 23, BronzeIngot: 60, Nails: 31 } },
   toolshop:   { name: 'Tool Shop',  sell: { IronBeam: 95 }, buy: { IronBeam: 112, Engine: 186, DrillHead: 133 } },
   textile:    { name: 'Textile',    sell: { Textiles: 39, DyedTextiles: 18, Dye: 9, DyeCan: 18 }, buy: { Textiles: 42, DyedTextiles: 21, Dye: 11, DyeCan: 21 } },
-  exchange:   { name: 'Exchange',   sell: 'ALL', buy: { Plank: 10, Pillar: 20, Brick: 37, WoodFrame: 58, IronFrame: 100, IronBeam: 125, Coil: 38, Rack: 150, Barrel: 40 } },
+  exchange:   { name: 'Exchange',   sell: 'ALL', buy: { Plank: 10, Pillar: 20, Brick: 37, WoodFrame: 58, IronFrame: 100, IronBeam: 125, Coil: 38, Rack: 150, Barrel: 40, SeedOak: 5, DrillHead: 140, Engine: 195 } },
   harbor:     { name: 'Pelabuhan',  sell: harborSellTable(), buy: {} },
   supply:     { name: 'SUPPLY',     sell: { Sand: 5, Clay: 6, Brick: 33, Stone: 6, IronOre: 9, CopperOre: 7, TinOre: 11 }, buy: { Sand: 6, Clay: 8, Brick: 37, Stone: 8, IronOre: 12, CopperOre: 10, TinOre: 14, Rack: 140, Barrel: 38 } },
   // v36: desa gurun + kapal bajak laut di Pelabuhan — lokasi jual premium
@@ -526,7 +526,7 @@ const WAGON_SPEED_MULT = [1.6, 2.0, 2.5]; // kuda 0, 1, 2
 
 // Housing: batas dasar 600 (wiki Plots), tiap bangunan menambah pemakaian;
 // patung menambah batas. Angka pemakaian turunan (mesin paling berat).
-const HOUSING_BASE = 600;
+const HOUSING_BASE = 300; // diturunkan supaya lahan tidak kebanyakan bangunan dan lag
 const HOUSING_COST = { machine: 10, conveyor: 2, storage: 5, wall: 1, decor: 1, statue: 0 };
 const STATUES = {
   statueLion:    { name: 'Lion',       bonus: 50,  cost: 500 },

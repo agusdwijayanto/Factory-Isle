@@ -57,7 +57,7 @@ Object.assign(UI, {
       }
       body.appendChild(this.actionRow([
         ['Putar', () => { c.dir = (c.dir + 1) % 4; saveSoon(); }],
-        ['Hapus (+$100)', () => { S.money += 100; S.conveyors.delete(inspectKey); this.closeMachine(); this.refreshHUD(); saveSoon(); }],
+        ['Hapus', () => { S.conveyors.delete(inspectKey); this.closeMachine(); this.refreshHUD(); saveSoon(); }],
       ]));
       return;
     }

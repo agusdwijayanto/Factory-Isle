@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v94.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v95.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -603,3 +603,9 @@ Versi aset: ?v=93.
 - [x] Timer jual bar hijau di atas garis cokelat, tulisan sisa dihapus, kuota balik 1 tiap 36 detik penuh 3 menit. Air tidak bisa dilewati, Kapal Toko nempel dermaga, pulau palem hiasan.
 
 Versi aset: ?v=94.
+
+## Sudah live — v95 (9 Des 2026)
+
+- [x] Jembatan sungai Pelabuhan ke dermaga kapal. Hapus bangunan tidak balik uang. Exchange jual Seed Oak, Drill Head, Engine. Housing dasar 300.
+
+Versi aset: ?v=95.

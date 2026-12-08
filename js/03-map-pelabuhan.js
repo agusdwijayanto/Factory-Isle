@@ -29,6 +29,8 @@ function buildHarbor() {
   // turun kolom 18 ke teluk.
   terrain(harbor, rng(0, 18).map((gx) => [gx, 11]), 'water');
   terrain(harbor, rng(0, 14).map((gy) => [18, gy]), 'water');
+  // Jembatan menyeberangi sungai ke dermaga dan kapal.
+  terrain(harbor, [[7, 11], [8, 11]], 'bridge');
   // Dermaga menjorok ke laut.
   terrain(harbor, [[7, 17], [8, 17], [7, 18], [8, 18]], 'dock');
   // Pulau palem di teluk: 3 petak rumput, 2 palem, 1 petak mendarat (15,17).
