@@ -134,6 +134,10 @@ function frontCell(gx, gy, dir) {
 function convOutDirs(c) {
   if (c.id === 'conveyorDual') return [(c.dir + 3) % 4, (c.dir + 1) % 4];
   if (c.id === 'conveyorTri') return [(c.dir + 3) % 4, c.dir, (c.dir + 1) % 4];
+  // v78 Sorter: barang pilihan belok kiri/kanan, sisanya lurus.
+  if (c.id === 'sorter' && c.item && c.filter && c.item === c.filter) {
+    return [(c.dir + (c.side === 'left' ? 3 : 1)) % 4];
+  }
   return [c.dir];
 }
 // Arah keluar berikutnya menurut giliran (c.alt). Dipakai memilih tujuan
@@ -146,7 +150,7 @@ function convNextOut(c) {
 // kanan, dan depan adalah mulut keluar, tidak boleh sekaligus jadi mulut
 // masuk. Conveyor lama tetap menarik dari belakang, kiri, lalu kanan.
 function convPullDirs(c) {
-  if (c.id === 'conveyorDual' || c.id === 'conveyorTri') return [(c.dir + 2) % 4];
+  if (c.id === 'conveyorDual' || c.id === 'conveyorTri' || c.id === 'sorter') return [(c.dir + 2) % 4];
   return [(c.dir + 2) % 4, (c.dir + 3) % 4, (c.dir + 1) % 4];
 }
 // Depan bisa menerima barang ini? Syaratnya sama dengan cabang dorong:
@@ -156,10 +160,7 @@ function frontAccepts(gx, gy, dir, itemId) {
   const fk = key(f.gx, f.gy);
   const nextConv = S.conveyors.get(fk);
   // v36: Sorter di depan hanya menerima barang sesuai filternya.
-  if (nextConv && !nextConv.item) {
-    if (nextConv.id === 'sorter' && nextConv.filter && nextConv.filter !== itemId) return false;
-    return true;
-  }
+  if (nextConv && !nextConv.item) return true;
   const m = S.machines.get(fk);
   if (m && machineAccepts(m, itemId)) return true;
   const st = S.storages.get(fk);
@@ -173,7 +174,7 @@ function tryDeliver(c, gx, gy, dir, itemId) {
   const fk = key(f.gx, f.gy);
   const nextConv = S.conveyors.get(fk);
   // v36: dorong ke Sorter hanya kalau barangnya cocok dengan filter.
-  if (nextConv && !nextConv.item && (!nextConv.filter || nextConv.filter === itemId)) { nextConv.item = itemId; c.item = null; return true; }
+  if (nextConv && !nextConv.item) { nextConv.item = itemId; c.item = null; return true; }
   const m = S.machines.get(fk);
   if (m && machineAccepts(m, itemId)) {
     m.input[itemId] = (m.input[itemId] || 0) + 1;
@@ -214,11 +215,12 @@ function updateConveyors(dt) {
       // ke SEMUA arah keluarnya.
       const pullDirs = convPullDirs(c);
       const outs = convOutDirs(c);
+      const outsFor = (id) => c.id === 'sorter' ? convOutDirs({ ...c, item: id }) : outs;
       for (const d of pullDirs) {
         const m = S.machines.get(key(gx + DIRS[d].dx, gy + DIRS[d].dy));
         if (!m) continue;
-        const outId = Object.keys(m.output).find((id) => m.output[id] > 0 && (!c.filter || c.filter === id)
-          && outs.some((od) => frontAccepts(gx, gy, od, id)));
+        const outId = Object.keys(m.output).find((id) => m.output[id] > 0
+          && outsFor(id).some((od) => frontAccepts(gx, gy, od, id)));
         if (!outId) continue;
         m.output[outId]--;
         if (m.output[outId] <= 0) delete m.output[outId];

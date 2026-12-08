@@ -87,6 +87,8 @@ function loadGame() {
   S.wagon = data.wagon || null;
   S.machines = new Map(data.machines || []);
   S.conveyors = new Map(data.conveyors || []);
+  // v78: Inclined Conveyor dihapus; yang terpasang jadi conveyor biasa.
+  for (const c of S.conveyors.values()) if (c.id === 'conveyorTilt') c.id = 'conveyor';
   S.storages = new Map(data.storages || []);
   S.walls = new Map(data.walls || []);
   S.decor = new Map(data.decor || []);

@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v77.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v78.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -501,3 +501,9 @@ Tes: headless 9/9 (`node ~/workspace/tmp-tests/verify-v76.js`). Versi aset: ?v=7
 - [x] Wagon menghadap ikut arah jalan: kanan/atas menghadap kanan, kiri/bawah dibalik cermin menghadap kiri (`face` di wagon, ikut tersimpan; parkir mempertahankan arah terakhir).
 
 Tes: headless 5/5 (`node ~/workspace/tmp-tests/verify-v77.js`): piksel kuda kanan/kiri, face berubah 1,-1,-1,1 untuk jalan kanan/bawah/kiri/atas, nol pageerror. Dump dua arah dilihat sendiri. Versi aset: ?v=77.
+
+## Sudah live — v78 (8 Des 2026)
+
+- [x] Inclined Conveyor dihapus dari menu; yang terpasang jadi conveyor biasa saat load. Sorter cara kerja baru: desain sama conveyor biasa (hijau masuk merah keluar, titik ungu penanda, atlas col 4 baris 26-29), barang pilihan belok kiri/kanan, sisanya lurus; arah lurus dari putaran waktu menaruh, belok + barang dipilih di panel ketuk Sorter tombol < Kiri / Kanan >.
+
+Tes: headless 8/8 (`node ~/workspace/tmp-tests/verify-v78.js`): menu tanpa Inclined, Plank belok kanan/kiri, Pillar lurus, inclined lama terkonversi, sprite hijau+merah tidak luber, nol pageerror. Versi aset: ?v=78.

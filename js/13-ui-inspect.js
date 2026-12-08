@@ -21,7 +21,7 @@ Object.assign(UI, {
         : c.id === 'sorter' ? 'Sorter'
         : c.id === 'conveyorDual' ? 'Dual Conveyor'
         : c.id === 'conveyorTri' ? 'Tri Conveyor' : 'Conveyor';
-      body.appendChild(el('div', c.id === 'sorter' ? 'Hanya melewatkan 1 jenis barang (pilih di bawah).'
+      body.appendChild(el('div', c.id === 'sorter' ? 'Barang pilihan belok ke sisi, sisanya lurus. Pilih barang dan arah belok di bawah.'
         : c.id === 'conveyorDual' ? 'Masuk dari belakang; keluar kiri + kanan bergantian, mulai dari kiri.'
         : c.id === 'conveyorTri' ? 'Masuk dari belakang; keluar kiri + tengah + kanan bergantian, mulai dari kiri.'
         : 'Mengalirkan item searah panah.', 'mp-desc'));
@@ -35,8 +35,16 @@ Object.assign(UI, {
         colorRow.appendChild(b);
       }
       body.appendChild(colorRow);
-      // v36: Sorter — pilih 1 jenis barang yang dilewatkan (null = semua).
+      // v78: Sorter — pilih barang yang belok + arah belok < kiri / kanan >.
       if (c.id === 'sorter') {
+        const sideRow = el('div', null, 'mp-recipes');
+        for (const [side, label] of [['left', '< Kiri'], ['right', 'Kanan >']]) {
+          const b = el('button', label);
+          if ((c.side || 'right') === side) b.className = 'on';
+          b.addEventListener('click', () => { c.side = side; saveSoon(); this.renderInspect(); });
+          sideRow.appendChild(b);
+        }
+        body.appendChild(sideRow);
         const filterRow = el('div', null, 'mp-recipes');
         const choices = [null, 'Log', 'Plank', 'Firelog', 'IronOre', 'CopperOre', 'TinOre', 'Sand', 'Clay', 'Cotton', 'IronIngot', 'Brick', 'WoodFrame'];
         for (const fid of choices) {

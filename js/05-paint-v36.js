@@ -52,20 +52,13 @@ Object.assign(PAINTERS, {
     g.closePath(); g.fill();
     g.fillStyle = '#f2ede0'; g.fillRect(cx + 3, gy - 41, 2, 2);
   },
-  // Sorter: belah ketupat conveyor + corong ungu di atasnya.
-  sorter: (g, ox, oy) => {
-    const cx = ox + 32, cy = oy + 32;
-    g.beginPath();
-    g.moveTo(cx, cy - 11); g.lineTo(cx + 23, cy); g.lineTo(cx, cy + 11); g.lineTo(cx - 23, cy);
-    g.closePath(); g.fillStyle = '#3a2a4a'; g.fill();
-    g.strokeStyle = '#9a6a9a'; g.lineWidth = 1.5; g.stroke();
-    g.fillStyle = '#9a6a9a';
-    g.beginPath();
-    g.moveTo(cx - 10, cy - 24); g.lineTo(cx + 10, cy - 24);
-    g.lineTo(cx + 4, cy - 10); g.lineTo(cx - 4, cy - 10);
-    g.closePath(); g.fill();
-    g.fillStyle = '#e8b64c';
-    g.beginPath(); g.moveTo(cx, cy - 20); g.lineTo(cx + 4, cy - 14); g.lineTo(cx, cy - 8); g.lineTo(cx - 4, cy - 14); g.closePath(); g.fill();
+  // v78: Sorter desain sama conveyor biasa (hijau masuk, merah keluar),
+  // titik ungu kecil di tengah sebagai penanda.
+  sorter: (g, ox, oy, cell, opts) => {
+    P_beltTile(g, ox, oy, [], (opts && opts.dir) || 0);
+    g.fillStyle = '#9A6A9A';
+    g.beginPath(); g.arc(ox + 32, oy + 32, 3.2, 0, 6.29); g.fill();
+    g.strokeStyle = '#5A3A5A'; g.lineWidth = 1; g.stroke();
   },
   // Storage Barrel: tong kayu.
   barrel: (g, ox, oy) => {

@@ -786,9 +786,11 @@
       "w": 1
     },
     "sorter": {
-      "col": 1,
+      "col": 4,
+      "dirs": 4,
+      "frames": 1,
       "h": 1,
-      "row": 14,
+      "row": 26,
       "w": 1
     },
     "splitter": {
