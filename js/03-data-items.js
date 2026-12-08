@@ -554,6 +554,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v77', 'Wagon menghadap ikut arah jalan: ke kanan dan ke atas kuda menghadap kanan, ke kiri dan ke bawah gambarnya dibalik cermin menghadap kiri. Parkir mempertahankan arah terakhir.'],
   ['v76', 'Gambar bangunan Auto Seller dikecilin jadi 75% supaya pas satu petak.'],
   ['v75', 'Auto Seller jadi bangunan peti emas corong di menu Storages, terbuka sesudah beli di Mayor. Barang yang masuk lewat conveyor langsung terjual tiap 5 detik; cara lama yang menyedot semua output mesin dan storage dihapus.'],
   ['v74', 'Kereta sekarang digambar satu rangkaian nempel, gerbong di kiri lokomotif di kanan. Di Pelabuhan posisi dibalik, lokomotif di ujung depan dan gerbong di belakangnya.'],

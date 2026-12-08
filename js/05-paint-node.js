@@ -6,11 +6,11 @@
 // 3 kanvas beraksen, 4 mewah emas). Kuda kedua agak ke atas, warna
 // cokelat dekat dengan kuda pertama. Koordinat kotak 64: cx tengah,
 // gy tanah, s skala.
-function P_wagon(g, cx, gy, s, horses, level) {
+function P_wagon(g, cx, gy, s, horses, level, face) {
   const lv = level || 2;
   g.save();
   g.translate(cx, gy);
-  g.scale(s, s);
+  g.scale(s * (face === -1 ? -1 : 1), s); // v77: cermin ikut arah jalan
   g.fillStyle = 'rgba(0,0,0,0.18)';
   g.beginPath(); g.ellipse(0, 1, 30, 4, 0, 0, 6.29); g.fill();
   const horse = (hx, hy, body, dark) => {

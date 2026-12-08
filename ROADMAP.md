@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v76.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v77.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -495,3 +495,9 @@ Tes: headless 9/9 (`node ~/workspace/tmp-tests/verify-v75.js`): menu + kunci, ti
 - [x] Gambar Auto Seller dikecilin jadi 75% atas permintaan Agus, pas satu petak.
 
 Tes: headless 9/9 (`node ~/workspace/tmp-tests/verify-v76.js`). Versi aset: ?v=76.
+
+## Sudah live — v77 (8 Des 2026)
+
+- [x] Wagon menghadap ikut arah jalan: kanan/atas menghadap kanan, kiri/bawah dibalik cermin menghadap kiri (`face` di wagon, ikut tersimpan; parkir mempertahankan arah terakhir).
+
+Tes: headless 5/5 (`node ~/workspace/tmp-tests/verify-v77.js`): piksel kuda kanan/kiri, face berubah 1,-1,-1,1 untuk jalan kanan/bawah/kiri/atas, nol pageerror. Dump dua arah dilihat sendiri. Versi aset: ?v=77.

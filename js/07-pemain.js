@@ -187,6 +187,8 @@ function updatePlayer(dt) {
     const speed = isRiding() ? WALK_SPEED * wagonSpeedMult() : (onWater ? WALK_SPEED * 0.5 : WALK_SPEED);
     const step = speed * dt;
     p.dir = dirToward(p.fx, p.fy, tx, ty);
+    // v77: wagon menghadap ikut arah jalan (kanan/atas = kanan, kiri/bawah = kiri).
+    if (isRiding()) S.wagon.face = (p.dir === 0 || p.dir === 3) ? 1 : -1;
     p.walkT += dt;
     p.frame = Math.floor(p.walkT * 6) % 3;
     if (dist <= step) {
