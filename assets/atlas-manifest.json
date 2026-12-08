@@ -647,6 +647,12 @@
       "row": 7,
       "w": 1
     },
+    "railBendW": {
+      "col": 2,
+      "h": 1,
+      "row": 25,
+      "w": 1
+    },
     "railStop": {
       "col": 3,
       "h": 1,

@@ -104,6 +104,19 @@ Object.assign(PAINTERS, {
     g.beginPath(); g.moveTo(ox + 42, oy + 32); g.lineTo(ox + 38, oy + 40); g.stroke();
     g.beginPath(); g.moveTo(ox + 38, oy + 24); g.lineTo(ox + 42, oy + 32); g.stroke();
   },
+  // Tikungan L cermin railBend: kaki barat (arah railX) bertemu kaki
+  // selatan (arah railY) — rel Belantara Sunyi belok ke Kota (v66).
+  railBendW: (g, ox, oy, c) => {
+    P_ground(g, ox + 32, oy + 32, '#C9C6C0');
+    g.strokeStyle = '#B9AE93'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(ox + 32, oy + 35); g.lineTo(ox + 20, oy + 41); g.stroke();
+    g.beginPath(); g.moveTo(ox + 32, oy + 29); g.lineTo(ox + 13, oy + 38); g.stroke();
+    g.beginPath(); g.moveTo(ox + 32, oy + 35); g.lineTo(ox + 13, oy + 26); g.stroke();
+    g.beginPath(); g.moveTo(ox + 32, oy + 29); g.lineTo(ox + 20, oy + 23); g.stroke();
+    g.strokeStyle = '#8B7355'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(ox + 22, oy + 32); g.lineTo(ox + 26, oy + 40); g.stroke();
+    g.beginPath(); g.moveTo(ox + 26, oy + 24); g.lineTo(ox + 22, oy + 32); g.stroke();
+  },
   // Ujung rel (terminus): rel seperti railY + palang merah di ujung atas.
   railStop: (g, ox, oy, c) => {
     P_ground(g, ox + 32, oy + 32, '#C9C6C0');

@@ -41,8 +41,7 @@ function buildTown() {
   put(town, [[5, 7]], 'planter');
   put(town, [[12, 5]], 'bench');
   put(town, [[13, 5]], 'mailbox');
-  put(town, [[1, 4]], 'campTipi');
-  put(town, [[2, 4]], 'campfire');
+  // v66: perkemahan (campTipi + campfire) pindah ke Bukit Angin (Blok 3).
   terrain(town, [[4, 1], [6, 1], [12, 1], [13, 1]], 'clay');
   return town;
 }

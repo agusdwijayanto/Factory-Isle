@@ -12,7 +12,7 @@ function groundSprite(t, gx, gy) {
     : t === 'platform' ? 'platform' : t === 'dock' ? 'dock'
     : t === 'road' ? 'road' : t === 'railX' ? 'railX'
     : t === 'railY' ? 'railY' : t === 'railStop' ? 'railStop'
-    : t === 'railBend' ? 'railBend'
+    : t === 'railBend' ? 'railBend' : t === 'railBendW' ? 'railBendW'
     : 'grass' + Math.floor(hash2(gx, gy) * 4);
 }
 

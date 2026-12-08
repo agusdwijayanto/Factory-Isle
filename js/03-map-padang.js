@@ -13,6 +13,9 @@
 // v61: Lembah Hijau PISAH jadi map sendiri (meadow_e) — Blok 3 (Bukit Angin)
 // cuma jalan, Blok 6 (Lembah Hijau) jalan + Plot. Jalan Blok 3 diteruskan
 // sampai tepi timur (z=20) supaya pintu timur ke Lembah Hijau ada di jalan.
+// v66: jalan Blok 3 dipotong lagi jadi (11,1-5) saja, pintu timur ke Lembah
+// Hijau dihapus (Lembah Hijau lewat Kota); perkemahan (tipi + api unggun)
+// pindah dari Kota ke sini, api unggun (16,11).
 // v51: varian UTARA membawa petak putih plot di (10,9) — diinjak langsung
 // pindah ke lahan.
 // v62: Padang Ilalang (Blok 7) dan Savana Selatan (Blok 8) PISAH jadi map
@@ -25,18 +28,22 @@ function buildMeadow() {
   const g = makeGrid(MAP_W, MAP_H);
   // Pasir tepi: utara kolom 2.
   terrain(g, [[2, 4], [2, 11], [2, 17]], 'sand');
-  // v61: jalan Blok 3 (Bukit Angin) diteruskan sampai tepi timur (z=20)
-  // supaya pintu timur ke Lembah Hijau ada di jalan, bukan di rumput.
-  roadAt(g, rng(0, 19).map((gx) => [gx, 9]));
+  // v66: jalan Blok 3 cuma (11,1-5), tidak tembus ke Lembah Hijau.
+  roadAt(g, rng(0, 4).map((gx) => [gx, 9]));
+  // v66: perkemahan pindah dari Kota — api unggun (16,11), tipi sebelahan
+  // di baratnya (16,10), susunan sama kayak dulu di Kota.
+  put(g, [[9, 4]], 'campTipi');
+  put(g, [[10, 4]], 'campfire');
   put(g, [[3, 4], [4, 8], [15, 4], [16, 10], [3, 15], [14, 16], [6, 12], [17, 8]], 'tree'); // (4,9)->(4,8): jalan baris 9 (utara)
   put(g, [[5, 3], [12, 4], [7, 8], [13, 13], [4, 17], [11, 17]], 'flowers'); // (7,9)->(7,8): jalan baris 9
   put(g, [[11, 7], [12, 15]], 'lantern'); // (10,7)->(11,7) jalan 10, (12,14)->(12,15) cabang 14
   return g;
 }
 
-// v62: Padang Ilalang (Blok 7) map sendiri — sungai + jalan + jembatan,
-// tanpa rel (rel cuma di Blok 8). Pintu utara (14,0) ke Hutan Kapas,
-// pintu timur (19,5) ke Savana Selatan.
+// v62: Padang Ilalang (Blok 7) map sendiri — sungai + jalan, tanpa rel
+// (rel cuma di Blok 8). Pintu utara (14,0) ke Hutan Kapas, pintu timur
+// (19,5) ke Savana Selatan. v66: jalan barat (15,1-14) dihapus (buntu,
+// tidak ada pintu barat), sisa bentuk L; jembatan (15,2) jadi sungai lagi.
 function buildMeadowS() {
   const g = makeGrid(MAP_W, MAP_H);
   // Sungai: kolom 1 dari utara (lanjutan Hutan Kapas), belok timur di
@@ -44,11 +51,10 @@ function buildMeadowS() {
   terrain(g, rng(0, 11).map((gy) => [1, gy]), 'water');
   terrain(g, rng(1, 19).map((gx) => [gx, 11]), 'water');
   terrain(g, [[17, 4], [17, 18]], 'sand');
-  // Jalan: baris 5 mendatar sampai tepi timur (pintu ke Blok 8), kolom 14
-  // turun dari utara (Blok 4) ke baris 5.
-  roadAt(g, rng(0, 19).map((gx) => [gx, 5]));
+  // Jalan bentuk L: kolom 14 turun dari utara (Blok 4) ke baris 5, lalu
+  // baris 5 ke timur sampai pintu Blok 8. Barat baris 5 dihapus (v66).
+  roadAt(g, rng(14, 19).map((gx) => [gx, 5]));
   roadAt(g, rng(0, 5).map((gy) => [14, gy]));
-  terrain(g, [[1, 5]], 'bridge'); // jalan baris 5 menyeberang sungai kolom 1
   put(g, [[3, 4], [4, 8], [15, 4], [16, 10], [3, 15], [14, 16], [6, 12], [17, 8]], 'tree');
   put(g, [[6, 3], [12, 4], [7, 9], [14, 13], [4, 17], [11, 18]], 'flowers');
   put(g, [[10, 7], [12, 14]], 'lantern');

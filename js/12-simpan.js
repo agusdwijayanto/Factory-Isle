@@ -128,13 +128,17 @@ function loadGame() {
     || S.maps.town.grid[7][18].obj === 'train'
     || S.maps.town.grid[0][8].t === 'road'
     || S.maps.town.grid[0][9].t === 'railY'
-    || S.maps.town.grid[10][14].obj === 'lantern');
+    || S.maps.town.grid[10][14].obj === 'lantern'
+    // v66: perkemahan pindah ke Bukit Angin — simpan lama masih punya di kota.
+    || S.maps.town.grid[4][1].obj === 'campTipi');
   // v61: petak putih pindah ke map Lembah Hijau sendiri (meadow_e) —
   // simpan lama yang masih punya petak putih di meadow_n dibangun ulang.
-  // Jalan Blok 3 diteruskan sampai tepi timur (19,9) untuk pintu timur.
+  // v66: jalan Blok 3 dipotong jadi (11,1-5), pintu timur dihapus, dan
+  // perkemahan pindah ke sini (api unggun (16,11) = grid[4][10]).
   const meadowNStale = S.maps.meadow_n && (S.maps.meadow_n.grid[9][10].obj === 'plotpad'
     || S.maps.meadow_n.grid[9][11].obj === 'plotsign'
-    || S.maps.meadow_n.grid[9][19].t !== 'road' // v61: jalan harus sampai pintu timur
+    || S.maps.meadow_n.grid[9][19].t === 'road' // v66: jalan tembus lama
+    || S.maps.meadow_n.grid[4][10].obj !== 'campfire' // v66: perkemahan harus ada
     // v56: sungai dan rel keluar dari Padang Rumput (Blok 3+6).
     || S.maps.meadow_n.grid[0][9].t === 'railY'
     || S.maps.meadow_n.grid[0][1].t === 'water'
@@ -170,7 +174,9 @@ function loadGame() {
     || S.maps.forest.grid[0][8].t === 'road'
     || S.maps.forest.grid[8][10].t === 'road'
     || S.maps.forest.grid[5][10].t === 'railX'
-    || S.maps.forest.grid[5][12].obj === 'dyeplant');
+    || S.maps.forest.grid[5][12].obj === 'dyeplant'
+    // v66: rel belok selatan (1-2,19) ke Kota — simpan lama belum punya.
+    || S.maps.forest.grid[19][18].t !== 'railY');
   // v56: Hutan Kapas kehilangan stasiun/kereta/rel — simpan lama yang masih
   // punya dibangun ulang sekali (cek "masih ada").
   const forest2Stale = S.maps.forest2 && (S.maps.forest2.grid[7][9].obj === 'train'
@@ -199,7 +205,9 @@ function loadGame() {
     || S.maps.meadow_s.grid[9][18].t === 'railBend'
     || S.maps.meadow_s.grid[9][18].t === 'railY'
     || S.maps.meadow_s.grid[0][18].t === 'railY'
-    || S.maps.meadow_s.grid[9][19].t === 'railX');
+    || S.maps.meadow_s.grid[9][19].t === 'railX'
+    // v66: jalan barat (15,1-14) + jembatan (15,2) dihapus.
+    || S.maps.meadow_s.grid[5][1].t === 'bridge');
   // v62: map Savana Selatan baru — simpan lama tidak punya, dibangun ulang.
   const meadowSEStale = !S.maps.meadow_se
     || S.maps.meadow_se.grid[11][2].t !== 'water'
@@ -244,14 +252,14 @@ function loadGame() {
   // ada", supaya lahan baru tidak dibangun ulang tiap muat). Mesin dan
   // ekspansi tetap (mesin tersimpan terpisah di S.machines, bukan di grid).
   const pg = S.maps.plot ? gatePos() : null;
-  // v64: gerbang keluar lahan di (8, h-1) sekarang JALAN + objek `gate`.
-  // Kuncinya "HARUS ada" (bukan "masih ada") karena petaknya memang harus
-  // selalu jadi gerbang sesudah v64; simpan v56-v63 yang masih rumput
-  // kosong di situ dibangun ulang SEKALI, sesudah itu tidak lagi.
+  // v66: pintu in/out lahan cukup TANAH (road) tanpa gerbang/papan.
+  // Kuncinya "HARUS tanah, TIDAK BOLEH ada gerbang": simpan v64-v65 yang
+  // masih punya objek `gate` di selatan, atau pintu utara belum tanah,
+  // dibangun ulang SEKALI, sesudah itu tidak lagi.
   const pgT = pg ? S.maps.plot.grid[pg.gy][pg.gx] : null;
   const plotStale = S.maps.plot && (pgT.t !== 'road'
-    || pgT.obj !== 'gate'
-    || S.maps.plot.grid[0][8].t === 'road'
+    || pgT.obj === 'gate'
+    || S.maps.plot.grid[0][8].t !== 'road'
     || S.maps.plot.grid[Math.floor(S.maps.plot.h / 2)][1].t === 'water'
     || S.maps.plot.grid[Math.floor(S.maps.plot.h / 2)][9].t === 'railY'
     // v52: simpan v51 punya bangunan beli wagon di lahan (5, h-2) — sekarang
@@ -266,8 +274,7 @@ function loadGame() {
   }
   if (plotStale) {
     // Lahan: rumput semua di ukuran lahan saat ini (ekspansi ikut terjaga),
-    // gerbang keluar di (8, h-1) = JALAN + objek `gate` (v64, Agus (1,9))
-    // dan (8,0) — (8,0) gerbang koordinat saja, bukan terrain.
+    // pintu in/out (8,0) dan (8, h-1) = TANAH cokelat tanpa gerbang (v66).
     const m = S.maps.plot;
     const g = makeGrid(m.w, m.h);
     stampPlotColumns(g);

@@ -417,8 +417,18 @@ Tes: headless 40/40 (`node ~/workspace/factory-isle-cek-v64.js`). Browser (Chrom
 
 Tes: headless 57/57 (`node ~/workspace/tmp-tests/verify-v65.js`): manifest json = embedded = termuat; 12 varian sprite (biasa/Dual/Tri x 4 arah) piksel ujung masuk hijau, ujung keluar merah, warna papan nol, luas garis cukup; bbox lukisan langsung di dalam sel 64 (nol luber); giliran Dual 3/3, Tri 2/2/2; harga 100/150/200; menu lengkap; CHANGELOG teratas v65; nol error konsol game. Screenshot dunia + dump sel atlas dilihat sendiri. Versi aset: ?v=65.
 
+## Sudah live — v66 (8 Des 2026)
+
+- [x] Pintu lahan cukup TANAH cokelat di utara (8,0) dan selatan (8, h-1); gerbang kayu + papan LEMBAH v64 dihapus (kata Agus: "cukup tanah aja, ga usah pake tanda"). `stampPlotColumns` mengecap dua pintu + membersihkan tanah pintu lama yang bergeser ke tengah kolom 8 sesudah ekspansi. Kunci migrasi `plotStale` dibalik: harus tanah, tidak boleh ada objek `gate`. Teks Bantuan disesuaikan. (`js/03-map-lahan.js`, `js/12-simpan.js`, `index.html`.)
+- [x] Rel Belantara Sunyi belok selatan di ujung timur (1-2,19) nyambung ke rel Kota; tikungan baru `railBendW` (kaki barat + selatan, cermin `railBend`) di atlas col 2 baris 25 + cabang `groundSprite`. (`js/03-map-hutan.js`, `js/05-paint-tanah.js`, `js/05-render.js`, `js/04-atlas.js`, `assets/atlas-manifest.json`.)
+- [x] Bukit Angin: jalan dipotong jadi (11,1-5), pintu timur ke Lembah Hijau dihapus dari `MAP_EXITS` (Lembah Hijau lewat Kota); perkemahan tipi + api unggun pindah dari Kota ke Bukit Angin, api unggun (16,11), tipi (16,10). (`js/03-map-padang.js`, `js/03-map-kota.js`, `js/03-data-items.js`.)
+- [x] Padang Ilalang: jalan barat buntu (15,1-14) dihapus, sisa bentuk L (15,15-20) + (15-20,15); jembatan (15,2) jadi sungai lagi. (`js/03-map-padang.js`.)
+- [x] Stale check semua map yang berubah diperbarui (forest, meadow_n, town, meadow_s, plot) supaya save lama dibangun ulang sekali lalu stabil.
+
+Tes: headless 35/35 (`node ~/workspace/tmp-tests/verify-v66.js`): petak rel/tikungan/jalan/perkemahan persis angka Agus, pintu Bukit Angin cuma barat, jalan kaki sampai perkemahan dan pintu timur Ilalang, manifest railBendW sinkron + sel tidak kosong, pintu lahan tanah tanpa objek + keluar dua pintu ke Lembah Hijau + ekspansi 18x13 nol tanah nyasar, migrasi save gaya v65 (4 map + lahan: gerbang jadi tanah, tanaman lahan hilang sekali, mesin/uang/tas tetap, muat kedua stabil), nol error konsol game. Empat screenshot (Bukit Angin, Belantara Sunyi, Padang Ilalang, Lahan) dilihat sendiri. Versi aset: ?v=66.
+
 - Rantai tekstil + Bronze Cannon, quest/trust NPC, Fuel meter terpisah, irigasi, bangunan logika, multi-save
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v65.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v66.
