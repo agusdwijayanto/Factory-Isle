@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
           for (let i = 1; i <= 9; i++) {
             const c = document.createElement('div');
             c.textContent = BLOCKS[i].name;
-            c.style.cssText = 'font-size:10px;text-align:center;padding:6px 2px;border-radius:6px;background:' + (currentBlock() === i ? '#2FBF4A' : 'rgba(127,127,127,.25)') + ';color:' + (currentBlock() === i ? '#fff' : 'inherit');
+            c.style.cssText = 'font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 2px;border-radius:8px;border:2px solid ' + (currentBlock() === i ? '#1E7A34' : 'rgba(127,127,127,.4)') + ';background:' + (currentBlock() === i ? '#2FBF4A' : 'rgba(127,127,127,.18)') + ';color:' + (currentBlock() === i ? '#fff' : 'inherit');
             mm.appendChild(c);
           }
         }

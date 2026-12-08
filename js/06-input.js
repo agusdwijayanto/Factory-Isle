@@ -132,6 +132,8 @@ const KEY_DIR = {
 };
 
 document.addEventListener('keydown', (e) => {
+  // Lagi ngetik di kolom cari: tombol WASD buat ngetik, bukan jalan.
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
   if (e.key === 'Escape') {
     if (S.placing) UI.cancelPlacing();
     else UI.closeAll();
