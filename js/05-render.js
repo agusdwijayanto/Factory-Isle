@@ -161,9 +161,9 @@ function render() {
         Atlas.draw(ctx, d.id, x, y + 6 * z, z);
         if (GLOWS[d.id]) { const [dx, dy, r, a] = GLOWS[d.id]; glows.push({ x: x + dx * z, y: y + dy * z, r: r * z, a }); }
       }
-      // v35: wagon digambar di petaknya (ikut pemain saat ditunggangi).
+      // v71: wagon 2D datar digambar langsung, kuda ikut upgrade (0/1/2).
       if (S.wagon && S.wagon.map === S.map && S.wagon.gx === gx && S.wagon.gy === gy) {
-        Atlas.draw(ctx, 'wagon', x, y + 6 * z, z);
+        P_wagon(ctx, x, y + 6 * z, z, S.wagon.horses || 0);
       }
       ctx.restore();
     }

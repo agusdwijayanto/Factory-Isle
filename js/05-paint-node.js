@@ -1,5 +1,69 @@
 // Node panen dan hiasan alam: pohon, tunggul, bijih, kapas, lentera,
 // bunga, wagon, patung, badge, tanda plot, camp + prop kota (v48).
+// v71: wagon 2D datar (pilihan Agus): kanvas KOTAK ujung agak bulat,
+// badan kayu, roda jari-jari, kuda di depan ikut upgrade (0/1/2).
+// Koordinat dalam kotak 64: cx tengah, gy tanah, s skala.
+function P_wagon(g, cx, gy, s, horses) {
+  g.save();
+  g.translate(cx, gy);
+  g.scale(s, s);
+  g.fillStyle = 'rgba(0,0,0,0.18)';
+  g.beginPath(); g.ellipse(0, 1, 30, 4, 0, 0, 6.29); g.fill();
+  const horse = (hx, hy, body, dark) => {
+    g.strokeStyle = dark; g.lineWidth = 2.4; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(hx - 11, hy - 14); g.quadraticCurveTo(hx - 15, hy - 6, hx - 13, hy + 1); g.stroke();
+    g.fillStyle = body; g.strokeStyle = '#5F3D22'; g.lineWidth = 1.2;
+    g.beginPath(); g.ellipse(hx, hy - 13, 12, 6, 0, 0, 6.29); g.fill(); g.stroke();
+    g.beginPath();
+    g.moveTo(hx + 8, hy - 16); g.lineTo(hx + 15, hy - 25); g.lineTo(hx + 20, hy - 22); g.lineTo(hx + 14, hy - 11);
+    g.closePath(); g.fill(); g.stroke();
+    g.beginPath();
+    g.moveTo(hx + 15, hy - 25); g.lineTo(hx + 24, hy - 20); g.lineTo(hx + 22, hy - 15); g.lineTo(hx + 14, hy - 18);
+    g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = dark;
+    g.beginPath();
+    g.moveTo(hx + 9, hy - 17); g.lineTo(hx + 14, hy - 27); g.lineTo(hx + 17, hy - 25); g.lineTo(hx + 12, hy - 15);
+    g.closePath(); g.fill();
+    g.strokeStyle = body; g.lineWidth = 3;
+    for (const [lx, dx] of [[-8, -2], [-4, 0], [5, 2], [9, 4]]) {
+      g.beginPath(); g.moveTo(hx + lx, hy - 8); g.lineTo(hx + lx + dx, hy); g.stroke();
+    }
+    g.fillStyle = '#2C1C0E';
+    g.beginPath(); g.arc(hx + 19, hy - 21, 1.1, 0, 6.29); g.fill();
+  };
+  if (horses >= 2) horse(13, -5, '#8A5A33', '#2E2015');
+  // batang penarik dari badan ke kuda
+  if (horses >= 1) {
+    g.strokeStyle = '#7A5230'; g.lineWidth = 2; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(-2, -11); g.lineTo(10, -10); g.stroke();
+  }
+  // kanvas kotak ujung agak bulat
+  g.fillStyle = '#F2EAD8'; g.strokeStyle = '#7A5230'; g.lineWidth = 1.6;
+  g.beginPath();
+  g.roundRect(-30, -34, 30, 20, [7, 7, 2, 2]);
+  g.fill(); g.stroke();
+  g.strokeStyle = '#D8C9A8'; g.lineWidth = 1.6;
+  g.beginPath(); g.moveTo(-22, -33); g.lineTo(-22, -15); g.moveTo(-12, -33); g.lineTo(-12, -15); g.stroke();
+  // badan kayu
+  g.fillStyle = '#9B6B45'; g.strokeStyle = '#5F3D22'; g.lineWidth = 1.4;
+  g.beginPath(); g.roundRect(-31, -15, 32, 8, 2); g.fill(); g.stroke();
+  g.strokeStyle = '#6E4A2E'; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(-31, -11); g.lineTo(1, -11); g.stroke();
+  // roda jari-jari
+  for (const rx of [-22, -7]) {
+    g.strokeStyle = '#5F3D22'; g.lineWidth = 2.4;
+    g.beginPath(); g.arc(rx, -6, 6, 0, 6.29); g.stroke();
+    g.strokeStyle = '#7A5230'; g.lineWidth = 1.2;
+    g.beginPath();
+    g.moveTo(rx - 5, -6); g.lineTo(rx + 5, -6);
+    g.moveTo(rx, -11); g.lineTo(rx, -1);
+    g.stroke();
+    g.fillStyle = '#D9B078';
+    g.beginPath(); g.arc(rx, -6, 1.8, 0, 6.29); g.fill();
+  }
+  if (horses >= 1) horse(17, 0, '#A9744F', '#3A2A1A');
+  g.restore();
+}
 Object.assign(PAINTERS, {
   tree: (g, ox, oy) => {
     const cx = ox + 32, gy = oy + 60;
@@ -75,95 +139,11 @@ Object.assign(PAINTERS, {
     });
   },
 
-  // ---- v35: wagon; v51 digambar ulang ikut game asli (WagonLvMax):
-  // dua lembu berkuk di depan, peti papan dengan tonggak, kanvas putih
-  // setengah tabung, roda kayu besar-belakang/kecil-depan, alas biru navy.
-  wagon: (g, ox, oy) => {
-    const cx = ox + 32, gy = oy + 60;
-    P_shadow(g, cx, gy, 19);
-    // ---- lembu (dua, krem-putih, tanduk pucat, berkuk) ----
-    const ox1 = (bx, by, s) => {
-      g.fillStyle = '#F5F0E6';
-      g.beginPath(); g.ellipse(bx, by, 9 * s, 6 * s, 0, 0, 6.29); g.fill();
-      g.strokeStyle = P_OL; g.lineWidth = 1; g.stroke();
-      g.fillStyle = '#DED2BD';
-      g.beginPath(); g.ellipse(bx, by + 2.5 * s, 8 * s, 3 * s, 0, 0, 6.29); g.fill();
-      // kepala menunduk di depan (+x)
-      g.fillStyle = '#F5F0E6';
-      g.beginPath(); g.ellipse(bx + 8 * s, by + 3 * s, 4.4 * s, 3.6 * s, 0.5, 0, 6.29); g.fill();
-      g.strokeStyle = P_OL; g.stroke();
-      // tanduk
-      g.strokeStyle = '#D8C9A8'; g.lineWidth = 1.4;
-      g.beginPath(); g.moveTo(bx + 9 * s, by + 1 * s); g.lineTo(bx + 12 * s, by - 1.5 * s); g.stroke();
-      // kaki
-      g.strokeStyle = '#E8E0D0'; g.lineWidth = 2;
-      [[-5, 0], [-1, 0], [4, 0], [7, 0]].forEach(([dx]) => {
-        g.beginPath(); g.moveTo(bx + dx * s, by + 4 * s); g.lineTo(bx + dx * s, by + 11 * s); g.stroke();
-      });
-      g.fillStyle = '#5A5048';
-      [[-5], [-1], [4], [7]].forEach(([dx]) => g.fillRect(bx + dx * s - 1, by + 11 * s, 2.6 * s, 1.6));
-      // ekor
-      g.strokeStyle = '#DED2BD'; g.lineWidth = 1;
-      g.beginPath(); g.moveTo(bx - 9 * s, by - 1 * s); g.lineTo(bx - 12 * s, by + 4 * s); g.stroke();
-    };
-    ox1(cx + 19, gy - 21, 0.92); // lembu jauh (belakang-atas)
-    ox1(cx + 12, gy - 13, 1.0);  // lembu dekat
-    // kuk kayu melintang di pundak kedua lembu
-    g.fillStyle = '#C2A077';
-    g.beginPath(); g.moveTo(cx + 9, gy - 24); g.lineTo(cx + 26, gy - 29); g.lineTo(cx + 26, gy - 25); g.lineTo(cx + 9, gy - 20); g.closePath(); g.fill();
-    g.strokeStyle = P_OL; g.lineWidth = 1; g.stroke();
-    // ---- peti wagon (papan kayu + tonggak) ----
-    P_box(g, cx - 9, gy - 2, 26, 12, '#9B6B45', { top: P_shade('#9B6B45', 1.14) });
-    g.fillStyle = P_shade('#6E4A2E', 0.95);
-    g.fillRect(cx - 22, gy - 12, 26, 4);               // sisi papan bawah
-    g.fillStyle = P_shade('#6E4A2E', 0.8);
-    for (let i = 0; i < 4; i++) g.fillRect(cx - 21 + i * 7, gy - 12, 1, 6); // garis papan
-    g.fillStyle = '#B8895C'; g.fillRect(cx - 22, gy - 15, 26, 2); // rel atas terang
-    g.fillStyle = '#5E3F27';
-    for (let i = 0; i < 5; i++) g.fillRect(cx - 21 + i * 6, gy - 21, 2, 6); // tonggak
-    // alas biru navy di lantai peti (sisi depan, tanpa kanvas)
-    g.fillStyle = '#2A3A5C';
-    g.beginPath(); g.moveTo(cx - 12, gy - 17); g.lineTo(cx - 1, gy - 23); g.lineTo(cx + 1, gy - 19); g.lineTo(cx - 10, gy - 13); g.closePath(); g.fill();
-    // ---- kanvas putih setengah tabung ----
-    const ccx = cx - 10, ccy = gy - 26;
-    g.beginPath(); g.ellipse(ccx, ccy, 15, 14, 0, Math.PI, 0); g.closePath();
-    g.fillStyle = '#ECECEA'; g.fill();
-    g.strokeStyle = P_OL; g.lineWidth = 1; g.stroke();
-    g.fillStyle = '#CFCFCC'; // sisi belakang lebih gelap
-    g.beginPath(); g.ellipse(ccx - 5, ccy - 1, 9, 12, 0, Math.PI, 0); g.fill();
-    g.strokeStyle = 'rgba(150,150,145,0.45)'; g.lineWidth = 1; // garis lipatan kain
-    for (const dx of [-9, -4, 2, 7]) {
-      g.beginPath(); g.moveTo(ccx + dx, ccy - 12); g.lineTo(ccx + dx, ccy + 0.5); g.stroke();
-    }
-    g.fillStyle = '#DEDCD6'; g.fillRect(ccx - 15, ccy - 1, 30, 3); // ujung kain bergelombang
-    // ---- roda kayu (belakang besar, depan kecil) ----
-    const roda = (rx, ry, r) => {
-      g.fillStyle = '#7A5A3F';
-      g.beginPath(); g.arc(rx, ry, r, 0, 6.29); g.fill();
-      g.strokeStyle = '#4A3826'; g.lineWidth = 1; g.stroke();
-      g.strokeStyle = '#5E4029'; g.lineWidth = 1;
-      for (let a = 0; a < 6; a++) {
-        g.beginPath(); g.moveTo(rx, ry);
-        g.lineTo(rx + Math.cos(a * 1.047) * r * 0.9, ry + Math.sin(a * 1.047) * r * 0.9);
-        g.stroke();
-      }
-      g.fillStyle = '#4E3620';
-      g.beginPath(); g.arc(rx, ry, r * 0.3, 0, 6.29); g.fill();
-    };
-    roda(cx - 20, gy - 1, 5.6); roda(cx - 12, gy - 1, 5.6); // belakang
-    roda(cx + 1, gy - 1, 4.4);                              // depan dekat
-    roda(cx + 5, gy - 4, 4.0);                              // depan jauh
-    // batang penarik ke kuk
-    g.strokeStyle = '#8A6242'; g.lineWidth = 2;
-    g.beginPath(); g.moveTo(cx + 3, gy - 6); g.lineTo(cx + 11, gy - 17); g.stroke();
-    // ---- indikator muatan (ikut v44) ----
-    g.fillStyle = '#F8F8F8';
-    g.fillRect(cx - 25, gy - 47, 30, 11);
-    g.strokeStyle = 'rgba(90,68,50,0.45)'; g.lineWidth = 1; g.strokeRect(cx - 25, gy - 47, 30, 11);
-    g.fillStyle = '#3A3A3A'; g.font = '700 7px system-ui, sans-serif'; g.textAlign = 'center';
-    g.fillText('0 / 15', cx - 10, gy - 39.5);
-  },
-
+  // ---- v71: wagon 2D datar pilihan Agus: kanvas kotak ujung agak bulat,
+  // badan kayu, roda jari-jari, kuda di depan ikut upgrade (0/1/2).
+  // Digambar langsung saat render (P_wagon) karena jumlah kuda berubah;
+  // sprite atlas ini versi 1 kuda.
+  wagon: (g, ox, oy) => P_wagon(g, ox + 32, oy + 60, 0.78, 1),
   // ---- v48: prop kota kecil (tidak memblokir jalan) ----
   planter: (g, ox, oy) => {
     const cx = ox + 32, gy = oy + 60;

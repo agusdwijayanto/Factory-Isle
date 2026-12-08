@@ -552,6 +552,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v71', 'Wagon ganti desain 2D datar: kanvas kotak ujung agak bulat, badan kayu, roda jari-jari, dan kuda di depan yang jumlahnya ikut upgrade, belum beli kuda tampil tanpa kuda, beli satu tampil satu, beli dua tampil dua.'],
   ['v70', 'Dual dan Tri sekarang desainnya sama kayak conveyor biasa: pelat penuh, hijau tipis di pinggir masuk, merah tipis di pinggir tiap arah keluar, chevron menunjuk tiap arah keluar. Naik wagon orangnya hilang masuk wagon, turun orangnya muncul lagi di samping wagon.'],
   ['v69', 'Conveyor ganti desain Agus sendiri: permukaan belt tan polos, chevron gelap besar di tengah, warna hijau masuk dan merah keluar cuma garis tipis di pinggiran ujung, berlaku conveyor biasa, Dual, dan Tri.'],
   ['v68', 'Menu burger jadi laci: tap burger buka, tap lagi tutup, tombol X dan Tutup dihapus. Isinya dirapikan pakai ikon dan kelompok, Book ganti nama Riwayat, Admin dibuat redup. Semua urusan wagon sekarang cuma di bangunan beli wagon di Kota, wagon lahir dan respawn di samping bangunannya. Panel Admin dibenerin: tombol Mode Admin yang dulu mati sekarang jalan, tombolnya rapi full-width, Reset simpan merah terpisah.'],

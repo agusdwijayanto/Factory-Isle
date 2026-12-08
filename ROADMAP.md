@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v70.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v71.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -459,3 +459,9 @@ Tes: headless 15/15 (`node ~/workspace/tmp-tests/verify-v69.js`): 12 varian arah
 - [x] Naik wagon orang hilang masuk wagon, turun orang muncul di samping wagon (petak tetangga kosong pertama). (`js/05-render-overlay.js`, `js/07-pemain.js`.)
 
 Tes: headless 6/6 (`node ~/workspace/tmp-tests/verify-v70.js`): Dual hijau 1 pinggir merah 2 pinggir, Tri hijau 1 merah 3, pelat tan penuh, tidak luber; naik riding, turun di petak tetangga wagon; nol pageerror. Dump sel + screenshot dunia dilihat sendiri. Versi aset: ?v=70.
+
+## Sudah live — v71 (8 Des 2026)
+
+- [x] Wagon ganti desain 2D datar pilihan Agus: kanvas kotak ujung agak bulat, badan kayu, roda jari-jari, kuda di depan ikut upgrade (0/1/2, belum beli kuda tampil tanpa kuda). Digambar langsung saat render (`P_wagon` di `js/05-paint-node.js`, dipanggil `js/05-render.js`) karena jumlah kuda berubah; sprite atlas versi 1 kuda.
+
+Tes: headless 5/5 (`node ~/workspace/tmp-tests/verify-v71.js`): 0 kuda kanvas+badan ada kuda nol, 1 kuda ada, 2 kuda lebih banyak, nol pageerror. Dump gambar 0/1/2 kuda dilihat sendiri. Versi aset: ?v=71.
