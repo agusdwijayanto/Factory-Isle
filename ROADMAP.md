@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v78.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v79.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -507,3 +507,9 @@ Tes: headless 5/5 (`node ~/workspace/tmp-tests/verify-v77.js`): piksel kuda kana
 - [x] Inclined Conveyor dihapus dari menu; yang terpasang jadi conveyor biasa saat load. Sorter cara kerja baru: desain sama conveyor biasa (hijau masuk merah keluar, titik ungu penanda, atlas col 4 baris 26-29), barang pilihan belok kiri/kanan, sisanya lurus; arah lurus dari putaran waktu menaruh, belok + barang dipilih di panel ketuk Sorter tombol < Kiri / Kanan >.
 
 Tes: headless 8/8 (`node ~/workspace/tmp-tests/verify-v78.js`): menu tanpa Inclined, Plank belok kanan/kiri, Pillar lurus, inclined lama terkonversi, sprite hijau+merah tidak luber, nol pageerror. Versi aset: ?v=78.
+
+## Sudah live — v79 (8 Des 2026)
+
+- [x] Riset mesin uang saja, bahan riset dihapus (Electric Saw riset $100). Bangun mesin bayar uang per bangunan: Carpenter $50, Oven $100, Smelter $250, Blacksmith $500, Electric Saw $100, Advanced Saw $500, Textiles $500, Drill $500, Harvester $1.000, Tree Generator $500, Crafter $1.000, Mixer $300, Ore Generator $2.500, Crane $300. Sawhorse + Log Splitter gratis.
+
+Tes: headless 7/7 (`node ~/workspace/tmp-tests/verify-v79.js`): tanpa bahan riset, riset Smelter $500 tanpa Brick, bangun Smelter bayar $250, Sawhorse gratis, nol pageerror. Versi aset: ?v=79.

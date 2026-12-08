@@ -68,10 +68,7 @@ function researchCostText(id) {
   const r = MACHINES[id].research;
   if (!r) return 'Gratis';
   // Bagian uang dilewati kalau 0 (mis. Electric Saw yang cuma butuh Nails).
-  const parts = [];
-  if (r.money) parts.push('$' + fmt(r.money));
-  if (r.items) parts.push(Object.entries(r.items).map(([i, n]) => n + ' ' + ITEMS[i].name).join(', '));
-  return parts.join(' + ') || 'Gratis';
+  return r.money ? '$' + fmt(r.money) : 'Gratis'; // v79: riset uang saja
 }
 
 function canResearch(id) {
@@ -80,7 +77,6 @@ function canResearch(id) {
   if (adminOn()) return true; // bahan + duit infinite
   if (!r) return true;
   if (S.money < r.money) return false;
-  if (r.items && !Object.entries(r.items).every(([i, n]) => invCount(i) >= n)) return false;
   return true;
 }
 
@@ -89,7 +85,6 @@ function doResearch(id) {
   const r = MACHINES[id].research;
   if (r && !adminOn()) {
     S.money -= r.money;
-    if (r.items) for (const [i, n] of Object.entries(r.items)) invAdd(i, -n);
   }
   S.unlocked[id] = true;
   awardBadge(RESEARCH_BADGE[id] || id); // v35: badge diberikan saat resep dibuka (crafter -> badge Cannon)

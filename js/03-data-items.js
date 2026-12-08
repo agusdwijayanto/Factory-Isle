@@ -344,17 +344,17 @@ const MACHINES = {
   splitter:   { name: 'Log Splitter', desc: 'Membelah log menjadi bahan bakar peleburan.', color: '#7a5230', research: null },
   carpenter:  { name: 'Carpenter',    desc: 'Crafting otomatis produk kayu dan furnitur.', color: '#c9a86a', research: { money: 50 } },
   oven:       { name: 'Oven',         desc: 'Tungku awal untuk bata dan kaca.', color: '#b06040', research: { money: 100 } },
-  smelter:    { name: 'Smelter',      desc: 'Peleburan semua ingot dengan bahan bakar Firelog.', color: '#96553c', research: { money: 500, items: { Brick: 30 } } },
+  smelter:    { name: 'Smelter',      desc: 'Peleburan semua ingot dengan bahan bakar Firelog.', color: '#96553c', research: { money: 500 } },
   blacksmith: { name: 'Blacksmith',   desc: 'Crafting otomatis komponen logam.', color: '#8d99a8', research: { money: 1000 } },
   // v29: biaya riset mengikuti laporan wiki; yang tidak bisa dipanggul
   // sebagai material (Advanced Saw di biaya Textiles Machine) diadaptasi
   // jadi uang (lihat ROADMAP v29).
-  elecSaw:   { name: 'Electric Saw',   desc: 'Gergaji otomatis: Log jadi Plank dan Pillar 2x lebih cepat.', color: '#d8c25a', research: { money: 0, items: { Nails: 4 } } },
-  advSaw:    { name: 'Advanced Saw',   desc: 'Gergaji lanjutan: 2 Log jadi 7 Plank.', color: '#e8b64c', research: { money: 500, items: { Motor: 1, IronFrame: 1 } } },
-  textiles:  { name: 'Textiles Machine', desc: 'Kapas jadi kain, kain + Dye Can jadi kain celup.', color: '#f2ede0', research: { money: 500, items: { IronFrame: 1, Coil: 4 } } },
-  drill:     { name: 'Mining Drill',   desc: 'Menggali bijih otomatis dengan bahan bakar Firelog.', color: '#7d8894', research: { money: 500, items: { IronBeam: 2, Brick: 50, IronFrame: 1 } } },
-  harvester: { name: 'Harvester',      desc: 'Menebang pohon di lahan otomatis jadi Log.', color: '#4fae6b', research: { money: 1000, items: { Motor: 2 } } },
-  treeGen:   { name: 'Tree Generator', desc: 'Menumbuhkan pohon di petak rumput sebelah.', color: '#2f6b33', research: { money: 500, items: { WoodFrame: 4 } } },
+  elecSaw:   { name: 'Electric Saw',   desc: 'Gergaji otomatis: Log jadi Plank dan Pillar 2x lebih cepat.', color: '#d8c25a', research: { money: 100 } },
+  advSaw:    { name: 'Advanced Saw',   desc: 'Gergaji lanjutan: 2 Log jadi 7 Plank.', color: '#e8b64c', research: { money: 500 } },
+  textiles:  { name: 'Textiles Machine', desc: 'Kapas jadi kain, kain + Dye Can jadi kain celup.', color: '#f2ede0', research: { money: 500 } },
+  drill:     { name: 'Mining Drill',   desc: 'Menggali bijih otomatis dengan bahan bakar Firelog.', color: '#7d8894', research: { money: 500 } },
+  harvester: { name: 'Harvester',      desc: 'Menebang pohon di lahan otomatis jadi Log.', color: '#4fae6b', research: { money: 1000 } },
+  treeGen:   { name: 'Tree Generator', desc: 'Menumbuhkan pohon di petak rumput sebelah.', color: '#2f6b33', research: { money: 500 } },
   crafter:   { name: 'Construction Crafter', desc: 'Membuat roda, cetakan meriam, dan Bronze Cannon.', color: '#8d99a8', research: { money: 2000 } },
   // v36: Mixing Machine (rantai pewarna, riset $300 turunan), Ore Generator
   // ($5.000, hasilkan bijih otomatis seperti Tree Generator hasilkan pohon),
@@ -370,6 +370,10 @@ const MACHINES = {
 // karena ditempatkan dari item RackAdv di tas (dibuat di Crafter), bukan
 // dibeli dengan uang.
 const BUILD_COST = {
+  // v79: bangun mesin bayar uang per bangunan (riset uang saja, tanpa bahan).
+  sawhorse: 0, splitter: 0, carpenter: 50, oven: 100, smelter: 250,
+  blacksmith: 500, elecSaw: 100, advSaw: 500, textiles: 500, drill: 500,
+  harvester: 1000, treeGen: 500, crafter: 1000, mixer: 300, oreGen: 2500, crane: 300,
   conveyor: 100, conveyorTilt: 100, sorter: 150,
   // v64: bangunan conveyor baru (bukan upgrade) — Dual $150, Tri $200.
   conveyorDual: 150, conveyorTri: 200,
@@ -391,20 +395,20 @@ const CATEGORIES = [
   { id: 'machines', name: 'Machines', items: [
     { id: 'sawhorse', kind: 'machine', name: 'Sawhorse', sub: 'Gratis', color: '#a8763e' },
     { id: 'splitter', kind: 'machine', name: 'Log Splitter', sub: 'Gratis', color: '#7a5230' },
-    { id: 'carpenter', kind: 'machine', name: 'Carpenter', sub: 'Research $50', color: '#c9a86a' },
-    { id: 'oven', kind: 'machine', name: 'Oven', sub: 'Research $100', color: '#b06040' },
-    { id: 'smelter', kind: 'machine', name: 'Smelter', sub: '$500 + 30 Brick', color: '#96553c' },
-    { id: 'blacksmith', kind: 'machine', name: 'Blacksmith', sub: 'Research $1.000', color: '#8d99a8' },
-    { id: 'elecSaw', kind: 'machine', name: 'Electric Saw', sub: 'Research 4 Nails', color: '#d8c25a' },
-    { id: 'advSaw', kind: 'machine', name: 'Advanced Saw', sub: 'Research $500 + Motor + Iron Frame', color: '#e8b64c' },
-    { id: 'textiles', kind: 'machine', name: 'Textiles Machine', sub: 'Research $500 + Iron Frame + 4 Coil', color: '#f2ede0' },
-    { id: 'drill', kind: 'machine', name: 'Mining Drill', sub: 'Research $500 + 2 Beam, 50 Brick, 1 Frame', color: '#7d8894' },
-    { id: 'harvester', kind: 'machine', name: 'Harvester', sub: 'Research $1.000 + 2 Motor', color: '#4fae6b' },
-    { id: 'treeGen', kind: 'machine', name: 'Tree Generator', sub: 'Research $500 + 4 Wood Frame', color: '#2f6b33' },
-    { id: 'crafter', kind: 'machine', name: 'Construction Crafter', sub: 'Research $2.000', color: '#8d99a8' },
-    { id: 'mixer', kind: 'machine', name: 'Mixing Machine', sub: 'Research $300', color: '#4fae9d' },
-    { id: 'oreGen', kind: 'machine', name: 'Ore Generator', sub: 'Research $5.000', color: '#8d99a8' },
-    { id: 'crane', kind: 'machine', name: 'Storage Crane', sub: 'Research $300', color: '#e8b64c' },
+    { id: 'carpenter', kind: 'machine', name: 'Carpenter', sub: 'Bangun $50', color: '#c9a86a' },
+    { id: 'oven', kind: 'machine', name: 'Oven', sub: 'Bangun $100', color: '#b06040' },
+    { id: 'smelter', kind: 'machine', name: 'Smelter', sub: 'Bangun $250', color: '#96553c' },
+    { id: 'blacksmith', kind: 'machine', name: 'Blacksmith', sub: 'Bangun $500', color: '#8d99a8' },
+    { id: 'elecSaw', kind: 'machine', name: 'Electric Saw', sub: 'Bangun $100', color: '#d8c25a' },
+    { id: 'advSaw', kind: 'machine', name: 'Advanced Saw', sub: 'Bangun $500', color: '#e8b64c' },
+    { id: 'textiles', kind: 'machine', name: 'Textiles Machine', sub: 'Bangun $500', color: '#f2ede0' },
+    { id: 'drill', kind: 'machine', name: 'Mining Drill', sub: 'Bangun $500', color: '#7d8894' },
+    { id: 'harvester', kind: 'machine', name: 'Harvester', sub: 'Bangun $1.000', color: '#4fae6b' },
+    { id: 'treeGen', kind: 'machine', name: 'Tree Generator', sub: 'Bangun $500', color: '#2f6b33' },
+    { id: 'crafter', kind: 'machine', name: 'Construction Crafter', sub: 'Bangun $1.000', color: '#8d99a8' },
+    { id: 'mixer', kind: 'machine', name: 'Mixing Machine', sub: 'Bangun $300', color: '#4fae9d' },
+    { id: 'oreGen', kind: 'machine', name: 'Ore Generator', sub: 'Bangun $2.500', color: '#8d99a8' },
+    { id: 'crane', kind: 'machine', name: 'Storage Crane', sub: 'Bangun $300', color: '#e8b64c' },
   ] },
   { id: 'storages', name: 'Storages', items: [
     { id: 'box', kind: 'storage', name: 'Wooden Box', sub: '$20, 50 slot', color: '#8a5a33' },
@@ -553,6 +557,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v79', 'Riset mesin sekarang uang saja, bahan buat riset dihapus. Bangun mesin bayar uang per bangunan, Sawhorse dan Log Splitter tetap gratis.'],
   ['v78', 'Inclined Conveyor dihapus dari menu, yang sudah terpasang jadi conveyor biasa. Sorter diganti cara kerja: desain sama conveyor biasa, barang pilihan belok kiri atau kanan pakai tombol < dan > di panelnya, barang lain lurus.'],
   ['v77', 'Wagon menghadap ikut arah jalan: ke kanan dan ke atas kuda menghadap kanan, ke kiri dan ke bawah gambarnya dibalik cermin menghadap kiri. Parkir mempertahankan arah terakhir.'],
   ['v76', 'Gambar bangunan Auto Seller dikecilin jadi 75% supaya pas satu petak.'],
