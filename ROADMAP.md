@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v81.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v82.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -525,3 +525,9 @@ Tes: headless 13/13 (`node ~/workspace/tmp-tests/verify-v80.js`). Versi aset: ?v
 - [x] Tree Generator: pohon tumbuh di mesinnya sendiri, bibit kelihatan di mesin kalau masih ada isi (maks 10, panel + conveyor), tanpa bibit diam total, tanpa bar di mesin/panel. Pohon berdiri mesin berhenti, ditebang Harvester/pemain lalu bibit berikutnya tumbuh. Harvester tombol Area di panel, outline hijau area belakang radius 3 petak di lahan.
 
 Tes: headless 8/8 (`node ~/workspace/tmp-tests/verify-v81.js`) + screenshot outline terlihat. Versi aset: ?v=81.
+
+## Sudah live — v82 (8 Des 2026)
+
+- [x] Harvester diam kalau tidak ada pohon di areanya (bar cuma jalan waktu menebang), Auto Seller refresh HUD uang langsung.
+
+Tes: headless 7/7 (`node ~/workspace/tmp-tests/verify-v82.js`). Versi aset: ?v=82.

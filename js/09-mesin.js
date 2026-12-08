@@ -59,6 +59,8 @@ function updateAutoMachine(m, gx, gy, dt) {
     saveSoon();
     return;
   }
+  // v82: Harvester diam kalau tidak ada pohon di areanya, bar tidak jalan.
+  if (m.id === 'harvester' && !harvesterTarget(m, gx, gy)) { m.progress = 0; return; }
   const secs = m.id === 'harvester' ? HARVESTER_SECS : CRANE_SECS;
   m.progress += dt / secs;
   if (m.progress < 1) return;
@@ -124,7 +126,7 @@ function growTree(gx, gy) {
 
 // Harvester: tebang pohon hidup terdekat di lahan (jarak Manhattan),
 // cabut sampai akar supaya Tree Generator bisa menanam lagi di situ.
-function harvestNearestTree(m, gx, gy) {
+function harvesterTarget(m, gx, gy) {
   const grid = S.maps.plot.grid;
   // v80 kata Agus: cuma pohon di belakang mesin, radius 3 petak
   // (3 petak ke belakang, 3 petak lebar). Depan itu arah keluar.
@@ -141,6 +143,11 @@ function harvestNearestTree(m, gx, gy) {
       if (d < bestD) { bestD = d; best = { x, y, t }; }
     }
   }
+  return best;
+}
+
+function harvestNearestTree(m, gx, gy) {
+  const best = harvesterTarget(m, gx, gy);
   if (!best) return false;
   best.t.obj = null; best.t.hp = 0; best.t.regrowIn = 0;
   m.output.Log = (m.output.Log || 0) + HARVEST_LOGS;

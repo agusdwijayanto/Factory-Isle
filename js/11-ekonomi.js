@@ -290,6 +290,7 @@ function autoSellerTick(dt) {
     const p = playerTile();
     addFloater(p.gx, p.gy, 'Auto Seller +$' + fmt(gain), '#ffd75e');
     SFX.play('coin');
+    if (typeof UI !== 'undefined') UI.refreshHUD(); // v82: angka uang langsung nambah di layar
     saveSoon();
   }
   return count;

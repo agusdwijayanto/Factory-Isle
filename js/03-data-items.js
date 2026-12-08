@@ -555,6 +555,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v82', 'Harvester diam kalau tidak ada pohon di areanya, bar cuma jalan waktu menebang. Uang Auto Seller langsung nambah di layar tanpa refresh.'],
   ['v81', 'Tree Generator: pohon tumbuh di mesinnya sendiri. Bibit kelihatan di mesin kalau masih ada isi (maks 10), tanpa bibit mesin diam, tanpa bar. Harvester dapat tombol Area di panelnya, outline hijau area belakang radius 3 petak kelihatan di lahan.'],
   ['v80', 'Tidak ada mesin gratis: Sawhorse dan Log Splitter riset $25, bangun $25. Sawhorse manual, hanya jalan kalau kamu berdiri di sebelahnya. Harvester cuma menebang pohon di belakangnya radius 3 petak. Tree Generator makan 1 Bibit Pohon (beli di SUPPLY) jadi 1 pohon. Ore Generator dihapus, Mining Drill makan Firelog dan Drill Head, sekali jalan 10 bijih.'],
   ['v79', 'Riset mesin sekarang uang saja, bahan buat riset dihapus. Bangun mesin bayar uang per bangunan, Sawhorse dan Log Splitter tetap gratis.'],
