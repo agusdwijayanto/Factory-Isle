@@ -2,8 +2,12 @@
 // bunga, wagon, patung, badge, tanda plot, camp + prop kota (v48).
 // v71: wagon 2D datar (pilihan Agus): kanvas KOTAK ujung agak bulat,
 // badan kayu, roda jari-jari, kuda di depan ikut upgrade (0/1/2).
-// Koordinat dalam kotak 64: cx tengah, gy tanah, s skala.
-function P_wagon(g, cx, gy, s, horses) {
+// v72: tampilan ikut level kapasitas (1 polos tanpa kanvas, 2 kanvas,
+// 3 kanvas beraksen, 4 mewah emas). Kuda kedua agak ke atas, warna
+// cokelat dekat dengan kuda pertama. Koordinat kotak 64: cx tengah,
+// gy tanah, s skala.
+function P_wagon(g, cx, gy, s, horses, level) {
+  const lv = level || 2;
   g.save();
   g.translate(cx, gy);
   g.scale(s, s);
@@ -31,24 +35,53 @@ function P_wagon(g, cx, gy, s, horses) {
     g.fillStyle = '#2C1C0E';
     g.beginPath(); g.arc(hx + 19, hy - 21, 1.1, 0, 6.29); g.fill();
   };
-  if (horses >= 2) horse(13, -5, '#8A5A33', '#2E2015');
-  // batang penarik dari badan ke kuda
+  if (horses >= 2) horse(14, -8, '#96684A', '#33241A');
   if (horses >= 1) {
     g.strokeStyle = '#7A5230'; g.lineWidth = 2; g.lineCap = 'round';
     g.beginPath(); g.moveTo(-2, -11); g.lineTo(10, -10); g.stroke();
   }
-  // kanvas kotak ujung agak bulat
-  g.fillStyle = '#F2EAD8'; g.strokeStyle = '#7A5230'; g.lineWidth = 1.6;
-  g.beginPath();
-  g.roundRect(-30, -34, 30, 20, [7, 7, 2, 2]);
-  g.fill(); g.stroke();
-  g.strokeStyle = '#D8C9A8'; g.lineWidth = 1.6;
-  g.beginPath(); g.moveTo(-22, -33); g.lineTo(-22, -15); g.moveTo(-12, -33); g.lineTo(-12, -15); g.stroke();
-  // badan kayu
-  g.fillStyle = '#9B6B45'; g.strokeStyle = '#5F3D22'; g.lineWidth = 1.4;
-  g.beginPath(); g.roundRect(-31, -15, 32, 8, 2); g.fill(); g.stroke();
-  g.strokeStyle = '#6E4A2E'; g.lineWidth = 1;
-  g.beginPath(); g.moveTo(-31, -11); g.lineTo(1, -11); g.stroke();
+  if (lv === 1) {
+    // gerobak polos: bak terbuka berpagar papan rendah, tanpa kanvas
+    g.fillStyle = '#D9B078'; g.strokeStyle = '#7A5230'; g.lineWidth = 1.2;
+    g.beginPath(); g.roundRect(-27, -24, 14, 10, 4); g.fill(); g.stroke();
+    g.fillStyle = '#E6C48F';
+    g.beginPath(); g.roundRect(-14, -26, 14, 12, 4); g.fill(); g.stroke();
+    g.fillStyle = '#9B6B45'; g.strokeStyle = '#5F3D22'; g.lineWidth = 1.4;
+    g.beginPath(); g.roundRect(-31, -16, 32, 9, 2); g.fill(); g.stroke();
+    g.strokeStyle = '#6E4A2E'; g.lineWidth = 1;
+    for (const px of [-24, -16, -8]) {
+      g.beginPath(); g.moveTo(px, -16); g.lineTo(px, -7); g.stroke();
+    }
+  } else {
+    // kanvas kotak ujung agak bulat
+    g.fillStyle = lv >= 4 ? '#FBF3DF' : '#F2EAD8';
+    g.strokeStyle = '#7A5230'; g.lineWidth = 1.6;
+    g.beginPath();
+    g.roundRect(-30, -34, 30, 20, [7, 7, 2, 2]);
+    g.fill(); g.stroke();
+    g.strokeStyle = '#D8C9A8'; g.lineWidth = 1.6;
+    g.beginPath(); g.moveTo(-22, -33); g.lineTo(-22, -15); g.moveTo(-12, -33); g.lineTo(-12, -15); g.stroke();
+    if (lv >= 3) {
+      // aksen: lis merah di bawah kanvas
+      g.fillStyle = '#C0392B';
+      g.fillRect(-30, -18, 30, 3);
+    }
+    if (lv >= 4) {
+      // mewah: lis emas di atas + bola emas di ujung kanvas
+      g.fillStyle = '#D3A64B';
+      g.fillRect(-29, -34, 28, 3);
+      for (const bx of [-28, -2]) {
+        g.beginPath(); g.arc(bx, -35, 2.4, 0, 6.29); g.fill();
+        g.strokeStyle = '#8A6B2A'; g.lineWidth = 0.8; g.stroke();
+      }
+    }
+    // badan kayu
+    g.fillStyle = lv >= 4 ? '#7A4A2E' : '#9B6B45';
+    g.strokeStyle = '#5F3D22'; g.lineWidth = 1.4;
+    g.beginPath(); g.roundRect(-31, -15, 32, 8, 2); g.fill(); g.stroke();
+    g.strokeStyle = lv >= 4 ? '#D3A64B' : '#6E4A2E'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(-31, -11); g.lineTo(1, -11); g.stroke();
+  }
   // roda jari-jari
   for (const rx of [-22, -7]) {
     g.strokeStyle = '#5F3D22'; g.lineWidth = 2.4;
@@ -58,7 +91,7 @@ function P_wagon(g, cx, gy, s, horses) {
     g.moveTo(rx - 5, -6); g.lineTo(rx + 5, -6);
     g.moveTo(rx, -11); g.lineTo(rx, -1);
     g.stroke();
-    g.fillStyle = '#D9B078';
+    g.fillStyle = lv >= 4 ? '#D3A64B' : '#D9B078';
     g.beginPath(); g.arc(rx, -6, 1.8, 0, 6.29); g.fill();
   }
   if (horses >= 1) horse(17, 0, '#A9744F', '#3A2A1A');

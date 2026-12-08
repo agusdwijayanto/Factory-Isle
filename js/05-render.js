@@ -163,7 +163,7 @@ function render() {
       }
       // v71: wagon 2D datar digambar langsung, kuda ikut upgrade (0/1/2).
       if (S.wagon && S.wagon.map === S.map && S.wagon.gx === gx && S.wagon.gy === gy) {
-        P_wagon(ctx, x, y + 6 * z, z, S.wagon.horses || 0);
+        P_wagon(ctx, x, y + 6 * z, z, S.wagon.horses || 0, S.wagon.level || 1);
       }
       ctx.restore();
     }
