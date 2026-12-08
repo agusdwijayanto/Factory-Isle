@@ -568,6 +568,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v89', 'Tab Jual toko selalu tampil daftar barang yang dibeli toko, walau tas kosong. Tombol jual mati kalau barangnya tidak ada di tas.'],
   ['v88', 'Isi tiap toko beda tema: Posko Hutan, Carpenter, Blacksmith, Tool Shop, Textile, SUPPLY, Pedagang Emas, SALOON. Exchange dan Pelabuhan timer jual: 5 pertama harga normal, lewat itu setengah, 3 menit normal lagi.'],
   ['v87', 'Posko Hutan, Pedagang Emas, dan Exchange digambar langsung tanpa atlas, gambar kepotong dan nyasar hilang.'],
   ['v86', 'Bangunan kepotong di atas pedagang Exchange diperbaiki. Posko Hutan di Padang Ilalang (17, 7) jual Bibit, Log, Kapas. Pedagang Emas wagon merah di Belantara Sunyi (14, 7).'],

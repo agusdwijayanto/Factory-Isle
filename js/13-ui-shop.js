@@ -49,7 +49,12 @@ Object.assign(UI, {
       }
       return;
     }
-    const sellable = this.shopTab === 'Jual' ? Object.keys(S.inv).filter((id) => shopSellPrice(shopId, id) !== null) : [];
+    // v89: tab Jual selalu tampil daftar yang dibeli toko, walau tas kosong.
+    // Exchange dan Pelabuhan beli semua, daftarnya dari tas saja.
+    const sellable = this.shopTab !== 'Jual' ? []
+      : shop.sell === 'ALL' || shopId === 'harbor'
+        ? Object.keys(S.inv).filter((id) => shopSellPrice(shopId, id) !== null)
+        : Object.keys(shop.sell || {});
     if (this.shopTab === 'Jual' && !sellable.length) {
       body.appendChild(el('div', 'Toko ini tidak membeli barang yang ada di tasmu.', 'mp-desc'));
     }
@@ -66,6 +71,7 @@ Object.assign(UI, {
       const btns = el('span', null, 'shop-btns');
       for (const n of [1, 10, Infinity]) {
         const b = el('button', n === Infinity ? 'Semua' : String(n));
+        b.disabled = invCount(id) <= 0;
         b.addEventListener('click', () => {
           const gain = sellItemAt(shopId, id, n);
           if (gain > 0) {

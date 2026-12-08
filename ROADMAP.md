@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v88.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v89.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -567,3 +567,9 @@ Tes: `node ~/workspace/tmp-tests/shot-v87.js`. Versi aset: ?v=87.
 - [x] Isi toko beda tema. Posko Hutan Bibit/Log/Firelog/Cotton (Log, Firelog, Cotton cuma di posko). Carpenter Plank/Pillar/WoodFrame. Blacksmith ingot + Nails. Tool Shop perkakas/DrillHead/Engine/IronBeam. Textile kain/warna tanpa Cotton. SUPPLY bahan bangunan/tambang tanpa bibit. Pedagang Emas harga khusus. Exchange/Pelabuhan timer jual 5 per barang harga normal, lewat setengah, 3 menit reset, sisa kuota tampil di panel. Harga beli WoodFrame $58, Nails $31, IronBeam $112, Engine $186, DrillHead $133 disesuaikan supaya tidak arbitrase ke Pelabuhan.
 
 Tes: headless 9/9 (`node ~/workspace/tmp-tests/verify-v88.js`). Versi aset: ?v=88.
+
+## Sudah live — v89 (9 Des 2026)
+
+- [x] Tab Jual toko khusus selalu tampil daftar yang dibeli toko walau tas kosong, tombol mati kalau barang tidak ada. Exchange/Pelabuhan tetap dari tas karena beli semua.
+
+Tes: headless 11/11 (`node ~/workspace/tmp-tests/verify-v89.js`). Versi aset: ?v=89.
