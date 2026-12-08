@@ -29,11 +29,13 @@ Object.assign(UI, {
       const label = el('span');
       label.appendChild(document.createTextNode(item.name));
       const sub = el('small');
-      const locked = item.kind === 'machine' && !S.unlocked[item.id];
+      const locked = (item.kind === 'machine' && !S.unlocked[item.id])
+        || (item.id === 'autoSeller' && !S.autoSeller);
       // v35: patung cuma satu tiap jenis; kalau sudah ditaruh, terkunci.
       const statuePlaced = item.kind === 'statue' && [...S.decor.values()].some((d) => d.id === item.id);
       const housing = item.kind === 'statue' ? '' : ' · Housing ' + housingCostOf({ kind: item.kind, id: item.id });
-      sub.textContent = locked ? 'Terkunci: riset ' + researchCostText(item.id)
+      sub.textContent = locked && item.id === 'autoSeller' ? 'Terkunci: beli di Mayor sesudah semua ekspansi'
+        : locked ? 'Terkunci: riset ' + researchCostText(item.id)
         : statuePlaced ? 'Sudah ditaruh'
         // v36: Storage Rack Advanced ditempatkan dari item di tas (dibuat
         // di Construction Crafter), bukan dibeli dengan uang.
@@ -63,6 +65,11 @@ Object.assign(UI, {
   pickBuildItem(item, locked) {
     if (locked) {
       // Patung yang sudah ditaruh bukan riset: cukup beri tahu.
+      if (item.id === 'autoSeller') {
+        SFX.play('error');
+        this.toast('Auto Seller terkunci. Beli dulu di Mayor sesudah semua ekspansi lahan.');
+        return;
+      }
       if (item.kind === 'statue') {
         SFX.play('error');
         this.toast(STATUES[item.id].name + ' sudah ditaruh (satu tiap jenis).');

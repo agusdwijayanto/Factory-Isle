@@ -205,6 +205,30 @@ Object.assign(PAINTERS, {
     g.fillStyle = '#c9a86a'; g.fillRect(cx - 10, gy - 17, 7, 6);
     g.fillStyle = '#8d99a8'; g.fillRect(cx + 2, gy - 17, 7, 6);
   },
+  // v75: Auto Seller bangunan pilihan Agus: peti emas corong.
+  autoSeller: (g, ox, oy) => {
+    const cx = ox + 32, gy = oy + 62;
+    P_shadow(g, cx, gy, 16);
+    // corong
+    g.fillStyle = '#8D99A8'; g.strokeStyle = '#4A5560'; g.lineWidth = 1.6;
+    g.beginPath();
+    g.moveTo(cx - 17, gy - 44); g.lineTo(cx + 17, gy - 44);
+    g.lineTo(cx + 7, gy - 28); g.lineTo(cx - 7, gy - 28);
+    g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#6E7A86'; g.fillRect(cx - 17, gy - 46, 34, 4);
+    // peti emas
+    g.fillStyle = '#D3A64B'; g.strokeStyle = '#8A6B2A'; g.lineWidth = 1.8;
+    g.beginPath(); g.roundRect(cx - 19, gy - 28, 38, 27, 4); g.fill(); g.stroke();
+    g.fillStyle = '#B8893A'; g.fillRect(cx - 19, gy - 18, 38, 4);
+    g.fillStyle = '#F2D492'; g.strokeStyle = '#8A6B2A'; g.lineWidth = 1.6;
+    g.beginPath(); g.arc(cx, gy - 14, 8, 0, 6.29); g.fill(); g.stroke();
+    g.fillStyle = '#8A6B2A'; g.font = '800 11px system-ui, sans-serif'; g.textAlign = 'center';
+    g.fillText('$', cx, gy - 10);
+    g.fillStyle = '#8A6B2A';
+    for (const [dx, dy] of [[-15, -24], [15, -24], [-15, -5], [15, -5]]) {
+      g.beginPath(); g.arc(cx + dx, gy + dy, 1.8, 0, 6.29); g.fill();
+    }
+  },
   crate: (g, ox, oy) => {
     const cx = ox + 32, gy = oy + 62;
     P_isoBox(g, cx, gy, 22, 12, '#c9a86a', '#a8763e', '#7a5230');

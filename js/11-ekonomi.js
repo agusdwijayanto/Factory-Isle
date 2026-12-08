@@ -271,8 +271,9 @@ function applyMaxExpansion() {
   saveSoon();
 }
 
-// Auto Seller: tiap beberapa detik menjual isi output mesin dan storage
-// plot dengan harga papan. Tas karakter tidak disentuh.
+// Auto Seller v75: bangunan peti emas corong di lahan. Tiap beberapa
+// detik menjual isi bangunan Auto Seller saja dengan harga papan;
+// output mesin, storage lain, dan tas tidak disentuh.
 function autoSellerTick(dt) {
   if (!S.autoSeller) return;
   S.autoSellerT += dt;
@@ -288,8 +289,7 @@ function autoSellerTick(dt) {
       delete buf[id];
     }
   };
-  for (const m of S.machines.values()) drain(m.output);
-  for (const st of S.storages.values()) drain(st.items);
+  for (const st of S.storages.values()) if (st.id === 'autoSeller') drain(st.items);
   if (gain > 0) {
     S.money += gain;
     const p = playerTile();

@@ -8,7 +8,7 @@ Object.assign(UI, {
   renderMayor() {
     const body = $('mayor-body');
     body.innerHTML = '';
-    body.appendChild(el('div', 'Perbesar lahanmu. Sesudah semua ekspansi, Auto Seller menjual hasil pabrik secara berkala.', 'mp-desc'));
+    body.appendChild(el('div', 'Perbesar lahanmu. Sesudah semua ekspansi, beli Auto Seller lalu taruh bangunannya dari menu Storages; barang yang masuk lewat conveyor langsung terjual.', 'mp-desc'));
     const m = S.maps.plot;
     body.appendChild(el('div', 'Lahan sekarang: ' + m.w + 'x' + m.h + ' petak.', 'mp-desc'));
     const list = el('div', null, 'mayor-list');
@@ -30,7 +30,7 @@ Object.assign(UI, {
       list.appendChild(row);
     });
     const row = el('div', null, 'mayor-row');
-    row.appendChild(el('span', (S.autoSeller ? '✓ ' : '') + 'Auto Seller — jual otomatis tiap ' + AUTO_SELLER_EVERY + ' dtk ($' + fmt(AUTO_SELLER_COST) + ')'));
+    row.appendChild(el('span', (S.autoSeller ? '✓ ' : '') + 'Auto Seller — buka bangunan peti emas di menu Storages ($' + fmt(AUTO_SELLER_COST) + ')'));
     const b = el('button', S.autoSeller ? 'Aktif' : 'Beli');
     b.disabled = !canBuyAutoSeller();
     b.addEventListener('click', () => {

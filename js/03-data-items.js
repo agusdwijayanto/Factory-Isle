@@ -373,11 +373,11 @@ const BUILD_COST = {
   conveyor: 100, conveyorTilt: 100, sorter: 150,
   // v64: bangunan conveyor baru (bukan upgrade) — Dual $150, Tri $200.
   conveyorDual: 150, conveyorTri: 200,
-  box: 20, container: 60, rack: 150, barrel: 40, rackAdv: 0,
+  box: 20, container: 60, rack: 150, barrel: 40, rackAdv: 0, autoSeller: 0,
   wallWood: 10, wallIron: 30, lantern: 15, flowers: 5,
   statueLion: 500, statueMiner: 1000, statueLumber: 1000, statueSmith: 2000, statueLiberty: 5000,
 };
-const STORAGE_CAP = { box: 50, container: 200, rack: 500, barrel: 100, rackAdv: 1000 };
+const STORAGE_CAP = { box: 50, container: 200, rack: 500, barrel: 100, rackAdv: 1000, autoSeller: 1000 };
 
 const CATEGORIES = [
   { id: 'conveyors', name: 'Conveyors', items: [
@@ -413,6 +413,8 @@ const CATEGORIES = [
     { id: 'rack', kind: 'storage', name: 'Storage Rack', sub: '$150, 500 slot', color: '#6e6a72' },
     { id: 'barrel', kind: 'storage', name: 'Storage Barrel', sub: '$40, 100 slot', color: '#7a5230' },
     { id: 'rackAdv', kind: 'storage', name: 'Storage Rack Advanced', sub: 'Crafter: Engine + Rack + 4 Barrel, 1.000 slot', color: '#6e6a72' },
+    // v75: Auto Seller jadi bangunan; terbuka sesudah beli di Mayor.
+    { id: 'autoSeller', kind: 'storage', name: 'Auto Seller', sub: 'Barang masuk langsung terjual', color: '#d3a64b' },
   ] },
   { id: 'decorations', name: 'Decorations', items: [
     { id: 'lantern', kind: 'decor', name: 'Lantern', sub: '$15', color: '#ffd75e' },
@@ -552,6 +554,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v75', 'Auto Seller jadi bangunan peti emas corong di menu Storages, terbuka sesudah beli di Mayor. Barang yang masuk lewat conveyor langsung terjual tiap 5 detik; cara lama yang menyedot semua output mesin dan storage dihapus.'],
   ['v74', 'Kereta sekarang digambar satu rangkaian nempel, gerbong di kiri lokomotif di kanan. Di Pelabuhan posisi dibalik, lokomotif di ujung depan dan gerbong di belakangnya.'],
   ['v73', 'Kereta ganti desain 2D datar uap klasik: lokomotif hitam cerobong berasap, kubah dan lampu emas, penangkap sapi dan roda merah, gerbong maroon bertuliskan TRADING CO.'],
   ['v72', 'Tampilan wagon ikut level kapasitas: level 1 gerobak polos tanpa kanvas, level 2 kanvas kotak, level 3 kanvas beraksen lis merah, level 4 mewah lis dan bola emas. Kuda kedua digeser agak ke atas dengan warna cokelat dekat supaya kelihatan.'],

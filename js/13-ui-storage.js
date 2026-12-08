@@ -10,7 +10,7 @@ Object.assign(UI, {
   renderStorage() {
     const st = S.storages.get(inspectKey);
     if (!st) return this.closeAll();
-    $('storage-name').textContent = { box: 'Wooden Box', container: 'Container', rack: 'Storage Rack', barrel: 'Storage Barrel', rackAdv: 'Storage Rack Advanced' }[st.id] || 'Storage';
+    $('storage-name').textContent = { box: 'Wooden Box', container: 'Container', rack: 'Storage Rack', barrel: 'Storage Barrel', rackAdv: 'Storage Rack Advanced', autoSeller: 'Auto Seller' }[st.id] || 'Storage';
     const body = $('storage-body');
     body.innerHTML = '';
     const line = el('div', null, 'mp-desc');

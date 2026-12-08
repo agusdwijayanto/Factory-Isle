@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v74.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v75.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -483,3 +483,9 @@ Tes: headless 4/4 (`node ~/workspace/tmp-tests/verify-v73.js`): lokomotif gelap+
 - [x] Kereta digambar satu rangkaian nempel dari petak lokomotif (`P_trainSet` di `js/05-paint-tempat.js`, render khusus di `js/05-render.js`); petak gerbong tetap ada buat klik/penghalang. Pelabuhan dibalik: lokomotif (9,9) di ujung depan, gerbong (8,9) di belakang; stale check save lama di `js/12-simpan.js`.
 
 Tes: headless 7/7 (`node ~/workspace/tmp-tests/verify-v74.js`): rangkaian tanpa celah, posisi 3 map, save lama Pelabuhan ikut dibalik, nol pageerror. Dump rangkaian dilihat sendiri. Versi aset: ?v=74.
+
+## Sudah live — v75 (8 Des 2026)
+
+- [x] Auto Seller jadi bangunan peti emas corong (pilihan Agus nomor 2) di menu Storages, terkunci sampai dibeli di Mayor sesudah semua ekspansi ($5.000, bangunan gratis sesudah terbuka, boleh banyak). Barang masuk lewat conveyor terjual tiap 5 detik harga papan; sedot global output mesin + storage dihapus, bahan setengah jadi aman. Sprite atlas baru col 3 row 25.
+
+Tes: headless 9/9 (`node ~/workspace/tmp-tests/verify-v75.js`): menu + kunci, tick jual isi Auto Seller saja uang pas, storage lain dan output mesin tidak disentuh, conveyor mendorong masuk, sprite tidak luber, nol pageerror. Dump sprite dilihat sendiri. Versi aset: ?v=75.

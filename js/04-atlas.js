@@ -165,6 +165,7 @@ const MANIFEST_EMBEDDED = {
     railY: { col: 7, row: 13, w: 1, h: 1 }, railStop: { col: 3, row: 7, w: 1, h: 1 },
     railBend: { col: 4, row: 7, w: 1, h: 1 },
     railBendW: { col: 2, row: 25, w: 1, h: 1 }, // v66: tikungan rel barat-selatan (Belantara Sunyi)
+    autoSeller: { col: 3, row: 25, w: 1, h: 1 }, // v75: bangunan Auto Seller peti emas corong
     // v35: sel kosong baris 8-9 (baris 8: Piano di kolom 3; baris 9: bekas
     // baris player habis di baris 9, kolom 3-7 kosong).
     wagon: { col: 4, row: 8, w: 1, h: 1 },
