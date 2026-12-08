@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v83.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v84.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -537,3 +537,9 @@ Tes: headless 7/7 (`node ~/workspace/tmp-tests/verify-v82.js`). Versi aset: ?v=8
 - [x] Fix panel SUPPLY macet: TreeSeed terdaftar di ITEMS + ikon item_TreeSeed atlas col 1 baris 14. Akar: bibit masuk daftar jual toko tapi data barangnya belum ada.
 
 Tes: headless 7/7 (`node ~/workspace/tmp-tests/verify-v83.js`). Versi aset: ?v=83.
+
+## Sudah live — v84 (8 Des 2026)
+
+- [x] SALOON khusus makan: Kopi $20 jalan +25% 1 mnt, Roti $30 +50% 3 mnt, Sup $50 kerja 2x 3 mnt, Steak $120 dua efek 3 mnt; efek tampil di HUD, makan lagi nambah waktu, tersimpan di save. Exchange pedagang keliling 2D tenda garis merah tanpa tulisan di Lembah Hijau (14,4). Panel semua toko tab Jual/Beli, SALOON tab Makan.
+
+Tes: headless 11/11 (`node ~/workspace/tmp-tests/verify-v84.js`). Versi aset: ?v=84.

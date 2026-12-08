@@ -24,6 +24,16 @@ function frame(now) {
   updateConveyors(dt);
   updateRegrow(dt);
   autoSellerTick(dt);
+  if (S.buffSpeed > 0) S.buffSpeed = Math.max(0, S.buffSpeed - dt);
+  if (S.buffWork > 0) S.buffWork = Math.max(0, S.buffWork - dt);
+  const buffEl = document.getElementById('buff');
+  if (buffEl) {
+    const parts = [];
+    if (S.buffSpeed > 0) parts.push('Jalan cepat ' + Math.ceil(S.buffSpeed) + ' dtk');
+    if (S.buffWork > 0) parts.push('Kerja 2x ' + Math.ceil(S.buffWork) + ' dtk');
+    buffEl.textContent = parts.join(' | ');
+    buffEl.style.display = parts.length ? '' : 'none';
+  }
   S.floaters = S.floaters.filter((f) => S.time - f.born < 0.9);
   UI.tick(dt);
   render();

@@ -726,9 +726,9 @@
       "w": 2
     },
     "shop_exchange": {
-      "col": 0,
+      "col": 4,
       "h": 2,
-      "row": 20,
+      "row": 21,
       "w": 2
     },
     "shop_harbor": {
@@ -930,6 +930,12 @@
       "h": 1,
       "row": 14,
       "w": 1
+    },
+    "shop_saloon": {
+      "col": 0,
+      "h": 2,
+      "row": 20,
+      "w": 2
     }
   }
 }

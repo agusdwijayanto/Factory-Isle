@@ -93,6 +93,8 @@ function buildMeadowE() {
   put(g, [[3, 4], [15, 4], [4, 14], [16, 14], [7, 15], [13, 3]], 'tree');
   put(g, [[5, 12], [12, 13], [7, 4], [14, 15]], 'flowers');
   put(g, [[5, 7], [14, 7]], 'lantern');
+  g[6][3].obj = 'shop_exchange'; // v84: pedagang keliling (14,4)
+  g[5][3].blocked = true; g[6][2].blocked = true; g[5][2].blocked = true;
   g[9][10].obj = 'plotpad'; // (10,9) = petak putih ke Lahan
   g[9][11].obj = 'plotsign'; // papan "PLOT" tepat di timur petak putih
   return g;

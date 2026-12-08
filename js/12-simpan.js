@@ -42,7 +42,7 @@ function saveGame() {
     const maps = {};
     for (const [name, m] of Object.entries(S.maps)) maps[name] = { w: m.w, h: m.h, nodes: flatNodes(m.grid) };
     const data = {
-      v: 2, money: S.money, inv: S.inv, unlocked: S.unlocked,
+      v: 2, money: S.money, inv: S.inv, unlocked: S.unlocked, buffSpeed: S.buffSpeed || 0, buffWork: S.buffWork || 0, buffSpeedMult: S.buffSpeedMult || 1,
       map: S.map, expansion: S.expansion, autoSeller: S.autoSeller, admin: S.admin,
       machines: [...S.machines], conveyors: [...S.conveyors],
       storages: [...S.storages], walls: [...S.walls], decor: [...S.decor],
@@ -78,6 +78,7 @@ function loadGame() {
   S.inv = data.inv || {};
   S.unlocked = data.unlocked || {};
   S.expansion = data.expansion || 0;
+  S.buffSpeed = data.buffSpeed || 0; S.buffWork = data.buffWork || 0; S.buffSpeedMult = data.buffSpeedMult || 1;
   S.autoSeller = !!data.autoSeller;
   S.admin = !!data.admin; // simpan lama tanpa kunci admin = OFF
   S.tools = Object.assign({ axe: 1, shovel: 1, pickaxe: 1 }, data.tools || {});
@@ -158,7 +159,8 @@ function loadGame() {
   const meadowEStale = !S.maps.meadow_e
     || S.maps.meadow_e.grid[9][10].obj !== 'plotpad'
     || S.maps.meadow_e.grid[9][11].obj !== 'plotsign'
-    || S.maps.meadow_e.grid[9][2].t !== 'road';
+    || S.maps.meadow_e.grid[9][2].t !== 'road'
+    || S.maps.meadow_e.grid[6][3].obj !== 'shop_exchange'; // v84 pedagang keliling
   // v55: stasiun kereta pindah dari Hutan Lebat ke Hutan Kapas (Forestry).
   // Hutan Lebat baru TIDAK punya stasiun/kereta; simpan lama yang masih
   // menyimpannya dibangun ulang sekali (cek "masih ada", bukan "harus ada").

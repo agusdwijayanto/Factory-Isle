@@ -120,7 +120,16 @@ function harborSellTable() {
   }
   return t;
 }
+// v84: menu SALOON. Efek menit beneran, makan lagi nambah waktu.
+const FOODS = [
+  { id: 'kopi', name: 'Kopi Hitam', price: 20, desc: 'Jalan cepat 25% selama 1 menit.', speed: 1.25, secs: 60 },
+  { id: 'roti', name: 'Roti Daging', price: 30, desc: 'Jalan cepat 50% selama 3 menit.', speed: 1.5, secs: 180 },
+  { id: 'sup', name: 'Sup Panas', price: 50, desc: 'Nembang, nambang, gali 2x cepat selama 3 menit.', work: 2, secs: 180 },
+  { id: 'steak', name: 'Steak Saloon', price: 120, desc: 'Jalan cepat 50% dan kerja 2x cepat selama 3 menit.', speed: 1.5, work: 2, secs: 180 },
+];
+
 const SHOPS = {
+  saloon:     { name: 'SALOON', sell: {}, buy: {} },
   carpenter:  { name: 'Carpenter',  sell: { Log: 7, Pillar: 12, Plank: 6, WoodFrame: 28 }, buy: {} },
   blacksmith: { name: 'Blacksmith', sell: { Firelog: 6, IronIngot: 24 }, buy: { Nails: 31, GrindingWheel: 50 } }, // v30: 31 di atas premi pelabuhan 30; v36: Grinding Wheel 50 (NamuWiki, tanpa resep — resep turunan di bawah)
   toolshop:   { name: 'Tool Shop',  sell: { IronBeam: 72 }, buy: { IronBeam: 150, Engine: 192, DrillHead: 141 } }, // v35: jual Iron Beam/Engine/Drill Head (wiki Tools Shop: 103/192/141); Iron Beam 150 di atas beli Exchange 125 supaya tidak ada arbitrase (aturan v30)
@@ -148,7 +157,8 @@ const SHOPS = {
 // toko lain, tidak di kolom rel (9), kolom jalan (8), baris jalan (2)/(6),
 // kolom sungai (18), atau petak jangkar simpan.
 const SHOP_SPOTS = [
-  { map: 'town', gx: 7, gy: 11, id: 'exchange' },  // v51: salon (x9,z8), utara Mayor
+  { map: 'town', gx: 7, gy: 11, id: 'saloon' },  // v84: SALOON khusus makan (x9,z8), utara Mayor
+  { map: 'meadow_e', gx: 3, gy: 6, id: 'exchange' }, // v84: pedagang keliling Lembah Hijau (14,4)
   { map: 'town', gx: 16, gy: 4, id: 'toolshop' }, // v59: (14,4)->(16,4), jalan z=15
   { map: 'town', gx: 3, gy: 8, id: 'blacksmith' },
   { map: 'town', gx: 16, gy: 12, id: 'textile' },
@@ -556,6 +566,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v84', 'SALOON khusus makan: Kopi, Roti Daging, Sup Panas, Steak dengan efek jalan dan kerja cepat. Exchange jadi pedagang keliling 2D tenda garis merah di Lembah Hijau (14, 4). Panel semua toko jadi tab Jual dan Beli.'],
   ['v83', 'Perbaikan: panel toko SUPPLY macet karena Bibit Pohon belum terdaftar sebagai barang. Sekarang bibit bisa dibeli normal, lengkap dengan ikonnya.'],
   ['v82', 'Harvester diam kalau tidak ada pohon di areanya, bar cuma jalan waktu menebang. Uang Auto Seller langsung nambah di layar tanpa refresh.'],
   ['v81', 'Tree Generator: pohon tumbuh di mesinnya sendiri. Bibit kelihatan di mesin kalau masih ada isi (maks 10), tanpa bibit mesin diam, tanpa bar. Harvester dapat tombol Area di panelnya, outline hijau area belakang radius 3 petak kelihatan di lahan.'],

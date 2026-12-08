@@ -139,7 +139,7 @@ Object.assign(PAINTERS, {
     if (o.extra) o.extra(g, cx, gy, top);
   },
 
-  shop_exchange: (g, ox, oy) => {
+  shop_saloon: (g, ox, oy) => {
     // SALOON: dua lantai, menara air, pintu ayun, bartender
     PAINTERS._paintWesternShop(g, ox, oy, {
       wall: '#C4614A', roof: '#8E3B33', twoStory: true, style: 'gable', title: 'SALOON',
@@ -165,6 +165,55 @@ Object.assign(PAINTERS, {
         g.fillStyle = '#4A2E1E'; g.beginPath(); g.arc(cx, gy - 30, 3, 0, 6.29); g.fill();
       },
     });
+  },
+
+  shop_exchange: (g, ox, oy) => {
+    // v84 pilihan Agus nomor 1: pedagang keliling 2D datar, tenda garis
+    // merah, tanpa tulisan. Sel 2x2, gambar di tengah bawah.
+    const cx = ox + 64, gy = oy + 110;
+    g.fillStyle = 'rgba(0,0,0,0.18)';
+    g.beginPath(); g.ellipse(cx, gy + 4, 52, 9, 0, 0, 6.29); g.fill();
+    // tenda garis merah putih
+    g.beginPath();
+    g.moveTo(cx - 52, gy - 34); g.lineTo(cx - 34, gy - 78); g.lineTo(cx + 34, gy - 78); g.lineTo(cx + 52, gy - 34);
+    g.closePath(); g.fillStyle = '#C4614A'; g.fill();
+    g.save(); g.clip();
+    g.fillStyle = '#FDF6E7';
+    for (const dx of [-38, -14, 10, 34]) {
+      g.beginPath();
+      g.moveTo(cx + dx, gy - 34); g.lineTo(cx + dx + 8, gy - 80); g.lineTo(cx + dx + 18, gy - 80); g.lineTo(cx + dx + 12, gy - 34);
+      g.closePath(); g.fill();
+    }
+    g.restore();
+    g.strokeStyle = '#8E3B33'; g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(cx - 52, gy - 34); g.lineTo(cx - 34, gy - 78); g.lineTo(cx + 34, gy - 78); g.lineTo(cx + 52, gy - 34);
+    g.stroke();
+    // gerobak kayu + peti
+    g.fillStyle = '#8A5A33'; g.fillRect(cx - 46, gy - 34, 92, 26);
+    g.fillStyle = '#A8763E'; g.fillRect(cx - 46, gy - 34, 92, 7);
+    g.strokeStyle = '#5A4432'; g.lineWidth = 2; g.strokeRect(cx - 46, gy - 34, 92, 26);
+    g.fillStyle = '#C9A86A'; g.fillRect(cx - 38, gy - 24, 20, 14);
+    g.fillStyle = '#D3A64B'; g.fillRect(cx - 12, gy - 24, 20, 14);
+    g.fillStyle = '#4FAE6B'; g.fillRect(cx + 14, gy - 24, 20, 14);
+    // roda jari-jari
+    for (const dx of [-30, 30]) {
+      g.strokeStyle = '#5A4432'; g.lineWidth = 4;
+      g.beginPath(); g.arc(cx + dx, gy - 2, 12, 0, 6.29); g.stroke();
+      g.lineWidth = 2;
+      for (let i = 0; i < 4; i++) {
+        const a = i * Math.PI / 4;
+        g.beginPath();
+        g.moveTo(cx + dx - Math.cos(a) * 11, gy - 2 - Math.sin(a) * 11);
+        g.lineTo(cx + dx + Math.cos(a) * 11, gy - 2 + Math.sin(a) * 11);
+        g.stroke();
+      }
+    }
+    // pedagang di samping
+    g.fillStyle = '#FFDB9E'; g.beginPath(); g.arc(cx + 50, gy - 44, 8, 0, 6.29); g.fill();
+    g.fillStyle = '#4A6741'; g.fillRect(cx + 43, gy - 37, 14, 24);
+    g.fillStyle = '#5A4432'; g.fillRect(cx + 41, gy - 54, 18, 5);
+    g.fillRect(cx + 45, gy - 61, 10, 8);
   },
 
   shop_carpenter: (g, ox, oy) => {

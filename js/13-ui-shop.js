@@ -13,8 +13,44 @@ Object.assign(UI, {
     const body = $('shop-body');
     body.innerHTML = '';
     const shop = SHOPS[shopId];
-    const sellable = Object.keys(S.inv).filter((id) => shopSellPrice(shopId, id) !== null);
-    if (!sellable.length) {
+    // v84: panel toko tab kayak browser. SALOON tab Makan saja.
+    const tabs = shopId === 'saloon' ? ['Makan'] : ['Jual', 'Beli'];
+    if (!tabs.includes(this.shopTab)) this.shopTab = tabs[0];
+    const tabRow = el('div', null, 'shop-tabs');
+    for (const t of tabs) {
+      const b = el('button', t);
+      if (this.shopTab === t) b.className = 'on';
+      b.addEventListener('click', () => { this.shopTab = t; this.renderShop(shopId); });
+      tabRow.appendChild(b);
+    }
+    body.appendChild(tabRow);
+    if (shopId === 'saloon') {
+      for (const f of FOODS) {
+        const row = el('div', null, 'shop-row');
+        const left = el('span', null, 'shop-item');
+        left.appendChild(document.createTextNode(f.name + ' ($' + fmt(f.price) + ') — ' + f.desc));
+        row.appendChild(left);
+        const btns = el('span', null, 'shop-btns');
+        const b = el('button', 'Makan');
+        b.addEventListener('click', () => {
+          if (!adminOn() && S.money < f.price) { SFX.play('error'); this.toast('Uang tidak cukup.'); return; }
+          if (!adminOn()) S.money -= f.price;
+          if (f.speed) { S.buffSpeed = (S.buffSpeed || 0) + f.secs; S.buffSpeedMult = f.speed; }
+          if (f.work) S.buffWork = (S.buffWork || 0) + f.secs;
+          SFX.play('success');
+          this.toast(f.name + ' dimakan. ' + f.desc);
+          this.renderShop(shopId);
+          this.refreshHUD();
+          saveSoon();
+        });
+        btns.appendChild(b);
+        row.appendChild(btns);
+        body.appendChild(row);
+      }
+      return;
+    }
+    const sellable = this.shopTab === 'Jual' ? Object.keys(S.inv).filter((id) => shopSellPrice(shopId, id) !== null) : [];
+    if (this.shopTab === 'Jual' && !sellable.length) {
       body.appendChild(el('div', 'Toko ini tidak membeli barang yang ada di tasmu.', 'mp-desc'));
     }
     for (const id of sellable) {
@@ -46,9 +82,8 @@ Object.assign(UI, {
       row.appendChild(btns);
       body.appendChild(row);
     }
-    const buyable = shop.buy ? Object.keys(shop.buy) : [];
+    const buyable = this.shopTab === 'Beli' && shop.buy ? Object.keys(shop.buy) : [];
     if (buyable.length) {
-      body.appendChild(el('div', 'Beli dari toko:', 'mp-desc'));
       for (const id of buyable) {
         const price = shop.buy[id];
         const row = el('div', null, 'shop-row');
@@ -79,7 +114,7 @@ Object.assign(UI, {
       }
     }
     // v35: Tool Shop jual + upgrade perkakas (kapak, sekop, pickaxe).
-    if (shopId === 'toolshop') {
+    if (shopId === 'toolshop' && this.shopTab === 'Beli') {
       body.appendChild(el('div', 'Perkakas (upgrade = tebang/gali/tambang lebih cepat, tanpa daya tahan):', 'mp-desc'));
       for (const toolId of ['axe', 'shovel', 'pickaxe']) {
         const lvl = S.tools[toolId] || 0;
