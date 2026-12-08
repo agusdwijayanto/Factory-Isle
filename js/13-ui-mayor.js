@@ -8,7 +8,7 @@ Object.assign(UI, {
   renderMayor() {
     const body = $('mayor-body');
     body.innerHTML = '';
-    body.appendChild(el('div', 'Perbesar lahanmu. Sesudah semua ekspansi, beli Auto Seller lalu taruh bangunannya dari menu Storages; barang yang masuk lewat conveyor langsung terjual.', 'mp-desc'));
+    body.appendChild(el('div', 'Perbesar lahanmu di sini. Auto Seller: 1) beli semua ekspansi dulu, 2) beli Auto Seller $5.000 di panel ini, 3) taruh bangunannya dari menu Storages di lahan, 4) barang masuk lewat conveyor langsung terjual tiap 5 detik.', 'mp-desc'));
     const m = S.maps.plot;
     body.appendChild(el('div', 'Lahan sekarang: ' + m.w + 'x' + m.h + ' petak.', 'mp-desc'));
     const list = el('div', null, 'mayor-list');

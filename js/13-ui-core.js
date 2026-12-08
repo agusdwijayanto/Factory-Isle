@@ -36,6 +36,9 @@ const SFXImpl = {
     else if (name === 'error') this.tone(140, 0.15, 'sawtooth');
     else if (name === 'place') this.tone(220, 0.08, 'triangle');
     else if (name === 'craft') { this.tone(520, 0.08, 'sine'); this.tone(780, 0.1, 'sine', 0.07); }
+    else if (name === 'train') { this.tone(392, 0.25, 'triangle'); this.tone(523, 0.35, 'triangle', 0.18); }
+    else if (name === 'eat') { this.tone(300, 0.08, 'sine'); this.tone(240, 0.1, 'sine', 0.1); }
+    else if (name === 'buy') { this.tone(880, 0.07, 'sine'); this.tone(660, 0.09, 'sine', 0.06); }
   },
 };
 SFX = SFXImpl;

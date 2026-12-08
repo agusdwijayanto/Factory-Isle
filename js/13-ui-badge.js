@@ -7,7 +7,7 @@ Object.assign(UI, {
     const body = $('badge-body');
     body.innerHTML = '';
     const got = Object.keys(BADGES).filter((id) => S.badges[id]).length;
-    body.appendChild(el('div', 'Badge didapat: ' + got + ' / ' + Object.keys(BADGES).length + '. Badge diberikan saat resep dibuka.', 'mp-desc'));
+    body.appendChild(el('div', 'Badge didapat: ' + got + ' / ' + Object.keys(BADGES).length + '. Badge diberikan saat riset mesin dibuka. Housing terpakai ' + housingUsed() + ' / ' + housingMax() + ', patung menambah batas Housing.', 'mp-desc'));
     for (const [id, b] of Object.entries(BADGES)) {
       const row = el('div', null, 'shop-row');
       const left = el('span', null, 'shop-item');

@@ -17,37 +17,18 @@ Object.assign(UI, {
       if (dest === S.map) continue;
       const row = el('div', null, 'mayor-row');
       row.appendChild(el('span', BLOCKS[TRAIN_BLOCK[dest]].name));
-      const b = el('button', 'Naik');
+      const b = el('button', 'Naik $10');
       b.addEventListener('click', () => this.rideTrain(dest));
       row.appendChild(b);
       body.appendChild(row);
     }
-    // v36: kereta jadi toko keliling — jual barang ke kereta harga papan.
-    const sellable = Object.keys(S.inv).filter((id) => S.inv[id] > 0 && sellPrice(id) !== null);
-    if (sellable.length) {
-      body.appendChild(el('div', 'Jual ke kereta (harga papan):', 'mp-desc'));
-      for (const id of sellable) {
-        const row = el('div', null, 'shop-row');
-        const left = el('span', null, 'shop-item');
-        try { if (Atlas.canvas) left.appendChild(Atlas.iconCanvas('item_' + id, 28)); } catch (_) { /* abaikan */ }
-        left.appendChild(document.createTextNode(ITEMS[id].name + ' x' + S.inv[id] + ' — $' + sellPrice(id)));
-        row.appendChild(left);
-        // v55: tombol 1/10/Semua dibungkus .shop-btns (dulu langsung di row, menyebar).
-        const btns = el('span', null, 'shop-btns');
-        for (const n of [1, 10, 0]) {
-          const b = el('button', n === 0 ? 'Semua' : String(n));
-          b.addEventListener('click', () => { sellItem(id, n === 0 ? (S.inv[id] || 0) : n); this.renderTrain(); });
-          btns.appendChild(b);
-        }
-        row.appendChild(btns);
-        body.appendChild(row);
-      }
-    }
   },
   rideTrain(dest) {
+    if (!adminOn() && S.money < 10) { SFX.play('error'); this.toast('Uang tidak cukup buat naik kereta ($10).'); return; }
+    if (!adminOn()) S.money -= 10;
     const [gx, gy] = TRAIN_SPAWN[dest];
     this.closeAll();
     switchMap(dest, { fx: gx + 0.5, fy: gy + 0.5 });
-    SFX.play('success');
+    SFX.play('train');
   },
 });

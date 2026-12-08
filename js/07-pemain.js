@@ -337,7 +337,7 @@ function interactAt(gx, gy) {
   // jalan dan bisa diklik cuma untuk mendekat).
   if (t.obj === 'conductor') {
     goTo(gx, gy, () => {
-      UI.toast("Conductor: 'Halo! Kereta 130 siap berangkat antar zona.'");
+      UI.toast("Conductor: 'Halo! Kereta Trading Co. siap berangkat antar zona.'");
       UI.openTrain();
     });
     return;

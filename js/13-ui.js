@@ -31,6 +31,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const m = $('burger-menu');
       if (!m) return;
       if (m.classList.contains('hidden')) {
+        const mm = $('minimap');
+        if (mm) {
+          mm.innerHTML = '';
+          for (let i = 1; i <= 9; i++) {
+            const c = document.createElement('div');
+            c.textContent = BLOCKS[i].name;
+            c.style.cssText = 'font-size:10px;text-align:center;padding:6px 2px;border-radius:6px;background:' + (currentBlock() === i ? '#2FBF4A' : 'rgba(127,127,127,.25)') + ';color:' + (currentBlock() === i ? '#fff' : 'inherit');
+            mm.appendChild(c);
+          }
+        }
         UI.openPanel('burger-menu');
       } else {
         UI.closePanel('burger-menu');
@@ -154,6 +164,9 @@ document.addEventListener('DOMContentLoaded', () => {
       } else if (act === 'finish') {
         finishAllInstant();
         UI.toast('ADMIN: crafting diselesaikan instan');
+      } else if (act === 'shop') {
+        UI.openShop('adminshop');
+        return;
       } else if (act === 'reset') {
         if (window.confirm('Hapus simpan dan mulai dari awal?')) {
           resetSave();

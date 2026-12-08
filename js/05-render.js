@@ -127,11 +127,28 @@ function render() {
           const gs = isYoung ? growthScale(t) : 1;
           if (sprite === 'plotpad') {
             Atlas.drawTile(ctx, 'plotpad', x, y, z);
-          } else if (sprite === 'train') {
-            // v74: satu rangkaian nempel dari petak lokomotif.
-            P_trainSet(ctx, x, y + 6 * z, z);
-          } else if (sprite === 'trainCar') {
-            // gambarnya sudah menyatu di rangkaian lokomotif.
+          } else if (sprite === 'train' || sprite === 'trainCar') {
+            // Gerbong dan lokomotif digambar di petak relnya masing-masing,
+            // digeser mendekat ke pasangannya sampai nempel. Jadi gambar
+            // mengikuti arah rel, tidak keluar ke rumput.
+            const partner = sprite === 'train' ? 'trainCar' : 'train';
+            let dx = 0, dy = 0;
+            for (const [ox, oy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+              const tt = S.grid[gy + oy] && S.grid[gy + oy][gx + ox];
+              if (tt && tt.obj === partner) { dx = (ox - oy) * 32; dy = (ox + oy) * 16; break; }
+            }
+            const shift = sprite === 'trainCar' ? 0.38 : 0.12;
+            ctx.save();
+            ctx.translate(x + dx * shift * z, y + 6 * z + dy * shift * z);
+            ctx.scale(z * 0.85, z * 0.85);
+            if (sprite === 'trainCar') {
+              PAINTERS.trainCar(ctx, -32, -62, 64, {});
+              ctx.fillStyle = '#3A3D40';
+              ctx.fillRect(24, -14, 14, 4);
+            } else {
+              PAINTERS.train(ctx, -32, -62, 64, {});
+            }
+            ctx.restore();
           } else {
             Atlas.draw(ctx, sprite, x, y + 6 * z, z * gs);
             // v48: hanya Mayor yang masih pakai label mengambang — toko dan

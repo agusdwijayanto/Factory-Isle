@@ -4,8 +4,14 @@ Object.assign(UI, {
   // Tiap toko beli dan jual barang beda dengan harga sendiri; harga yang
   // tidak dicantumkan berarti toko itu tidak melayani barang tersebut.
   openShop(shopId) {
+    if (shopId === 'adminshop') {
+      $('shop-title').textContent = 'ADMIN Jual/Beli';
+      this.renderShop(shopId);
+      this.openPanel('shop-panel');
+      return;
+    }
     shopId = shopId && SHOPS[shopId] ? shopId : 'exchange';
-    $('shop-title').textContent = SHOPS[shopId].name + ' — Jual / Beli';
+    $('shop-title').textContent = SHOPS[shopId].name;
     this.renderShop(shopId);
     this.openPanel('shop-panel');
   },
@@ -13,6 +19,74 @@ Object.assign(UI, {
     const body = $('shop-body');
     body.innerHTML = '';
     const shop = SHOPS[shopId];
+    if (this.shopTimerInt) { clearInterval(this.shopTimerInt); this.shopTimerInt = null; }
+    if (['exchange', 'harbor', 'desert', 'pirate'].includes(shopId)) {
+      this.shopTimerInt = setInterval(() => {
+        if ($('shop-panel').classList.contains('hidden')) { clearInterval(this.shopTimerInt); this.shopTimerInt = null; return; }
+        this.renderShop(shopId);
+      }, 1000);
+    }
+    if (shopId === 'adminshop') {
+      // Panel admin: semua barang, harga papan, tanpa harus ke toko.
+      const tabs = ['Jual', 'Beli'];
+      if (!tabs.includes(this.shopTab)) this.shopTab = 'Jual';
+      const tabRow = el('div', null, 'shop-tabs');
+      for (const t of tabs) {
+        const b = el('button', t);
+        if (this.shopTab === t) b.className = 'on';
+        b.addEventListener('click', () => { this.shopTab = t; this.renderShop(shopId); });
+        tabRow.appendChild(b);
+      }
+      body.appendChild(tabRow);
+      const search = document.createElement('input');
+      search.type = 'search';
+      search.placeholder = 'Cari barang...';
+      search.value = this.adminQuery || '';
+      search.style.cssText = 'width:100%;padding:8px;margin:6px 0;border-radius:8px;box-sizing:border-box';
+      search.addEventListener('input', () => {
+        this.adminQuery = search.value;
+        const q = search.value.toLowerCase();
+        body.querySelectorAll('.shop-row').forEach((r) => {
+          r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+      body.appendChild(search);
+      for (const id of Object.keys(ITEMS)) {
+        const price = ITEMS[id].price || 10;
+        const row = el('div', null, 'shop-row');
+        const left = el('span', null, 'shop-item');
+        const icon = iconEl(id);
+        if (icon) left.appendChild(icon);
+        left.appendChild(document.createTextNode(ITEMS[id].name + ' x' + invCount(id) + '  ($' + fmt(price) + ')'));
+        row.appendChild(left);
+        const btns = el('span', null, 'shop-btns');
+        for (const n of [1, 10, Infinity]) {
+          const b = el('button', n === Infinity ? 'Semua' : String(n));
+          if (this.shopTab === 'Jual' && !adminOn()) b.disabled = invCount(id) <= 0;
+          b.addEventListener('click', () => {
+            if (this.shopTab === 'Jual') {
+              // Mode Admin nyala: jual unlimited walau tas kosong.
+              const want = n === Infinity ? 100 : n;
+              const got = adminOn() ? want : Math.min(want, invCount(id));
+              if (got > 0) { if (!adminOn()) invAdd(id, -got); S.money += got * price; }
+            } else {
+              // Mode Admin nyala: beli unlimited, uang tidak berkurang.
+              const want = n === Infinity ? 100 : n;
+              const got = adminOn() ? want : Math.min(want, Math.floor(S.money / price));
+              if (got > 0) { if (!adminOn()) S.money -= got * price; invAdd(id, got); }
+            }
+            SFX.play('coin');
+            this.renderShop(shopId);
+            this.refreshHUD();
+            saveSoon();
+          });
+          btns.appendChild(b);
+        }
+        row.appendChild(btns);
+        body.appendChild(row);
+      }
+      return;
+    }
     // v84: panel toko tab kayak browser. SALOON tab Makan saja.
     const tabs = shopId === 'saloon' ? ['Makan'] : ['Jual', 'Beli'];
     if (!tabs.includes(this.shopTab)) this.shopTab = tabs[0];
@@ -24,6 +98,31 @@ Object.assign(UI, {
       tabRow.appendChild(b);
     }
     body.appendChild(tabRow);
+    if (shopId !== 'saloon') {
+      const search = document.createElement('input');
+      search.type = 'search';
+      search.placeholder = 'Cari barang...';
+      search.style.cssText = 'width:100%;padding:8px;margin:6px 0;border-radius:8px;box-sizing:border-box';
+      search.addEventListener('input', () => {
+        const q = search.value.toLowerCase();
+        body.querySelectorAll('.shop-row').forEach((r) => {
+          r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+      body.appendChild(search);
+      if (this.shopTab === 'Jual' && (shopId === 'exchange' || shopId === 'harbor')) {
+        const all = el('button', 'Jual Semua Isi Tas');
+        all.style.cssText = 'width:100%;padding:10px;margin:4px 0';
+        all.addEventListener('click', () => {
+          let gain = 0;
+          for (const id of Object.keys(S.inv)) gain += sellItemAt(shopId, id, Infinity);
+          if (gain > 0) { SFX.play('coin'); this.toast('Terjual semua! +$' + fmt(gain)); }
+          this.renderShop(shopId);
+          this.refreshHUD();
+        });
+        body.appendChild(all);
+      }
+    }
     if (shopId === 'saloon') {
       for (const f of FOODS) {
         const row = el('div', null, 'shop-row');
@@ -37,7 +136,7 @@ Object.assign(UI, {
           if (!adminOn()) S.money -= f.price;
           if (f.speed) { S.buffSpeed = (S.buffSpeed || 0) + f.secs; S.buffSpeedMult = f.speed; }
           if (f.work) S.buffWork = (S.buffWork || 0) + f.secs;
-          SFX.play('success');
+          SFX.play('eat');
           this.toast(f.name + ' dimakan. ' + f.desc);
           this.renderShop(shopId);
           this.refreshHUD();

@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v89.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v90.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -573,3 +573,9 @@ Tes: headless 9/9 (`node ~/workspace/tmp-tests/verify-v88.js`). Versi aset: ?v=8
 - [x] Tab Jual toko khusus selalu tampil daftar yang dibeli toko walau tas kosong, tombol mati kalau barang tidak ada. Exchange/Pelabuhan tetap dari tas karena beli semua.
 
 Tes: headless 11/11 (`node ~/workspace/tmp-tests/verify-v89.js`). Versi aset: ?v=89.
+
+## Sudah live — v90 (9 Des 2026)
+
+- [x] Paket lokal digabung satu push: judul toko nama saja; panel Admin Jual/Beli semua barang + kolom cari, Mode Admin unlimited + semua resep kebuka, tombol tambah uang/material/buka resep dihapus; Book Riwayat cuma v1 isi semua; Bantuan + tutorial diperbarui; kolom cari semua toko; Jual Semua Isi Tas Exchange/Pelabuhan; timer panel jalan tiap detik; Desert/Pirate harga premium ikut timer; jual di kereta dihapus, tarif kereta $10; toast Conductor dibenerin; gerbong ngikutin petak rel; harga bangun tampil merah kalau uang kurang; Mayor Auto Seller langkah jelas; Badge info Housing; suara kereta/makan/beli beda; peta mini 3x3 di burger. Emas tetap langka: tidak ada tambang Gold Ore, cuma Pedagang Emas (keputusan Agus).
+
+Versi aset: ?v=90.

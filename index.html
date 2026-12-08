@@ -25,6 +25,7 @@
   <div class="panel-head">
     <div class="panel-title">🏭 Factory Isle</div>
   </div>
+  <div id="minimap" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0"></div>
   <button data-act="Simpan">💾 Simpan</button>
   <button data-act="Badge">🏅 Badge</button>
   <button data-act="Book">📖 Riwayat</button>
@@ -154,23 +155,17 @@
     <button class="btn-x" data-close="help-panel">X</button>
   </div>
   <div class="help-text">
-    <p>Kota: ketuk Mayor untuk memperbesar lahan. Jalan timur dan barat kota buntu (papan COMING SOON). Ketuk salah satu dari 6 toko untuk jual atau beli — tiap toko harga dan barangnya beda, tokonya disebar ke empat arah (depan Mayor, timur laut, barat, tenggara, barat daya, selatan). Exchange membeli semua barang. SUPPLY jual/beli bahan dasar.</p>
-    <p>Dunia satu rantai dari utara ke selatan: Gunung Es &amp; Tambang (paling utara) &rarr; Padang Rumput &rarr; Hutan Lebat (ada stasiun) &rarr; Hutan Kapas &rarr; Lahanmu &rarr; Kota &rarr; Padang Rumput Selatan &rarr; Teluk Pasir (paling selatan). Tiap map kotak 20x20; lahan mulai 16x12 lalu membesar sampai 24x16.</p>
-    <p>Hutan: pohon Oak dan kapas, plus tanaman pewarna liar. Gunung Es: bijih Iron, Copper, Tin, Gold, dan batu di salju. Teluk Pasir (paling selatan): desa gurun dan kapal bajak laut bayar lebih mahal untuk produk akhir; pulau palem di teluk dicapai dengan berenang.</p>
-    <p>Pindah zona: jalan ke ujung map lewat jalan utama. Dari kota ke utara lewat jembatan sampai Lahan, terus ke utara lewat Hutan Kapas dan Hutan Lebat sampai Padang Rumput dan Gunung Es. Ke selatan dari kota sampai Padang Rumput Selatan dan Teluk Pasir. Clay ada di tepian sungai dan danau es.</p>
-    <p>Kereta: ketuk bangunan STASIUN (Gunung Es, Hutan Lebat, Kota, Teluk Pasir) untuk membuka panel kereta, pilih tujuan, langsung sampai. Jalan kaki tetap bisa. Kereta juga toko keliling: jual barang ke kereta harga papan.</p>
-    <p>Berenang: air bisa dilewati tapi lambat (setengah kecepatan); wagon tidak bisa masuk air. Benih didapat dari menggali tunggul dengan sekop, ditanam dari panel Tas di rumput lahan — Oak/Pine 4 tahap, Palm 3 tahap, kapas/pewarna 2 tahap.</p>
-    <p>Sorter hanya melewatkan 1 jenis barang (pilih di panel periksanya). Conveyor bisa diwarnai (ungu/merah/hijau/oranye/biru) dari panel periksanya. Storage Barrel 100 slot, Storage Rack Advanced 1.000 slot (dibuat di Construction Crafter dari 1 Engine + 1 Rack + 4 Barrel), Storage Crane mengambil barang dari storage sebelah.</p>
-    <p>Batas item aktif 150: mesin berhenti kalau barang di dunia sudah 150 — jual atau simpan barang. Buka slot save 2/3/4 bayar $25.000/$50.000/$100.000; biaya ekspansi naik per save.</p>
-    <p>Masuk ke lahan: injak petak putih (10,9) di Lembah Hijau — papan "PLOT" menandainya. Keluar dari lahan: injak petak tanah cokelat di bawah (ke Lembah Hijau).</p>
-    <p>Wagon: semua urusan wagon di BANGUNAN BELI WAGON di kota (barat laut) — ketuk bangunannya untuk beli ($100), naik tingkat, beli kuda, dan respawn. Wagon lahir di samping bangunan itu. Ketuk wagon untuk naik — jalan kaki lv1, wagon lv2, kereta lv3. Peti wagon muat barang, diatur dari panel Tas. Kuda bikin wagon makin cepat.</p>
-    <p>Kereta: lokomotif + gerbong dua petak di rel, tidak bisa dilewati. Pindah zona lewat panel kereta dari bangunan STASIUN; kereta juga toko keliling (jual barang harga papan).</p>
-    <p>Lahan: ketuk mesin untuk membuka panelnya. Masukkan bahan, mesin mengolah sendiri. Semua mesin jalan otomatis, termasuk Sawhorse. Mesin tetap jalan walau kamu sedang di kota.</p>
-    <p>Conveyor mengalirkan item searah panah ke mesin atau penyimpanan di depannya. Coil dan Gear tidak dijual.</p>
-    <p>Perkakas: kapak, sekop dan pickaxe sudah ada sejak awal; upgrade Bronze $250 dan Iron $1.000 di Tool Shop bikin panen lebih cepat. Pohon pakai kapak, bijih pakai pickaxe, pasir dan tanah liat pakai sekop.</p>
-    <p>Housing: tiap bangunan memakai Housing (batas 600). Patung di menu Bangun menambah batas: Lion +50, Miner +100, Lumberjack +100, Blacksmiths +150, Liberty +200.</p>
-    <p>Badge didapat saat membuka resep (lihat menu Badge). Simpan: menu burger (tombol Simpan) membuka 4 slot save — muat, lepas, atau reset barang/bangunan/upgrade lahan. Masuk lahan lewat petak putih di Lembah Hijau.</p>
-    <p>PC: WASD atau panah untuk berjalan, R memutar arah saat menaruh, Esc menutup panel.</p>
+    <p>Dunia peta 3x3: Gletser Kembar, Belantara Sunyi, Bukit Angin, Kebun Kapas, Kota Utama, Lembah Hijau, Padang Ilalang, Savana Selatan, Pelabuhan Utama. Lahanmu masuk lewat petak tanah di Lembah Hijau, keluar lewat tanah cokelat di bawah lahan.</p>
+    <p>Kereta Trading Co. stasiunnya di Gletser Kembar, Kota Utama, Pelabuhan Utama. Ketuk Conductor atau kereta, pilih tujuan, langsung sampai, gratis. Kereta juga bisa dibeli barangmu harga papan.</p>
+    <p>Tiap toko isinya beda. Carpenter kayu olahan, Blacksmith ingot, Tool Shop perkakas, Textile kain dan warna, SUPPLY bahan bangunan dan tambang, SALOON makanan berefek, Posko Hutan di Padang Ilalang bibit Log Firelog Kapas, Pedagang Emas di Belantara Sunyi, Exchange pedagang keliling di Lembah Hijau jual semua barang.</p>
+    <p>Exchange dan Pelabuhan timer jual: 5 pertama per barang harga normal, lewat itu setengah harga, 3 menit kemudian normal lagi.</p>
+    <p>Riset mesin bayar uang saja, bangun mesin bayar uang per bangunan, tidak ada mesin gratis. Sawhorse manual, harus berdiri di sebelahnya. Mesin lain otomatis.</p>
+    <p>Conveyor hijau masuk merah keluar. Dual keluar kiri kanan, Tri keluar kiri tengah kanan, Sorter barang pilihan belok kiri atau kanan barang lain lurus.</p>
+    <p>Tree Generator isi Bibit Pohon maks 10, pohon tumbuh di mesinnya, Harvester menebang pohon di belakangnya radius 3 petak jadi 3 Log. Tombol Area di panel Harvester menampilkan outline hijau areanya.</p>
+    <p>Auto Seller bangunan di menu Storages sesudah beli di Mayor. Barang masuk lewat conveyor langsung terjual tiap 5 detik.</p>
+    <p>Wagon urusannya di bangunan beli wagon di Kota. Naik wagon orangnya hilang, turun muncul di samping. Kuda dan level kapasitas ikut tampilan wagon.</p>
+    <p>Makanan SALOON: Kopi dan Roti jalan cepat, Sup kerja cepat, Steak dua-duanya. Ikon efek tampil di bawah uang.</p>
+    <p>Air bisa dilewati berenang lambat, wagon tidak bisa masuk air. PC: WASD atau panah jalan, R putar arah menaruh, Esc tutup panel.</p>
   </div>
 </section>
 
@@ -180,10 +175,8 @@
     <button class="btn-x" data-close="admin-panel">X</button>
   </div>
   <button id="admin-toggle">Mode Admin: OFF</button>
-  <button data-admin="money">Tambah uang (+$1.000)</button>
-  <button data-admin="materials">Tambah material</button>
-  <button data-admin="unlock">Buka semua resep</button>
   <button data-admin="finish">Selesaikan instan</button>
+  <button data-admin="shop">Jual/Beli semua barang</button>
   <button data-admin="reset" class="admin-danger">Reset simpan</button>
 </section>
 
@@ -203,8 +196,8 @@
 
 <script src="js/01-core.js?v=88"></script>
 <script src="js/02-iso.js?v=52"></script>
-<script src="js/03-data-items.js?v=89"></script>
-<script src="js/03-data-tutorial.js?v=56"></script>
+<script src="js/03-data-items.js?v=90"></script>
+<script src="js/03-data-tutorial.js?v=90"></script>
 <script src="js/03-data-maps.js?v=62"></script>
 <script src="js/03-map-kota.js?v=66"></script>
 <script src="js/03-map-padang.js?v=86"></script>
@@ -225,27 +218,27 @@
 <script src="js/05-paint-item.js?v=83"></script>
 <script src="js/05-paint-v36.js?v=78"></script>
 <script src="js/05-render-overlay.js?v=70"></script>
-<script src="js/05-render.js?v=87"></script>
+<script src="js/05-render.js?v=90"></script>
 <script src="js/06-input.js?v=52"></script>
-<script src="js/07-pemain.js?v=84"></script>
+<script src="js/07-pemain.js?v=90"></script>
 <script src="js/08-gerak.js?v=63"></script>
 <script src="js/09-mesin.js?v=82"></script>
 <script src="js/10-resep.js?v=81"></script>
-<script src="js/11-ekonomi.js?v=88"></script>
+<script src="js/11-ekonomi.js?v=90"></script>
 <script src="js/12-simpan.js?v=88"></script>
-<script src="js/13-ui-core.js?v=55"></script>
-<script src="js/13-ui-build.js?v=75"></script>
+<script src="js/13-ui-core.js?v=90"></script>
+<script src="js/13-ui-build.js?v=90"></script>
 <script src="js/13-ui-inspect.js?v=81"></script>
 <script src="js/13-ui-storage.js?v=75"></script>
-<script src="js/13-ui-shop.js?v=89"></script>
-<script src="js/13-ui-train.js?v=56"></script>
+<script src="js/13-ui-shop.js?v=90"></script>
+<script src="js/13-ui-train.js?v=90"></script>
 <script src="js/13-ui-tas.js?v=52"></script>
-<script src="js/13-ui-mayor.js?v=75"></script>
+<script src="js/13-ui-mayor.js?v=90"></script>
 <script src="js/13-ui-plot.js?v=68"></script>
-<script src="js/13-ui-badge.js?v=52"></script>
+<script src="js/13-ui-badge.js?v=90"></script>
 <script src="js/13-ui-book.js?v=52"></script>
 <script src="js/13-ui-tick.js?v=60"></script>
-<script src="js/13-ui.js?v=68"></script>
+<script src="js/13-ui.js?v=90"></script>
 <script src="js/14-main.js?v=85"></script>
 <script src="js/15-sound.js?v=54"></script>
 <script src="js/15-tutorial.js?v=62"></script>

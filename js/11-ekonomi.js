@@ -12,7 +12,7 @@ function sellPrice(id) {
 // untuk semua barang yang bisa dijual.
 // v88: timer jual Exchange dan Pelabuhan. Lima pertama per barang harga
 // normal, lewat itu setengah harga, timer 3 menit lalu normal lagi.
-const SELL_TIMER_SHOPS = ['exchange', 'harbor'];
+const SELL_TIMER_SHOPS = ['exchange', 'harbor', 'desert', 'pirate'];
 const SELL_TIMER_MAX = 5;
 const SELL_TIMER_SECS = 180;
 function sellTimerState(shopId, id) {

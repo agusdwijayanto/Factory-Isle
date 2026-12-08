@@ -29,7 +29,7 @@ Object.assign(UI, {
       const label = el('span');
       label.appendChild(document.createTextNode(item.name));
       const sub = el('small');
-      const locked = (item.kind === 'machine' && !S.unlocked[item.id])
+      const locked = (item.kind === 'machine' && !S.unlocked[item.id] && !adminOn())
         || (item.id === 'autoSeller' && !S.autoSeller);
       // v35: patung cuma satu tiap jenis; kalau sudah ditaruh, terkunci.
       const statuePlaced = item.kind === 'statue' && [...S.decor.values()].some((d) => d.id === item.id);
@@ -40,10 +40,11 @@ Object.assign(UI, {
         // v36: Storage Rack Advanced ditempatkan dari item di tas (dibuat
         // di Construction Crafter), bukan dibeli dengan uang.
         : item.id === 'rackAdv' ? (invCount('RackAdv') > 0 ? 'Taruh (' + invCount('RackAdv') + ' di tas)' : 'Buat di Construction Crafter') + housing
-        : item.sub + housing;
+        : item.sub + (BUILD_COST[item.id] !== undefined && !item.sub.includes('$') ? ' · $' + fmt(BUILD_COST[item.id]) : '') + housing;
       label.appendChild(sub);
       b.appendChild(label);
       if (locked || statuePlaced) b.classList.add('locked');
+      if (!locked && BUILD_COST[item.id] > S.money && !adminOn()) sub.style.color = '#c0392b';
       b.addEventListener('click', () => this.pickBuildItem(item, locked || statuePlaced));
       box.appendChild(b);
     }
