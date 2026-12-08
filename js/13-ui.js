@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (act === 'Pengaturan') UI.openPanel('settings-panel');
       else if (act === 'Bantuan') UI.openPanel('help-panel');
       else if (act === 'Admin') UI.openPanel('admin-panel');
-      else if (act === 'Plot') UI.openPlot();
+      // v68: wagon tidak lagi dari burger, cuma dari bangunan wagon di Kota.
       else if (act === 'Simpan') UI.openSave();
       else if (act === 'Badge') UI.openBadges();
       else if (act === 'Book') UI.openBook();
@@ -125,6 +125,15 @@ document.addEventListener('DOMContentLoaded', () => {
       S.cam.zoom = clampZoom(Math.min(1, window.innerWidth / 760));
       centerCamera(window.innerWidth, window.innerHeight);
       UI.closePanel('settings-panel');
+    });
+  }
+
+  // v68: tombol Mode Admin disambungkan (dulu tidak ada handler, mati total).
+  const adminToggle = $('admin-toggle');
+  if (adminToggle) {
+    adminToggle.addEventListener('click', () => {
+      setAdminMode(!adminOn());
+      UI.refreshHUD();
     });
   }
 

@@ -76,7 +76,7 @@ Object.assign(UI, {
       bRe.className = 'btn-secondary';
       bRe.disabled = !adminOn() && S.money < WAGON_RESPAWN_COST;
       bRe.addEventListener('click', () => {
-        if (respawnWagon()) { SFX.play('success'); this.toast('Wagon kembali ke depan lahan.'); }
+        if (respawnWagon()) { SFX.play('success'); this.toast('Wagon kembali ke samping bangunan wagon.'); }
         else { SFX.play('error'); this.toast('Uang tidak cukup.'); }
         this.renderPlot(); this.refreshHUD();
       });

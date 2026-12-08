@@ -433,8 +433,16 @@ Tes: headless 35/35 (`node ~/workspace/tmp-tests/verify-v66.js`): petak rel/tiku
 
 Tes: headless 12/12 (`node ~/workspace/tmp-tests/verify-v67.js`): tanah cuma satu petak di selatan, utara rumput + bisa dibangun + injak utara tidak pindah map, injak selatan keluar ke Lembah Hijau, ekspansi tanah tetap satu, migrasi save v66 dua tanah jadi satu (tanaman hilang sekali, mesin/uang/tas tetap, muat kedua stabil), nol error konsol game. Screenshot lahan dilihat sendiri. Versi aset: ?v=67.
 
+## Sudah live — v68 (8 Des 2026)
+
+- [x] Menu burger jadi laci: tap burger buka, tap lagi tutup (toggle sudah ada, diverifikasi); tombol X + Tutup dihapus (X dulu melebar selebar panel nutupin judul); judul Factory Isle + ikon, tombol berikon + kelompok garis pemisah, Book jadi Riwayat, Admin redup; animasi geser masuk. (`index.html`, `style.css`, `js/13-ui.js`.)
+- [x] Wagon cuma di bangunannya: tombol burger Plot (Wagon) dihapus, panel wagon hanya dari klik bangunan wagon di Kota; wagon lahir + respawn di samping bangunan (5,5), bukan di lahan. Teks Bantuan disesuaikan. (`js/11-ekonomi.js`, `js/13-ui-plot.js`, `index.html`.)
+- [x] Admin dibenerin semua: tombol Mode Admin disambungkan ke `setAdminMode` (dulu mati total, tidak ada handler); `finishAllInstant` tidak crash lagi ketemu mesin tanpa resep; tombol full-width seragam, Reset simpan merah terpisah. (`js/13-ui.js`, `js/09-mesin.js`, `style.css`, `index.html`.)
+
+Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombol tanpa Plot/Tutup/X + laci buka-tutup + pilih Simpan; wagon beli lahir di Kota (5,5) uang kepotong, respawn balik ke Kota, panel wagon terbuka; admin ON/OFF + HUD tak hingga, uang/material/resep/finish jalan, tombol full-width seragam; nol error konsol game. Tiga screenshot HP (burger, admin, kota wagon) dilihat sendiri. Versi aset: ?v=68.
+
 - Rantai tekstil + Bronze Cannon, quest/trust NPC, Fuel meter terpisah, irigasi, bangunan logika, multi-save
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v67.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v68.

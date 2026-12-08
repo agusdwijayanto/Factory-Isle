@@ -248,6 +248,7 @@ function finishAllInstant() {
       if (m.id === 'harvester') { harvestNearestTree(m, gx, gy); continue; }
       if (m.id === 'oreGen') { genOre(m); continue; }
       if (m.id === 'crane') { cranePull(m, gx, gy); continue; }
+      if (!getRecipe(m)) continue; // resep kosong/rusak: lewati, jangan crash
       finishCraft(m, gx, gy);
     }
   }

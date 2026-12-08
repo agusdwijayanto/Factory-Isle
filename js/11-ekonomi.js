@@ -126,31 +126,33 @@ function buyTool(toolId) {
   return true;
 }
 
-// Beli wagon $100: muncul di lahan, satu petak di depan gerbang.
+// Beli wagon $100: muncul di Kota, di samping bangunan beli wagon.
+// v68: semua urusan wagon cuma di bangunannya (kata Agus), tidak lagi
+// dari menu burger, dan wagon tidak lagi lahir di lahan.
 function buyWagon() {
   if (S.wagon) return false;
   if (!adminOn() && S.money < WAGON_BUY_COST) return false;
   if (!adminOn()) S.money -= WAGON_BUY_COST;
   const spot = wagonSpawnSpot();
-  S.wagon = { map: 'plot', gx: spot.gx, gy: spot.gy, level: 1, horses: 0, items: {}, riding: false };
+  S.wagon = { map: 'town', gx: spot.gx, gy: spot.gy, level: 1, horses: 0, items: {}, riding: false };
   saveSoon();
   return true;
 }
-// Petak lahir wagon: sisi barat jalan di depan gerbang lahan (7, h-2) —
-// tepat di samping bangunan beli wagon (5, h-2) — atau rumput kosong terdekat.
-// v51: (8,10) lama sudah jadi petak jalan sejak kolom 8 jadi jalan utama.
+// Petak lahir wagon: rumput kosong terdekat di selatan/timur bangunan
+// beli wagon Kota (5,4); 3 petak iso-belakang bangunan terblokir.
 function wagonSpawnSpot() {
-  const grid = S.maps.plot.grid, h = S.maps.plot.h;
-  for (const p of [{ gx: 7, gy: h - 2 }, { gx: 6, gy: h - 2 }, { gx: 8, gy: h - 2 }]) {
-    const t = grid[p.gy] && grid[p.gy][p.gx];
-    if (t && t.t === 'grass' && !t.obj && !S.machines.has(key(p.gx, p.gy))) return p;
+  const grid = S.maps.town.grid;
+  const free = (gx, gy) => {
+    const t = grid[gy] && grid[gy][gx];
+    return t && t.t === 'grass' && !t.obj && !t.blocked;
+  };
+  for (const p of [{ gx: 5, gy: 5 }, { gx: 6, gy: 5 }, { gx: 6, gy: 4 }, { gx: 5, gy: 6 }, { gx: 6, gy: 6 }, { gx: 4, gy: 5 }, { gx: 4, gy: 6 }]) {
+    if (free(p.gx, p.gy)) return p;
   }
-  for (let gy = 0; gy < S.maps.plot.h; gy++)
-    for (let gx = 0; gx < S.maps.plot.w; gx++) {
-      const t = grid[gy][gx];
-      if (t.t === 'grass' && !t.obj && !S.machines.has(key(gx, gy))) return { gx, gy };
-    }
-  return { gx: 7, gy: h - 2 };
+  for (let gy = 0; gy < grid.length; gy++)
+    for (let gx = 0; gx < grid[0].length; gx++)
+      if (free(gx, gy)) return { gx, gy };
+  return { gx: 5, gy: 5 };
 }
 // Naik tingkat wagon (kapasitas naik). Kembalikan false kalau sudah maks.
 function upgradeWagon() {
@@ -172,14 +174,14 @@ function buyHorse() {
   saveSoon();
   return true;
 }
-// Respawn wagon $5: pindah ke petak lahir di lahan (dipakai kalau wagon
-// parkir jauh atau nyangkut di ujung map).
+// Respawn wagon $5: pindah ke samping bangunan beli wagon di Kota
+// (dipakai kalau wagon parkir jauh atau nyangkut di ujung map).
 function respawnWagon() {
   if (!S.wagon) return false;
   if (!adminOn() && S.money < WAGON_RESPAWN_COST) return false;
   if (!adminOn()) S.money -= WAGON_RESPAWN_COST;
   const spot = wagonSpawnSpot();
-  S.wagon.map = 'plot'; S.wagon.gx = spot.gx; S.wagon.gy = spot.gy; S.wagon.riding = false;
+  S.wagon.map = 'town'; S.wagon.gx = spot.gx; S.wagon.gy = spot.gy; S.wagon.riding = false;
   saveSoon();
   return true;
 }

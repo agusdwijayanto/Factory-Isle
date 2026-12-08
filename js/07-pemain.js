@@ -284,8 +284,8 @@ function interactAt(gx, gy) {
     goTo(gx, gy, () => toggleWagon());
     return;
   }
-  // v51: BANGUNAN BELI WAGON di lahan — ketuk = buka menu wagon (menu Plot
-  // memuat beli/naik tingkat/kuda/respawn wagon).
+  // BANGUNAN BELI WAGON di Kota — ketuk = buka panel wagon (beli/naik
+  // tingkat/kuda/respawn). v68: satu-satunya jalan ke panel wagon.
   if (t.obj === 'wagonShop') {
     goTo(gx, gy, () => UI.openPlot());
     return;
