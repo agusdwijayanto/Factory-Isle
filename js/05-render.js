@@ -245,8 +245,7 @@ function canPlace(gx, gy, placing) {
   const t = tileAt(gx, gy);
   if (!t || t.obj) return false;
   const g = gatePos();
-  if (gx === g.gx && gy === g.gy) return false;
-  if (gx === 8 && gy === 0) return false; // v49: gerbang utara lahan ke Hutan Dikit
+  if (gx === g.gx && gy === g.gy) return false; // v67: pintu tanah selatan saja, utara sudah bukan pintu
   const k = key(gx, gy);
   if (S.machines.has(k) || S.storages.has(k) || S.walls.has(k) || S.decor.has(k) || S.conveyors.has(k)) return false;
   if (placing && !placing.fromKey && !adminOn() && housingUsed() + housingCostOf(placing) > housingMax()) return false;

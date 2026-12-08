@@ -253,13 +253,14 @@ function loadGame() {
   // ekspansi tetap (mesin tersimpan terpisah di S.machines, bukan di grid).
   const pg = S.maps.plot ? gatePos() : null;
   // v66: pintu in/out lahan cukup TANAH (road) tanpa gerbang/papan.
-  // Kuncinya "HARUS tanah, TIDAK BOLEH ada gerbang": simpan v64-v65 yang
-  // masih punya objek `gate` di selatan, atau pintu utara belum tanah,
-  // dibangun ulang SEKALI, sesudah itu tidak lagi.
+  // v67: tanahnya selatan saja, pintu utara dihapus. Kuncinya "HARUS
+  // tanah selatan, TIDAK BOLEH ada gerbang/tanah utara": simpan lama yang
+  // masih punya objek `gate` atau tanah utara dibangun ulang SEKALI,
+  // sesudah itu tidak lagi.
   const pgT = pg ? S.maps.plot.grid[pg.gy][pg.gx] : null;
   const plotStale = S.maps.plot && (pgT.t !== 'road'
     || pgT.obj === 'gate'
-    || S.maps.plot.grid[0][8].t !== 'road'
+    || S.maps.plot.grid[0][8].t === 'road'
     || S.maps.plot.grid[Math.floor(S.maps.plot.h / 2)][1].t === 'water'
     || S.maps.plot.grid[Math.floor(S.maps.plot.h / 2)][9].t === 'railY'
     // v52: simpan v51 punya bangunan beli wagon di lahan (5, h-2) — sekarang
@@ -274,7 +275,7 @@ function loadGame() {
   }
   if (plotStale) {
     // Lahan: rumput semua di ukuran lahan saat ini (ekspansi ikut terjaga),
-    // pintu in/out (8,0) dan (8, h-1) = TANAH cokelat tanpa gerbang (v66).
+    // pintu tanah cokelat di selatan saja (8, h-1), tanpa gerbang (v67).
     const m = S.maps.plot;
     const g = makeGrid(m.w, m.h);
     stampPlotColumns(g);

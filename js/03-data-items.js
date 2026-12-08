@@ -201,7 +201,8 @@ const MAP_EXITS = {
     { gx: 0, gy: 9, to: 'town', sx: 18, sy: 9 }, // barat ke Blok 5 (jalan x=11, pulang dari Plot ke Kota langsung)
   ],
   plot: [
-    { gx: 8, gy: 0, to: 'meadow_e', sx: 8, sy: 18 }, // gerbang utara lahan -> Lembah Hijau (Blok 6)
+    // v67: pintu utara dihapus, keluar lahan cuma lewat tanah selatan
+    // (checkMapTrigger + gatePos).
   ],
   town: [
     { gx: 14, gy: 0, to: 'forest', sx: 15, sy: 18 }, // utara ke Blok 2 (jalan z=15, lahir di jalan z=16 hutan)
@@ -551,6 +552,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v67', 'Tanah pintu lahan sekarang satu saja di selatan. Pintu utara lahan dihapus, keluar lahan cuma lewat tanah cokelat di bawah.'],
   ['v66', 'Peta dirapikan. Pintu lahan cukup tanah cokelat, gerbang kayu dan papan LEMBAH dihapus. Rel Belantara Sunyi sekarang belok ke selatan nyambung ke rel Kota. Jalan Bukit Angin cuma (11,1-5), tidak tembus lagi ke Lembah Hijau (ke Lembah Hijau lewat Kota), dan perkemahan tipi + api unggun pindah dari Kota ke Bukit Angin. Jalan barat Padang Ilalang yang buntu dihapus, sisanya bentuk L.'],
   ['v65', 'Conveyor: papan kayu di atas belt dihapus, belt sekarang kosong. Ujung belt dikasih garis tebal supaya arahnya kebaca: hijau di ujung masuk (belakang), merah di ujung keluar. Berlaku buat conveyor biasa (belakang hijau, depan merah), Dual (belakang hijau, kiri + kanan merah), dan Tri (belakang hijau, kiri + tengah + kanan merah). Conveyor biasa sekarang punya 4 varian gambar arah seperti Dual/Tri.'],
   ['v64', 'Pintu keluar lahan (8, h-1) jadi jalan + gerbang (dulu rumput kosong, gerbangnya tidak kelihatan); papan gerbang ganti TOWN jadi LEMBAH; gerbang ikut tepi bawah di semua ukuran lahan. Tombol taruh X/putar/centang dapat CSS position fixed jadi melayang di dekat bayangan (dulu jatuh ke dasar layar). Conveyor digambar ulang: rangka kayu, belt kuning emas, chevron gelap, papan di atas belt. Dua bangunan conveyor baru: Dual $150 (masuk belakang, keluar kiri + kanan bergantian mulai kiri) dan Tri $200 (masuk belakang, keluar kiri + tengah + kanan bergantian mulai kiri).'],

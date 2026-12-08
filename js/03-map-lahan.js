@@ -10,24 +10,24 @@
 // v66: pintu in/out lahan cukup TANAH cokelat (terrain road) di utara
 // (8,0) dan selatan (8, h-1) — gerbang kayu + papan LEMBAH v64 dihapus
 // atas kata Agus ("cukup tanah aja, ga usah pake tanda").
+// v67: tanahnya SATU saja di selatan; pintu utara dihapus total (kata
+// Agus: "kok di lahan ada 2 tanah? cukup 1 aja" lalu "selatan aja").
 function stampPlotColumns(g) {
-  // Petak pintu selalu di kolom 8, tepi atas dan tepi BAWAH di semua
-  // ukuran: ekspansi menambah baris di atas, tepi bawah tidak bergerak —
-  // lihat expandPlotGrid (01-core.js), yang menyalin grid lama lalu
-  // memanggil fungsi ini lagi supaya pintu ikut ukuran baru. Tanah pintu
-  // lama yang bergeser ke tengah kolom 8 sesudah ekspansi dibersihkan
-  // jadi rumput (terrain road di kolom 8 cuma bisa dari cap ini).
+  // Petak pintu selalu di kolom 8 tepi BAWAH di semua ukuran: ekspansi
+  // menambah baris di atas, tepi bawah tidak bergerak — lihat
+  // expandPlotGrid (01-core.js), yang menyalin grid lama lalu memanggil
+  // fungsi ini lagi supaya pintu ikut ukuran baru. Tanah pintu lama yang
+  // bergeser ke tengah kolom 8 sesudah ekspansi dibersihkan jadi rumput
+  // (terrain road di kolom 8 cuma bisa dari cap ini).
   const h = g.length;
   if (!h || g[0].length <= 8) return;
-  for (let gy = 1; gy < h - 1; gy++) {
+  for (let gy = 0; gy < h - 1; gy++) {
     const m = g[gy][8];
     if (m.t === 'road' && !m.obj) m.t = 'grass';
   }
-  for (const gy of [0, h - 1]) {
-    const t = g[gy][8];
-    t.t = 'road'; t.obj = null;
-    t.hp = 0; t.regrowIn = 0; t.stage = 0; t.growIn = 0;
-  }
+  const t = g[h - 1][8];
+  t.t = 'road'; t.obj = null;
+  t.hp = 0; t.regrowIn = 0; t.stage = 0; t.growIn = 0;
 }
 function buildPlot() {
   const plot = makeGrid(PLOT_BASE_W, PLOT_BASE_H);

@@ -427,8 +427,14 @@ Tes: headless 57/57 (`node ~/workspace/tmp-tests/verify-v65.js`): manifest json 
 
 Tes: headless 35/35 (`node ~/workspace/tmp-tests/verify-v66.js`): petak rel/tikungan/jalan/perkemahan persis angka Agus, pintu Bukit Angin cuma barat, jalan kaki sampai perkemahan dan pintu timur Ilalang, manifest railBendW sinkron + sel tidak kosong, pintu lahan tanah tanpa objek + keluar dua pintu ke Lembah Hijau + ekspansi 18x13 nol tanah nyasar, migrasi save gaya v65 (4 map + lahan: gerbang jadi tanah, tanaman lahan hilang sekali, mesin/uang/tas tetap, muat kedua stabil), nol error konsol game. Empat screenshot (Bukit Angin, Belantara Sunyi, Padang Ilalang, Lahan) dilihat sendiri. Versi aset: ?v=66.
 
+## Sudah live — v67 (8 Des 2026)
+
+- [x] Tanah pintu lahan SATU saja di selatan (8, h-1); pintu utara dihapus total (kata Agus: "kok di lahan ada 2 tanah? cukup 1 aja" lalu "selatan aja"). `MAP_EXITS.plot` kosong, larangan bangun di (8,0) dicabut, kunci migrasi `plotStale` dibalik lagi (tanah utara = save lama). (`js/03-map-lahan.js`, `js/03-data-items.js`, `js/05-render.js`, `js/12-simpan.js`, `index.html`.)
+
+Tes: headless 12/12 (`node ~/workspace/tmp-tests/verify-v67.js`): tanah cuma satu petak di selatan, utara rumput + bisa dibangun + injak utara tidak pindah map, injak selatan keluar ke Lembah Hijau, ekspansi tanah tetap satu, migrasi save v66 dua tanah jadi satu (tanaman hilang sekali, mesin/uang/tas tetap, muat kedua stabil), nol error konsol game. Screenshot lahan dilihat sendiri. Versi aset: ?v=67.
+
 - Rantai tekstil + Bronze Cannon, quest/trust NPC, Fuel meter terpisah, irigasi, bangunan logika, multi-save
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v66.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v67.
