@@ -8,7 +8,7 @@ const SAVE_KEY = 'indotopia-tycoon-save-v2';
 const S = {
   money: 50,
   inv: {},           // itemId -> jumlah yang dipanggul karakter
-  unlocked: { sawhorse: true, splitter: true },
+  unlocked: {},
   cam: { x: 0, y: 0, zoom: 1 },
   hover: null,       // {gx, gy} petak di bawah kursor
   selected: null,    // "gx,gy" petak yang panelnya terbuka

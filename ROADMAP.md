@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v79.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v80.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -513,3 +513,9 @@ Tes: headless 8/8 (`node ~/workspace/tmp-tests/verify-v78.js`): menu tanpa Incli
 - [x] Riset mesin uang saja, bahan riset dihapus (Electric Saw riset $100). Bangun mesin bayar uang per bangunan: Carpenter $50, Oven $100, Smelter $250, Blacksmith $500, Electric Saw $100, Advanced Saw $500, Textiles $500, Drill $500, Harvester $1.000, Tree Generator $500, Crafter $1.000, Mixer $300, Ore Generator $2.500, Crane $300. Sawhorse + Log Splitter gratis.
 
 Tes: headless 7/7 (`node ~/workspace/tmp-tests/verify-v79.js`): tanpa bahan riset, riset Smelter $500 tanpa Brick, bangun Smelter bayar $250, Sawhorse gratis, nol pageerror. Versi aset: ?v=79.
+
+## Sudah live — v80 (8 Des 2026)
+
+- [x] Tidak ada mesin gratis: Sawhorse + Log Splitter riset $25 bangun $25 (save lama tetap terbuka). Sawhorse manual hanya jalan kalau pemain berdiri di sebelahnya di lahan. Harvester cuma pohon di belakang radius 3 petak (3 dalam, 3 lebar). Tree Generator makan 1 Bibit Pohon (item baru, beli SUPPLY $10, masuk lewat panel/conveyor) jadi 1 pohon, tebang 3 Log. Ore Generator dihapus (terpasang jadi Mining Drill). Drill makan Firelog + Drill Head, hasil 10 bijih per siklus.
+
+Tes: headless 13/13 (`node ~/workspace/tmp-tests/verify-v80.js`). Versi aset: ?v=80.

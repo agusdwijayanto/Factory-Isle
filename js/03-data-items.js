@@ -130,7 +130,7 @@ const SHOPS = {
   // lain (keputusan Agus): jual/beli bahan dasar harga papan. Harga beli
   // (toko menjual ke pemain) di atas harga jual tertinggi tiap barang
   // (aturan v30: tidak boleh ada arbitrase).
-  supply:     { name: 'SUPPLY',     sell: { Log: 7, Plank: 6, Pillar: 12, Firelog: 11, Brick: 30, Sand: 4, Clay: 5, IronOre: 8, CopperOre: 6, TinOre: 10, Cotton: 25 }, buy: { Log: 12, Plank: 10, Pillar: 20, Firelog: 15, Brick: 37, Sand: 6, Clay: 8, IronOre: 12, CopperOre: 10, TinOre: 14, Cotton: 32 } },
+  supply:     { name: 'SUPPLY',     sell: { Log: 7, Plank: 6, Pillar: 12, Firelog: 11, Brick: 30, Sand: 4, Clay: 5, IronOre: 8, CopperOre: 6, TinOre: 10, Cotton: 25 }, buy: { TreeSeed: 10, Log: 12, Plank: 10, Pillar: 20, Firelog: 15, Brick: 37, Sand: 6, Clay: 8, IronOre: 12, CopperOre: 10, TinOre: 14, Cotton: 32 } },
   // v36: desa gurun + kapal bajak laut di Pelabuhan — lokasi jual premium
   // (hanya jual, tidak beli), harga ikut NamuWiki (dicek 2026-11-19).
   // PERINGATAN: Dyed 60 di kapal > beli Textile 24 = LUBANG ARBITRASE
@@ -311,11 +311,11 @@ const RECIPES = {
   // Steam Engine, keduanya belum ada) — angka pertama riset (Drill Head)
   // dibuang, Firelog dipertahankan; waktu ikut riset.
   drill: [
-    { id: 'iron',   out: 'IronOre',   n: 1, in: { Firelog: 3 }, secs: 30 },
-    { id: 'copper', out: 'CopperOre', n: 1, in: { Firelog: 2 }, secs: 20 },
-    { id: 'tin',    out: 'TinOre',    n: 1, in: { Firelog: 2 }, secs: 20 },
-    { id: 'clay',   out: 'Clay',      n: 1, in: { Firelog: 2 }, secs: 10 },
-    { id: 'sand',   out: 'Sand',      n: 1, in: { Firelog: 1 }, secs: 10 },
+    { id: 'iron',   out: 'IronOre',   n: 10, in: { Firelog: 3, DrillHead: 1 }, secs: 30 },
+    { id: 'copper', out: 'CopperOre', n: 10, in: { Firelog: 2, DrillHead: 1 }, secs: 20 },
+    { id: 'tin',    out: 'TinOre',    n: 10, in: { Firelog: 2, DrillHead: 1 }, secs: 20 },
+    { id: 'clay',   out: 'Clay',      n: 10, in: { Firelog: 2, DrillHead: 1 }, secs: 10 },
+    { id: 'sand',   out: 'Sand',      n: 10, in: { Firelog: 1, DrillHead: 1 }, secs: 10 },
   ],
   // Construction Crafter: rantai meriam ikut riset 3.3; waktu dipilih
   // sendiri (riset diam) — Barrel dan Cannon paling lama.
@@ -340,8 +340,8 @@ const RECIPES = {
 };
 
 const MACHINES = {
-  sawhorse:   { name: 'Sawhorse',     desc: 'Potong kayu jadi Plank dan Pillar, jalan otomatis seperti mesin lain.', color: '#a8763e', research: null },
-  splitter:   { name: 'Log Splitter', desc: 'Membelah log menjadi bahan bakar peleburan.', color: '#7a5230', research: null },
+  sawhorse:   { name: 'Sawhorse',     desc: 'Potong kayu jadi Plank dan Pillar. Manual: hanya jalan kalau kamu berdiri di sebelahnya.', color: '#a8763e', research: { money: 25 } },
+  splitter:   { name: 'Log Splitter', desc: 'Membelah log menjadi bahan bakar peleburan.', color: '#7a5230', research: { money: 25 } },
   carpenter:  { name: 'Carpenter',    desc: 'Crafting otomatis produk kayu dan furnitur.', color: '#c9a86a', research: { money: 50 } },
   oven:       { name: 'Oven',         desc: 'Tungku awal untuk bata dan kaca.', color: '#b06040', research: { money: 100 } },
   smelter:    { name: 'Smelter',      desc: 'Peleburan semua ingot dengan bahan bakar Firelog.', color: '#96553c', research: { money: 500 } },
@@ -352,15 +352,14 @@ const MACHINES = {
   elecSaw:   { name: 'Electric Saw',   desc: 'Gergaji otomatis: Log jadi Plank dan Pillar 2x lebih cepat.', color: '#d8c25a', research: { money: 100 } },
   advSaw:    { name: 'Advanced Saw',   desc: 'Gergaji lanjutan: 2 Log jadi 7 Plank.', color: '#e8b64c', research: { money: 500 } },
   textiles:  { name: 'Textiles Machine', desc: 'Kapas jadi kain, kain + Dye Can jadi kain celup.', color: '#f2ede0', research: { money: 500 } },
-  drill:     { name: 'Mining Drill',   desc: 'Menggali bijih otomatis dengan bahan bakar Firelog.', color: '#7d8894', research: { money: 500 } },
-  harvester: { name: 'Harvester',      desc: 'Menebang pohon di lahan otomatis jadi Log.', color: '#4fae6b', research: { money: 1000 } },
-  treeGen:   { name: 'Tree Generator', desc: 'Menumbuhkan pohon di petak rumput sebelah.', color: '#2f6b33', research: { money: 500 } },
+  drill:     { name: 'Mining Drill',   desc: 'Menggali 10 bijih per siklus, bahan Firelog dan Drill Head.', color: '#7d8894', research: { money: 500 } },
+  harvester: { name: 'Harvester',      desc: 'Menebang pohon di belakang mesin, radius 3 petak, jadi 3 Log.', color: '#4fae6b', research: { money: 1000 } },
+  treeGen:   { name: 'Tree Generator', desc: 'Menumbuhkan pohon di petak rumput sebelah, makan 1 Bibit Pohon per pohon.', color: '#2f6b33', research: { money: 500 } },
   crafter:   { name: 'Construction Crafter', desc: 'Membuat roda, cetakan meriam, dan Bronze Cannon.', color: '#8d99a8', research: { money: 2000 } },
   // v36: Mixing Machine (rantai pewarna, riset $300 turunan), Ore Generator
   // ($5.000, hasilkan bijih otomatis seperti Tree Generator hasilkan pohon),
   // Storage Crane (ambil barang dari storage sebelah, riset $300 turunan).
   mixer:     { name: 'Mixing Machine', desc: 'Dye Flower jadi Dye, lalu Dye + Tin Can jadi Dye Can.', color: '#4fae9d', research: { money: 300 } },
-  oreGen:    { name: 'Ore Generator', desc: 'Menghasilkan bijih otomatis (Iron/Copper/Tin bergiliran) ke output.', color: '#8d99a8', research: { money: 5000 } },
   crane:     { name: 'Storage Crane', desc: 'Mengambil 1 barang dari storage di sebelah ke output.', color: '#e8b64c', research: { money: 300 } },
 };
 
@@ -371,9 +370,9 @@ const MACHINES = {
 // dibeli dengan uang.
 const BUILD_COST = {
   // v79: bangun mesin bayar uang per bangunan (riset uang saja, tanpa bahan).
-  sawhorse: 0, splitter: 0, carpenter: 50, oven: 100, smelter: 250,
+  sawhorse: 25, splitter: 25, carpenter: 50, oven: 100, smelter: 250,
   blacksmith: 500, elecSaw: 100, advSaw: 500, textiles: 500, drill: 500,
-  harvester: 1000, treeGen: 500, crafter: 1000, mixer: 300, oreGen: 2500, crane: 300,
+  harvester: 1000, treeGen: 500, crafter: 1000, mixer: 300, crane: 300,
   conveyor: 100, conveyorTilt: 100, sorter: 150,
   // v64: bangunan conveyor baru (bukan upgrade) — Dual $150, Tri $200.
   conveyorDual: 150, conveyorTri: 200,
@@ -393,8 +392,8 @@ const CATEGORIES = [
     { id: 'conveyorTri', kind: 'conveyor', name: 'Tri Conveyor', sub: '$200', color: '#e8b64c' },
   ] },
   { id: 'machines', name: 'Machines', items: [
-    { id: 'sawhorse', kind: 'machine', name: 'Sawhorse', sub: 'Gratis', color: '#a8763e' },
-    { id: 'splitter', kind: 'machine', name: 'Log Splitter', sub: 'Gratis', color: '#7a5230' },
+    { id: 'sawhorse', kind: 'machine', name: 'Sawhorse', sub: 'Bangun $25', color: '#a8763e' },
+    { id: 'splitter', kind: 'machine', name: 'Log Splitter', sub: 'Bangun $25', color: '#7a5230' },
     { id: 'carpenter', kind: 'machine', name: 'Carpenter', sub: 'Bangun $50', color: '#c9a86a' },
     { id: 'oven', kind: 'machine', name: 'Oven', sub: 'Bangun $100', color: '#b06040' },
     { id: 'smelter', kind: 'machine', name: 'Smelter', sub: 'Bangun $250', color: '#96553c' },
@@ -407,7 +406,6 @@ const CATEGORIES = [
     { id: 'treeGen', kind: 'machine', name: 'Tree Generator', sub: 'Bangun $500', color: '#2f6b33' },
     { id: 'crafter', kind: 'machine', name: 'Construction Crafter', sub: 'Bangun $1.000', color: '#8d99a8' },
     { id: 'mixer', kind: 'machine', name: 'Mixing Machine', sub: 'Bangun $300', color: '#4fae9d' },
-    { id: 'oreGen', kind: 'machine', name: 'Ore Generator', sub: 'Bangun $2.500', color: '#8d99a8' },
     { id: 'crane', kind: 'machine', name: 'Storage Crane', sub: 'Bangun $300', color: '#e8b64c' },
   ] },
   { id: 'storages', name: 'Storages', items: [
@@ -557,6 +555,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v80', 'Tidak ada mesin gratis: Sawhorse dan Log Splitter riset $25, bangun $25. Sawhorse manual, hanya jalan kalau kamu berdiri di sebelahnya. Harvester cuma menebang pohon di belakangnya radius 3 petak. Tree Generator makan 1 Bibit Pohon (beli di SUPPLY) jadi 1 pohon. Ore Generator dihapus, Mining Drill makan Firelog dan Drill Head, sekali jalan 10 bijih.'],
   ['v79', 'Riset mesin sekarang uang saja, bahan buat riset dihapus. Bangun mesin bayar uang per bangunan, Sawhorse dan Log Splitter tetap gratis.'],
   ['v78', 'Inclined Conveyor dihapus dari menu, yang sudah terpasang jadi conveyor biasa. Sorter diganti cara kerja: desain sama conveyor biasa, barang pilihan belok kiri atau kanan pakai tombol < dan > di panelnya, barang lain lurus.'],
   ['v77', 'Wagon menghadap ikut arah jalan: ke kanan dan ke atas kuda menghadap kanan, ke kiri dan ke bawah gambarnya dibalik cermin menghadap kiri. Parkir mempertahankan arah terakhir.'],

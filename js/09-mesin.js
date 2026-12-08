@@ -1,5 +1,6 @@
 // Mesin dan conveyor. Semua mesin mengolah sendiri kalau bahannya ada,
-// termasuk Sawhorse: tetap jalan walau pemain sedang di kota.
+// kecuali Sawhorse (v80 kata Agus): manual, hanya jalan kalau pemain
+// berdiri di sebelahnya di lahan.
 // Tree Generator dan Harvester tidak punya resep (bukan crafting): siklus
 // mereka di bawah, memakai m.progress sebagai pewaktu siklus.
 const TREEGEN_SECS = 20;   // sekali tumbuh 1 pohon (dipilih sendiri)
@@ -17,7 +18,12 @@ function updateMachines(dt) {
   for (const [k, m] of S.machines) {
     if (m.stopped) continue;
     const [gx, gy] = k.split(',').map(Number);
-    if (m.id === 'treeGen' || m.id === 'harvester' || m.id === 'oreGen' || m.id === 'crane') { updateAutoMachine(m, gx, gy, dt); continue; }
+    if (m.id === 'sawhorse') {
+      const p = playerTile();
+      const dekat = S.map === 'plot' && Math.abs(p.gx - gx) <= 1 && Math.abs(p.gy - gy) <= 1;
+      if (!dekat) continue;
+    }
+    if (m.id === 'treeGen' || m.id === 'harvester' || m.id === 'crane') { updateAutoMachine(m, gx, gy, dt); continue; }
     if (m.progress <= 0) {
       if (canStart(m)) { consumeInputs(m); m.progress = adminOn() ? 1 : 0.001; } // Mode Admin: crafting instan
       else continue;
@@ -36,16 +42,15 @@ function updateMachines(dt) {
 // Siklus mesin tanpa resep: pewaktu jalan terus; gagal (tidak ada petak /
 // tidak ada pohon) berarti coba lagi siklus berikut, bukan macet.
 function updateAutoMachine(m, gx, gy, dt) {
-  const secs = m.id === 'treeGen' ? TREEGEN_SECS : m.id === 'harvester' ? HARVESTER_SECS : m.id === 'oreGen' ? OREGEN_SECS : CRANE_SECS;
+  const secs = m.id === 'treeGen' ? TREEGEN_SECS : m.id === 'harvester' ? HARVESTER_SECS : CRANE_SECS;
   m.progress += dt / secs;
   if (m.progress < 1) return;
   m.progress = 0;
   // v36: mesin yang menghasilkan barang berhenti kalau item aktif sudah 150
   // (pohon Tree Generator bukan barang, tidak kena batas). Admin bebas.
   if (m.id !== 'treeGen' && !adminOn() && activeItemCount() >= ACTIVE_ITEM_LIMIT) return;
-  if (m.id === 'treeGen') growTree(gx, gy);
+  if (m.id === 'treeGen') { if ((m.input.TreeSeed || 0) > 0 && growTree(gx, gy)) { m.input.TreeSeed--; if (m.input.TreeSeed <= 0) delete m.input.TreeSeed; } }
   else if (m.id === 'harvester') harvestNearestTree(m, gx, gy);
-  else if (m.id === 'oreGen') genOre(m);
   else cranePull(m, gx, gy);
   SFX.play('craft');
 }
@@ -105,11 +110,17 @@ function growTree(gx, gy) {
 // cabut sampai akar supaya Tree Generator bisa menanam lagi di situ.
 function harvestNearestTree(m, gx, gy) {
   const grid = S.maps.plot.grid;
+  // v80 kata Agus: cuma pohon di belakang mesin, radius 3 petak
+  // (3 petak ke belakang, 3 petak lebar). Depan itu arah keluar.
+  const back = DIRS[(m.dir + 2) % 4];
+  const side = DIRS[(m.dir + 1) % 4];
   let best = null, bestD = Infinity;
-  for (let y = 0; y < grid.length; y++) {
-    for (let x = 0; x < grid[y].length; x++) {
-      const t = grid[y][x];
-      if (t.obj !== 'tree' || t.hp <= 0) continue;
+  for (let depth = 1; depth <= 3; depth++) {
+    for (let lat = -1; lat <= 1; lat++) {
+      const x = gx + back.dx * depth + side.dx * lat;
+      const y = gy + back.dy * depth + side.dy * lat;
+      const t = grid[y] && grid[y][x];
+      if (!t || t.obj !== 'tree' || t.hp <= 0) continue;
       const d = Math.abs(x - gx) + Math.abs(y - gy);
       if (d < bestD) { bestD = d; best = { x, y, t }; }
     }
@@ -248,7 +259,6 @@ function finishAllInstant() {
       // satu siklusnya langsung.
       if (m.id === 'treeGen') { growTree(gx, gy); continue; }
       if (m.id === 'harvester') { harvestNearestTree(m, gx, gy); continue; }
-      if (m.id === 'oreGen') { genOre(m); continue; }
       if (m.id === 'crane') { cranePull(m, gx, gy); continue; }
       if (!getRecipe(m)) continue; // resep kosong/rusak: lewati, jangan crash
       finishCraft(m, gx, gy);

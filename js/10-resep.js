@@ -69,6 +69,7 @@ function finishCraft(m, gx, gy) {
 // Tanpa batas jumlah: buffer input tidak dibatasi, supaya bahan dari
 // conveyor maupun dari tas tidak pernah tertahan di pintu masuk.
 function machineAccepts(m, itemId) {
+  if (m.id === 'treeGen') return itemId === 'TreeSeed'; // v80: bibit lewat conveyor/panel
   const r = getRecipe(m);
   return !!r && (itemId in r.in);
 }

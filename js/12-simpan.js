@@ -76,7 +76,7 @@ function loadGame() {
   if (data.v !== 2) return false; // kunci v2 tidak pernah berisi simpan v1
   S.money = data.money;
   S.inv = data.inv || {};
-  S.unlocked = data.unlocked || { sawhorse: true, splitter: true };
+  S.unlocked = data.unlocked || {};
   S.expansion = data.expansion || 0;
   S.autoSeller = !!data.autoSeller;
   S.admin = !!data.admin; // simpan lama tanpa kunci admin = OFF
@@ -89,6 +89,8 @@ function loadGame() {
   S.conveyors = new Map(data.conveyors || []);
   // v78: Inclined Conveyor dihapus; yang terpasang jadi conveyor biasa.
   for (const c of S.conveyors.values()) if (c.id === 'conveyorTilt') c.id = 'conveyor';
+  // v80: Ore Generator dihapus; yang terpasang jadi Mining Drill.
+  for (const m of S.machines.values()) if (m.id === 'oreGen') { m.id = 'drill'; m.recipe = 0; }
   S.storages = new Map(data.storages || []);
   S.walls = new Map(data.walls || []);
   S.decor = new Map(data.decor || []);
@@ -308,7 +310,7 @@ function resetSave() {
 // ---- v35: operasi slot save ----
 // Keadaan baru yang bersih (dipakai slot kosong + lepas save).
 function resetLiveState() {
-  S.money = 50; S.inv = {}; S.unlocked = { sawhorse: true, splitter: true };
+  S.money = 50; S.inv = {}; S.unlocked = {};
   S.expansion = 0; S.autoSeller = false; S.autoSellerT = 0; S.admin = false;
   S.tools = { axe: 1, shovel: 1, pickaxe: 1 }; S.badges = {}; S.wagon = null;
   S.tut = 0; S.tutDone = false; S.tutStarted = false;

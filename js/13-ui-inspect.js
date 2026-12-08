@@ -107,9 +107,8 @@ Object.assign(UI, {
       // Storage Crane): jalan otomatis, tidak ada resep untuk dipilih dan
       // tidak ada bahan untuk dimasukkan.
       const AUTO_TEXT = {
-        treeGen: 'Otomatis: menumbuhkan 1 pohon tiap 20 detik di petak rumput sebelah.',
-        harvester: 'Otomatis: menebang pohon terdekat di lahan jadi 3 Log tiap 12 detik.',
-        oreGen: 'Otomatis: menghasilkan 1 bijih (Iron/Copper/Tin bergiliran) tiap 20 detik ke output.',
+        treeGen: 'Otomatis: makan 1 Bibit Pohon, menumbuhkan 1 pohon tiap 20 detik di petak rumput sebelah. Bibit beli di SUPPLY.',
+        harvester: 'Otomatis: menebang pohon di belakang mesin radius 3 petak jadi 3 Log tiap 12 detik.',
         crane: 'Otomatis: mengambil 1 barang dari storage di sebelah tiap 5 detik ke output.',
       };
       body.appendChild(el('div', AUTO_TEXT[m.id] || 'Otomatis.', 'mp-recipe'));
@@ -127,7 +126,7 @@ Object.assign(UI, {
     status.id = 'insp-status';
     body.appendChild(status);
     const acts1 = [];
-    if (recipes) acts1.push(['Masukkan bahan', () => { depositTo(m); this.renderInspect(); }]);
+    if (recipes || m.id === 'treeGen') acts1.push(['Masukkan bahan', () => { depositTo(m); this.renderInspect(); }]);
     acts1.push(['Ambil hasil', () => { takeFrom(m); this.renderInspect(); this.refreshHUD(); }]);
     body.appendChild(this.actionRow(acts1));
     body.appendChild(this.actionRow([
@@ -179,7 +178,7 @@ Object.assign(UI, {
     }
     if (m && st) {
       st.textContent = m.stopped ? 'Dihentikan (Stop). Tekan Lanjutkan untuk jalan lagi.'
-        : !RECIPES[m.id] ? (m.id === 'treeGen' ? 'Menumbuhkan pohon di petak sebelah.' : m.id === 'oreGen' ? 'Menghasilkan bijih ke output.' : m.id === 'crane' ? 'Mengambil barang dari storage sebelah.' : 'Menebang pohon di lahan.')
+        : !RECIPES[m.id] ? (m.id === 'treeGen' ? 'Menumbuhkan pohon di petak sebelah.' : m.id === 'crane' ? 'Mengambil barang dari storage sebelah.' : 'Menebang pohon di lahan.')
         : m.progress > 0 ? 'Sedang mengolah.'
         : !inputsOk(m) ? 'Menunggu bahan: ' + missingList(m) + '.'
         : !outputRoom(m) ? 'Output penuh — Ambil hasil atau sambung conveyor/storage.'
@@ -206,9 +205,10 @@ Object.assign(UI, {
 // Mesin tetap diam sampai 1 ronde lengkap terkumpul (inputsOk).
 function depositTo(m) {
   const r = getRecipe(m);
-  if (!r) return;
+  const ids = m.id === 'treeGen' ? ['TreeSeed'] : r ? Object.keys(r.in) : [];
+  if (!ids.length) return;
   const moved = [];
-  for (const [id] of Object.entries(r.in)) {
+  for (const id of ids) {
     const take = invCount(id);
     if (take <= 0) continue;
     if (!adminOn()) invAdd(id, -take); // Mode Admin: bahan disalin, tas tidak berkurang
