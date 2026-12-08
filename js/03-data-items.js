@@ -14,6 +14,7 @@ const ITEMS = {
   Pillar:    { name: 'Pillar',     color: '#8a5a33', price: 12 },  // papan
   Plank:     { name: 'Plank',      color: '#c9a86a', price: 6 },   // papan
   Firelog:   { name: 'Firelog',    color: '#e07b39', price: 11 },  // papan
+  TreeSeed:  { name: 'Bibit Pohon', color: '#4fae6b', price: 5 }, // v83: beli di SUPPLY $10
   Brick:     { name: 'Brick',      color: '#b06040', price: 30 },  // turunan
   Glass:     { name: 'Glass',      color: '#9fd4e8', price: 15 },  // turunan
   IronOre:   { name: 'Iron Ore',   color: '#e07b39', price: 8 },   // turunan
@@ -555,6 +556,7 @@ const CONVEYOR_COLOR_HEX = { gold: '#e8b64c', purple: '#9a6a9a', red: '#c0392b',
 
 // Riwayat versi untuk tombol Book di dalam game (ringkasan ROADMAP.md).
 const CHANGELOG = [
+  ['v83', 'Perbaikan: panel toko SUPPLY macet karena Bibit Pohon belum terdaftar sebagai barang. Sekarang bibit bisa dibeli normal, lengkap dengan ikonnya.'],
   ['v82', 'Harvester diam kalau tidak ada pohon di areanya, bar cuma jalan waktu menebang. Uang Auto Seller langsung nambah di layar tanpa refresh.'],
   ['v81', 'Tree Generator: pohon tumbuh di mesinnya sendiri. Bibit kelihatan di mesin kalau masih ada isi (maks 10), tanpa bibit mesin diam, tanpa bar. Harvester dapat tombol Area di panelnya, outline hijau area belakang radius 3 petak kelihatan di lahan.'],
   ['v80', 'Tidak ada mesin gratis: Sawhorse dan Log Splitter riset $25, bangun $25. Sawhorse manual, hanya jalan kalau kamu berdiri di sebelahnya. Harvester cuma menebang pohon di belakangnya radius 3 petak. Tree Generator makan 1 Bibit Pohon (beli di SUPPLY) jadi 1 pohon. Ore Generator dihapus, Mining Drill makan Firelog dan Drill Head, sekali jalan 10 bijih.'],

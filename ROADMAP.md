@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v82.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v83.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -531,3 +531,9 @@ Tes: headless 8/8 (`node ~/workspace/tmp-tests/verify-v81.js`) + screenshot outl
 - [x] Harvester diam kalau tidak ada pohon di areanya (bar cuma jalan waktu menebang), Auto Seller refresh HUD uang langsung.
 
 Tes: headless 7/7 (`node ~/workspace/tmp-tests/verify-v82.js`). Versi aset: ?v=82.
+
+## Sudah live — v83 (8 Des 2026)
+
+- [x] Fix panel SUPPLY macet: TreeSeed terdaftar di ITEMS + ikon item_TreeSeed atlas col 1 baris 14. Akar: bibit masuk daftar jual toko tapi data barangnya belum ada.
+
+Tes: headless 7/7 (`node ~/workspace/tmp-tests/verify-v83.js`). Versi aset: ?v=83.

@@ -37,6 +37,16 @@ Object.assign(PAINTERS, {
     g.moveTo(cx + 5, cy - 9); g.quadraticCurveTo(cx + 10, cy - 15, cx + 8, cy - 20);
     g.quadraticCurveTo(cx + 12, cy - 14, cx + 10, cy - 8); g.closePath(); g.fill();
   },
+  item_TreeSeed: (g, ox, oy) => {
+    const cx = ox + 32, cy = oy + 40;
+    g.fillStyle = '#6B4A2A';
+    g.beginPath(); g.ellipse(cx, cy, 13, 7, 0, 0, 6.29); g.fill();
+    g.strokeStyle = '#2F6B33'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(cx, cy - 4); g.lineTo(cx, cy - 20); g.stroke();
+    g.fillStyle = '#4FAE6B';
+    g.beginPath(); g.ellipse(cx - 9, cy - 24, 10, 6, -0.6, 0, 6.29); g.fill();
+    g.beginPath(); g.ellipse(cx + 9, cy - 24, 10, 6, 0.6, 0, 6.29); g.fill();
+  },
   item_Brick: (g, ox, oy) => {
     const cx = ox + 32, cy = oy + 32;
     g.fillStyle = '#b06040';
