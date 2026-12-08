@@ -94,6 +94,14 @@ document.addEventListener('DOMContentLoaded', () => {
           const c = document.createElement('div');
           c.textContent = BLOCKS[i].name;
           c.style.cssText = 'font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:8px 4px;border-radius:10px;border:2px solid ' + (currentBlock() === i ? '#1E7A34' : 'rgba(127,127,127,.4)') + ';background:' + (currentBlock() === i ? '#2FBF4A' : 'rgba(127,127,127,.18)') + ';color:' + (currentBlock() === i ? '#fff' : 'inherit');
+          if (adminOn()) {
+            c.style.cursor = 'pointer';
+            c.title = 'Teleport ke ' + BLOCKS[i].name;
+            c.addEventListener('click', () => {
+              UI.closePanel('map-panel');
+              switchMap(BLOCKS[i].map);
+            });
+          }
           mm.appendChild(c);
         }
         UI.openPanel('map-panel');

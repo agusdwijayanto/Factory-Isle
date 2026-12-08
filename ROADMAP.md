@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v92.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v93.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -591,3 +591,9 @@ Versi aset: ?v=91.
 - [x] Book v1 ringkas. Burger tombol Peta membuka panel Peta di tengah, kotak 3x3 hijau lokasi sekarang. Panel bangunan cuma kebuka kalau sudah dekat. Pelabuhan pasir semua, desa gurun hiasan dua rumah + sumur, toko darat dihapus toko cuma Kapal Toko diperbesar 1,6x, stasiun tetap.
 
 Versi aset: ?v=92.
+
+## Sudah live — v93 (9 Des 2026)
+
+- [x] Rel pelabuhan balik, pasir pelabuhan lantai tidak bisa digali, rumah desa + sumur dikecilin, tulisan Book Factory Isle, Mode Admin klik kotak peta teleport.
+
+Versi aset: ?v=93.

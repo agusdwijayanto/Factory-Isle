@@ -5,7 +5,7 @@ Object.assign(UI, {
   openBook() {
     const body = $('book-body');
     body.innerHTML = '';
-    body.appendChild(el('div', 'Riwayat versi Indotopia — yang baru di atas.', 'mp-desc'));
+    body.appendChild(el('div', 'Riwayat versi Factory Isle.', 'mp-desc'));
     for (const [v, text] of CHANGELOG) {
       const row = el('div', null, 'shop-row');
       row.appendChild(el('span', v, 'shop-item'));

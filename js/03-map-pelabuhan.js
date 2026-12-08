@@ -11,11 +11,11 @@
 function buildHarbor() {
   const harbor = makeGrid(MAP_W, MAP_H);
   // Seluruh daratan pelabuhan pasir.
-  terrain(harbor, [...rng(0, MAP_W - 1).flatMap((gx) => rng(0, MAP_H - 1).map((gy) => [gx, gy]))], 'sand');
+  terrain(harbor, [...rng(0, MAP_W - 1).flatMap((gx) => rng(0, MAP_H - 1).map((gy) => [gx, gy]))], 'sandFloor');
   // Jalan: baris 5 dari pintu barat (Blok 8) ke tengah map.
   terrain(harbor, rng(0, 9).map((gx) => [gx, 5]), 'road');
   // Rel terminus: mendatar baris 9 (barat ke Blok 8).
-  railXAt(harbor, 9, 0, 9);
+  terrain(harbor, rng(0, 9).map((gx) => [gx, 9]), 'railX'); // pasir bukan rumput, railXAt tidak nempel
   harbor[8][9].obj = 'station'; // (9,8), utara lokomotif
   harbor[7][9].obj = 'conductor'; // (13,10), utara stasiun, petak kosong
   harbor[9][9].obj = 'train'; // (9,9), lokomotif di ujung depan (v74)
@@ -32,7 +32,7 @@ function buildHarbor() {
   // Dermaga menjorok ke laut.
   terrain(harbor, [[7, 17], [8, 17], [7, 18], [8, 18]], 'dock');
   // Pulau palem di teluk: 3 petak rumput, 2 palem, 1 petak mendarat (15,17).
-  terrain(harbor, [[15, 16], [16, 16], [15, 17]], 'sand');
+  terrain(harbor, [[15, 16], [16, 16], [15, 17]], 'sandFloor');
   put(harbor, [[15, 16], [16, 16]], 'palm');
   put(harbor, [[10, 8]], 'lantern');
   // Desa gurun hiasan: dua rumah pasir + sumur, toko cuma di kapal.

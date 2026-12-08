@@ -6,7 +6,7 @@ Object.assign(Atlas.painters, PAINTERS);
 // Petak tanah -> sprite atlas. Tiap terrain wajib punya cabang di sini;
 // yang tidak punya jatuh ke rumput diam-diam (pernah menelan railBend).
 function groundSprite(t, gx, gy) {
-  return t === 'sand' ? 'sand' : t === 'clay' ? 'clay'
+  return t === 'sand' || t === 'sandFloor' ? 'sand' : t === 'clay' ? 'clay'
     : t === 'snow' ? 'snow' : t === 'ice' ? 'ice'
     : t === 'water' ? 'water' : t === 'bridge' ? 'bridge'
     : t === 'platform' ? 'platform' : t === 'dock' ? 'dock'
@@ -179,7 +179,8 @@ function render() {
           ctx.save();
           ctx.translate(x, y + 6 * z);
           ctx.scale(z, z);
-          PAINTERS[t.obj](ctx, -64, -110);
+          if (t.obj.startsWith('desert')) { ctx.scale(0.55, 0.55); PAINTERS[t.obj](ctx, -64, -200); }
+          else PAINTERS[t.obj](ctx, -64, -110);
           ctx.restore();
         } else {
           Atlas.draw(ctx, t.obj === 'shop_pirate' ? 'ship' : t.obj, x, y + 6 * z, t.obj === 'shop_pirate' ? z * 1.6 : z);
