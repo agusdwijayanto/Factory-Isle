@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v101.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v102.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -645,3 +645,9 @@ Versi aset: ?v=100.
 - [x] Kereta satu rangkaian: lokomotif dan gerbong digambar menyatu miring ikut rel di Kota, Pelabuhan, Gunung Es.
 
 Versi aset: ?v=101.
+
+## Sudah live — v102 (9 Des 2026)
+
+- [x] Timer jual semua toko, kuota beda-beda ikut foto, waktu penuh ikut susahnya barang. Pajak jual 30%, VIP $10.000 di Mayor pajak 15%.
+
+Versi aset: ?v=102.

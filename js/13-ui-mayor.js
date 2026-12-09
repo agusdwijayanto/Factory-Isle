@@ -42,6 +42,19 @@ Object.assign(UI, {
     });
     row.appendChild(b);
     list.appendChild(row);
+    const vrow = el('div', null, 'mayor-row');
+    vrow.appendChild(el('span', (S.vip ? '✓ ' : '') + 'VIP — pajak jual turun 30% menjadi 15% ($' + fmt(VIP_COST) + ')'));
+    const vb = el('button', S.vip ? 'Aktif' : 'Beli');
+    vb.disabled = S.vip || (!adminOn() && S.money < VIP_COST);
+    vb.addEventListener('click', () => {
+      if (!adminOn()) S.money -= VIP_COST;
+      S.vip = true; saveSoon();
+      SFX.play('success');
+      this.toast('VIP aktif! Pajak jual 15%.');
+      this.renderMayor(); this.refreshHUD();
+    });
+    vrow.appendChild(vb);
+    list.appendChild(vrow);
     body.appendChild(list);
     if (S.expansion < EXPANSIONS.length) {
       body.appendChild(el('div', 'Auto Seller terbuka sesudah semua ekspansi dibeli.', 'mp-desc'));

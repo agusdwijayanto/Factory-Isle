@@ -12,24 +12,35 @@ function sellPrice(id) {
 // untuk semua barang yang bisa dijual.
 // v88: timer jual Exchange dan Pelabuhan. Lima pertama per barang harga
 // normal, lewat itu setengah harga, timer 3 menit lalu normal lagi.
-const SELL_TIMER_SHOPS = ['exchange', 'harbor', 'desert', 'pirate'];
-const SELL_TIMER_MAX = 5;
-const SELL_TIMER_SECS = 180;
-const SELL_REFILL_SECS = 36; // kuota balik 1 tiap 36 detik, penuh 3 menit
+// Timer jual semua toko, kuota beda-beda ikut foto AllSellPanel.
+const SELL_QUOTA = { Log:30, Pillar:15, Plank:15, Firelog:120, Brick:50, Cotton:150,
+  IronIngot:10, IronBeam:5, IronFrame:15, Nails:50, WoodFrame:20, Table:5, Bench:5,
+  Window:5, Bed:20, Piano:5, Textiles:10, DyedTextiles:10, DyeCan:12, Wheel:10,
+  BronzeCannon:6, Engine:20, DrillHead:300, GoldIngot:8, GoldPlate:4 };
+const VIP_COST = 10000;
+function sellQuota(id) { return SELL_QUOTA[id] || 5; }
+function sellTaxRate() { return S.vip ? 0.15 : 0.30; }
+function afterTax(gain) { return Math.floor(gain * (1 - sellTaxRate())); }
+// Waktu kuota penuh lagi beda-beda: barang susah dibuat lebih lama.
+// Ikut harga papan, 1 sampai 10 menit. Contoh Piano maks 5 penuh 5 menit.
+function sellRefillSecs(id) {
+  const p = (ITEMS[id] && ITEMS[id].price) || 60;
+  return Math.max(60, Math.min(600, Math.round(p / 60) * 60));
+}
 function sellTimerState(shopId, id) {
-  if (!SELL_TIMER_SHOPS.includes(shopId)) return null;
   S.sellTimer = S.sellTimer || {};
   const k = shopId + ':' + id;
   const st = S.sellTimer[k];
-  if (!st) return { count: 0, left: SELL_TIMER_MAX, remain: 0, frac: 1 };
+  const max = sellQuota(id), refill = sellRefillSecs(id) / max;
+  if (!st) return { count: 0, left: max, remain: 0, frac: 1 };
   // Save lama bentuk {count, until}: ubah jadi jadwal nambah satu-satu.
-  if (st.next === undefined) { st.next = st.until - SELL_TIMER_SECS + SELL_REFILL_SECS; delete st.until; }
-  st.count = Math.min(st.count, SELL_TIMER_MAX);
-  while (st.count > 0 && S.time >= st.next) { st.count--; st.next += SELL_REFILL_SECS; }
-  if (st.count <= 0) { delete S.sellTimer[k]; return { count: 0, left: SELL_TIMER_MAX, remain: 0, frac: 1 }; }
-  const left = SELL_TIMER_MAX - st.count;
-  const progress = 1 - Math.max(0, st.next - S.time) / SELL_REFILL_SECS;
-  return { count: st.count, left, remain: Math.ceil(st.next - S.time), frac: (left + progress) / SELL_TIMER_MAX };
+  if (st.next === undefined) { st.next = st.until - sellRefillSecs(id) + refill; delete st.until; }
+  st.count = Math.min(st.count, max);
+  while (st.count > 0 && S.time >= st.next) { st.count--; st.next += refill; }
+  if (st.count <= 0) { delete S.sellTimer[k]; return { count: 0, left: max, remain: 0, frac: 1 }; }
+  const left = max - st.count;
+  const progress = 1 - Math.max(0, st.next - S.time) / refill;
+  return { count: st.count, left, remain: Math.ceil(st.next - S.time), frac: (left + progress) / max };
 }
 function shopSellPrice(shopId, id) {
   const shop = SHOPS[shopId];
@@ -59,10 +70,11 @@ function sellItemAt(shopId, id, qty) {
     const normal = Math.min(n, st.left);
     gain = normal * base + (n - normal) * Math.floor(base / 2);
     const prev = S.sellTimer[shopId + ':' + id];
-    S.sellTimer[shopId + ':' + id] = { count: Math.min(SELL_TIMER_MAX, st.count + n), next: prev && prev.next ? prev.next : S.time + SELL_REFILL_SECS };
+    S.sellTimer[shopId + ':' + id] = { count: Math.min(sellQuota(id), st.count + n), next: prev && prev.next ? prev.next : S.time + sellRefillSecs(id) / sellQuota(id) };
   } else {
     gain = base * n;
   }
+  gain = afterTax(gain);
   S.money += gain;
   S.stats.sold[id] = (S.stats.sold[id] || 0) + n;
   if (gain > 0 && typeof Sound !== 'undefined') Sound.play('sell');
@@ -93,6 +105,7 @@ function sellItem(id, qty) {
   if (n <= 0) return 0;
   invAdd(id, -n);
   const gain = price * n;
+  gain = afterTax(gain);
   S.money += gain;
   S.stats.sold[id] = (S.stats.sold[id] || 0) + n;
   if (gain > 0 && typeof Sound !== 'undefined') Sound.play('sell');
@@ -322,6 +335,7 @@ function autoSellerTick(dt) {
   };
   for (const st of S.storages.values()) if (st.id === 'autoSeller') drain(st.items);
   if (gain > 0) {
+    gain = afterTax(gain);
     S.money += gain;
     const p = playerTile();
     addFloater(p.gx, p.gy, 'Auto Seller +$' + fmt(gain), '#ffd75e');
