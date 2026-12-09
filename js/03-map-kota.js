@@ -26,7 +26,9 @@ function buildTown() {
   // gerbong (tepi kanan map, sesuai gambar: stasiun di batas Blok 5-6).
   railYAt(town, 18, 0, TOWN_H - 1);
   town[10][19].obj = 'station'; // (19,10)
-  town[11][19].obj = 'conductor'; // (9,20), selatan stasiun
+  town[11][19].obj = 'conductor';
+  // Bangunan stasiun lebar: petak di bawah gambarnya tidak bisa ditembus.
+  for (const [bx, by] of [[17,9],[18,9],[19,9],[17,10],[18,10],[18,11]]) town[by][bx].blocked = true; // (9,20), selatan stasiun
   town[12][18].obj = 'train'; // lokomotif di atas rel, menjauh dari stasiun
   town[11][18].obj = 'trainCar'; // gerbong di belakang lokomotif
   // Jalan: baris 9 mendatar (barat ke Blok 4, timur ke Blok 6), kolom 14

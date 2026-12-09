@@ -380,6 +380,12 @@ function interactAt(gx, gy) {
   }
   // v48: panel naik kereta dibuka dari STASIUN (peron dihapus, kereta tetap
   // jalan dan bisa diklik cuma untuk mendekat).
+  // Area gambar stasiun dan Conductor lebih lebar dari petaknya: klik
+  // di sekitar bangunan stasiun tetap membuka panel naik kereta.
+  if (S.map === 'town' && gx >= 16 && gy >= 8 && gy <= 12) {
+    UI.openTrain();
+    return;
+  }
   if (t.obj === 'conductor') {
     goTo(gx, gy, () => {
       UI.toast("Conductor: 'Halo! Kereta Trading Co. siap berangkat antar zona.'");
