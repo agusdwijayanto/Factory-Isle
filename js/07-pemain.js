@@ -264,6 +264,7 @@ function checkMapTrigger() {
   // v61: petak putih plot di Lembah Hijau (meadow_e, 10,9) — diinjak
   // langsung masuk lahan.
   if (S.map === 'meadow_e' && cur.gx === 10 && cur.gy === 9) {
+    if (!S.plotOwned && !adminOn()) { TOAST('Belum punya lahan. Beli Plot di Wali Kota (Mayor) di Kota.'); S.player.fy += 1; return true; }
     switchMap('plot');
     return true;
   }

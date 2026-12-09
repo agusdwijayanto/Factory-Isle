@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v112.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v113.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -711,3 +711,9 @@ Versi aset: ?v=111.
 - [x] Ikon tangan dan kunci inggris dock digambar ulang detail.
 
 Versi aset: ?v=112.
+
+## Sudah live — v113 (9 Des 2026)
+
+- [x] Ikon buff digambar ulang, pemain baru beli Plot $25 di Mayor dulu.
+
+Versi aset: ?v=113.

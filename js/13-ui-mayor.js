@@ -21,6 +21,19 @@ Object.assign(UI, {
     const m = S.maps.plot;
     body.appendChild(el('div', 'Lahan sekarang: ' + m.w + 'x' + m.h + ' petak.', 'mp-desc'));
     const list = el('div', null, 'mayor-list');
+    if (tab === 'lahan' && !S.plotOwned) {
+      const row = el('div', null, 'mayor-row');
+      row.appendChild(el('span', 'Plot Lahan — lahan pertamamu ($25)'));
+      const b = el('button', 'Beli Plot');
+      b.disabled = !adminOn() && S.money < 25;
+      b.addEventListener('click', () => {
+        if (!adminOn()) S.money -= 25;
+        S.plotOwned = true; saveSoon();
+        SFX.play('success'); this.toast('Plot terbeli! Masuk lahan lewat Lembah Hijau.');
+        this.renderMayor(); this.refreshHUD();
+      });
+      row.appendChild(b); list.appendChild(row);
+    }
     if (tab === 'lahan') EXPANSIONS.forEach((ex, i) => {
       const done = i < S.expansion;
       const cost = expCost(S.saveSlot, i); // v36: biaya ekspansi naik per save

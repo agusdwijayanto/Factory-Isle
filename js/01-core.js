@@ -52,7 +52,7 @@ const S = {
   // kapak; upgrade bronze $250, iron $1.000 ikut wiki untuk ketiganya).
   tools: { axe: 0, shovel: 0, pickaxe: 0, wrench: 1 }, dock: 'punch',
   badges: {},           // badgeId -> true
-  wagon: null, drops: [],          // {map, gx, gy, level, horses, items:{}, riding}
+  wagon: null, drops: [], plotOwned: false,          // {map, gx, gy, level, horses, items:{}, riding}
   saveSlot: 1,          // 1..4; 0 = tidak ada slot dimuat
 };
 
