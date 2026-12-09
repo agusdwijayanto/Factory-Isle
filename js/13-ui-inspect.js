@@ -146,7 +146,6 @@ Object.assign(UI, {
       SFX.play('success'); this.toast(MACHINES[m.id].name + ' jadi V2, 2x cepat!');
       this.renderInspect(); this.refreshHUD();
     }]);
-    acts3.push(['Putar', () => { m.dir = (m.dir + 1) % 4; saveSoon(); }]);
     body.appendChild(this.actionRow(acts3.concat([
       ['Pindah', () => {
         S.placing = { kind: 'machine', id: m.id, fromKey: inspectKey };

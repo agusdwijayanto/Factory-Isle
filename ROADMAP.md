@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v106.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v107.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -675,3 +675,9 @@ Versi aset: ?v=105.
 - [x] Tab Mayor Lahan/Gamepass, ikon gamepass HUD, Upgrade V2 mesin bayar 2x harga bangun, gambar beda lencana V2, 2x cepat, hapus tidak balik uang.
 
 Versi aset: ?v=106.
+
+## Sudah live — v107 (9 Des 2026)
+
+- [x] Ikon gamepass HUD gambar saja, tombol Putar panel mesin dihapus, lencana V2 di tengah mesin.
+
+Versi aset: ?v=107.

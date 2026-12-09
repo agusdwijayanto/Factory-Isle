@@ -31,8 +31,9 @@ function frame(now) {
     const parts = [];
     if (S.buffSpeed > 0) parts.push('<div class="buff-icon"><b>' + Math.ceil(S.buffSpeed) + '</b><span>\u{1F45F}</span></div>');
     if (S.buffWork > 0) parts.push('<div class="buff-icon"><b>' + Math.ceil(S.buffWork) + '</b><span>\u{1FA93}</span></div>');
-    if (S.vip || adminOn()) parts.push('<div class="buff-icon"><span>VIP</span></div>');
-    for (const gp of GAMEPASSES) if (gpOn(gp.id)) parts.push('<div class="buff-icon"><span>' + gp.name.split(' ')[0] + ' 2x</span></div>');
+    if (S.vip || adminOn()) parts.push('<div class="buff-icon"><span>\u{1F451}</span></div>');
+    const GP_ICON = { gpMoney: '\u{1F4B0}2x', gpSpeed: '\u{1F45F}', gpWork: '\u{1FA93}2x', gpMachine: '\u{2699}\u{FE0F}2x', gpWagon: '\u{1F6D2}2x' };
+    for (const gp of GAMEPASSES) if (gpOn(gp.id)) parts.push('<div class="buff-icon"><span>' + GP_ICON[gp.id] + '</span></div>');
     const html = parts.join('');
     if (buffEl.innerHTML !== html) buffEl.innerHTML = html;
     buffEl.style.display = parts.length ? 'flex' : 'none';
