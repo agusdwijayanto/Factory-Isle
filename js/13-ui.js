@@ -168,8 +168,8 @@ document.addEventListener('DOMContentLoaded', () => {
          'Coil', 'Gear', 'IronBeam', 'IronFrame', 'Nails', 'WoodFrame'].forEach((id) => invAdd(id, 20));
         UI.toast('ADMIN: material ditambah');
       } else if (act === 'unlock') {
-        Object.keys(MACHINES).forEach((id) => { S.unlocked[id] = true; });
-        UI.toast('ADMIN: semua resep terbuka');
+        // Admin sudah bypass riset selama nyala; jangan kunci permanen ke save.
+        UI.toast('ADMIN: semua resep terbuka selama Mode Admin nyala');
       } else if (act === 'finish') {
         finishAllInstant();
         UI.toast('ADMIN: crafting diselesaikan instan');

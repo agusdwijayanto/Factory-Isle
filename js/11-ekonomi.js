@@ -303,15 +303,25 @@ function buyAutoSeller() {
 // bukan di sini, supaya tiap titik tetap terbaca sendiri.
 // OFF: aturan normal kembali; yang sudah didapat saat on TETAP
 // (uang di angka aslinya, mesin tetap terbuka, lahan tetap maks).
+let adminSnapshot = null;
 function setAdminMode(on) {
-  S.admin = !!on;
-  if (S.admin) {
+  if (on && !S.admin) {
+    // Foto keadaan normal dulu; Admin mati = balik persis ke foto ini.
+    adminSnapshot = buildSaveData();
+    S.admin = true;
     Object.keys(MACHINES).forEach((id) => { S.unlocked[id] = true; });
-    Object.keys(BADGES).forEach((id) => { S.badges[id] = true; }); // v35: semua badge ikut terbuka
+    Object.keys(BADGES).forEach((id) => { S.badges[id] = true; });
     applyMaxExpansion();
-    TOAST('Mode Admin ON: duit, bahan, dan riset infinite');
-  } else {
-    TOAST('Mode Admin OFF: aturan normal kembali');
+    TOAST('Mode Admin ON: OP, mati nanti balik normal');
+  } else if (!on && S.admin) {
+    S.admin = false;
+    if (adminSnapshot) {
+      localStorage.setItem(slotKey(S.saveSlot), JSON.stringify(adminSnapshot));
+      adminSnapshot = null;
+      loadGame();
+      S.admin = false;
+    }
+    TOAST('Mode Admin OFF: balik normal sebelum Admin nyala');
   }
   saveSoon();
 }

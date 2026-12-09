@@ -35,9 +35,7 @@ function flatNodes(grid) {
   return grid.flat().map((t) => ({ t: t.t, obj: t.obj, hp: t.hp, regrowIn: t.regrowIn, stage: t.stage || 0, growIn: t.growIn || 0 }));
 }
 
-function saveGame() {
-  if (saveBlocked) return;
-  if (!S.saveSlot) return; // v35: tidak ada slot dimuat (habis lepas save) = tidak menulis
+function buildSaveData() {
   try {
     const maps = {};
     for (const [name, m] of Object.entries(S.maps)) maps[name] = { w: m.w, h: m.h, nodes: flatNodes(m.grid) };
@@ -51,6 +49,15 @@ function saveGame() {
       tut: S.tut, tutDone: S.tutDone, tutStarted: S.tutStarted, stats: S.stats, settings: S.settings,
       tools: S.tools, dock: S.dock, drops: S.drops, badges: S.badges, wagon: S.wagon, saveSlot: S.saveSlot,
     };
+    return data;
+  } catch (_) { return null; }
+}
+function saveGame() {
+  if (saveBlocked) return;
+  if (!S.saveSlot) return;
+  const data = buildSaveData();
+  if (!data) return;
+  try {
     localStorage.setItem(slotKey(S.saveSlot), JSON.stringify(data));
     try { localStorage.setItem(SLOT_META_KEY, String(S.saveSlot)); } catch (_) { /* abaikan */ }
     saveDirty = false;

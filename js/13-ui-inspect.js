@@ -15,7 +15,7 @@ Object.assign(UI, {
     body.innerHTML = '';
     const m = S.machines.get(inspectKey);
     if (m) {
-      if (!adminOn() && (S.tools.wrench || 0) <= 0) { this.toast('Beli Kunci Inggris dulu di Tool Shop.'); return; }
+      if (!adminOn() && S.dock !== 'wrench') { this.toast('Klik tangan di dock jadi Kunci Inggris dulu buat setting mesin.'); return; }
       return this.renderMachineInspect(m, gx, gy, body);
     }
     const c = S.conveyors.get(inspectKey);

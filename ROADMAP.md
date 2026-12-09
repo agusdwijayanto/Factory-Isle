@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v108.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v109.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -687,3 +687,9 @@ Versi aset: ?v=107.
 - [x] Dock perkakas dan dock barang bawaan berdampingan, bawa barang cuma 1, sisa jatuh di tanah atau masuk wagon dekat, awal $50 beli perkakas $10, kunci inggris bawaan.
 
 Versi aset: ?v=108.
+
+## Sudah live — v109 (9 Des 2026)
+
+- [x] Outline kuning dock, Admin mati balik normal sebelum nyala, tombol TAS hapus, tangan klik jadi kunci inggris.
+
+Versi aset: ?v=109.
