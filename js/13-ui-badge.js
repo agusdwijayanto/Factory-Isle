@@ -8,15 +8,16 @@ Object.assign(UI, {
     body.innerHTML = '';
     const got = Object.keys(BADGES).filter((id) => S.badges[id]).length;
     body.appendChild(el('div', 'Badge didapat: ' + got + ' / ' + Object.keys(BADGES).length + '. Badge diberikan saat riset mesin dibuka. Housing terpakai ' + housingUsed() + ' / ' + housingMax() + ', patung menambah batas Housing.', 'mp-desc'));
+    const grid = el('div', null, 'badge-grid');
     for (const [id, b] of Object.entries(BADGES)) {
-      const row = el('div', null, 'shop-row');
-      const left = el('span', null, 'shop-item');
-      left.appendChild(iconNode('badge', 40));
-      left.appendChild(document.createTextNode(b.name + ' — ' + b.desc));
-      row.appendChild(left);
-      row.appendChild(el('span', S.badges[id] ? 'Didapat' : 'Belum'));
-      body.appendChild(row);
+      const card = el('div', null, 'badge-card' + (S.badges[id] ? ' got' : ' locked'));
+      card.appendChild(iconNode('badge', 56));
+      card.appendChild(el('div', b.name, 'badge-name'));
+      card.appendChild(el('div', b.desc, 'badge-desc'));
+      card.appendChild(el('span', S.badges[id] ? 'Didapat' : 'Belum', 'badge-pill'));
+      grid.appendChild(card);
     }
+    body.appendChild(grid);
     this.openPanel('badge-panel');
   },
 });

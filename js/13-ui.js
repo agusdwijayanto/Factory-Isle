@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const m = $('burger-menu');
       if (m) m.classList.add('hidden');
       const act = b.dataset.act;
-      if (act === 'Pengaturan') UI.openPanel('settings-panel');
+      if (act === 'Pengaturan') { UI.syncSettings(); UI.openPanel('settings-panel'); }
       else if (act === 'Bantuan') UI.openPanel('help-panel');
       else if (act === 'Admin') UI.openPanel('admin-panel');
       // v68: wagon tidak lagi dari burger, cuma dari bangunan wagon di Kota.
@@ -94,10 +94,24 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (act === 'Peta') {
         const mm = $('minimap');
         mm.innerHTML = '';
+        const TILE_IMG = {
+          1: 'assets/world-sprites/mountain.png', 2: 'assets/world-sprites/treePine.png',
+          3: 'assets/world-sprites/flowers.png', 4: 'assets/world-sprites/cotton.png',
+          5: 'assets/world-sprites/shop_saloon.png', 6: 'assets/world-sprites/plotpad.png',
+          7: 'assets/world-sprites/grass2.png', 8: 'assets/world-sprites/treeOak.png',
+          9: 'assets/world-sprites/ship.png',
+        };
         for (let i = 1; i <= 9; i++) {
           const c = document.createElement('div');
-          c.textContent = BLOCKS[i].name;
-          c.style.cssText = 'font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:8px 4px;border-radius:10px;border:2px solid ' + (currentBlock() === i ? '#1E7A34' : 'rgba(127,127,127,.4)') + ';background:' + (currentBlock() === i ? '#2FBF4A' : 'rgba(127,127,127,.18)') + ';color:' + (currentBlock() === i ? '#fff' : 'inherit');
+          c.className = 'map-tile' + (currentBlock() === i ? ' here' : '');
+          const img = document.createElement('img');
+          img.src = TILE_IMG[i];
+          img.alt = '';
+          img.draggable = false;
+          c.appendChild(img);
+          const label = document.createElement('span');
+          label.textContent = BLOCKS[i].name;
+          c.appendChild(label);
           if (adminOn()) {
             c.style.cursor = 'pointer';
             c.title = 'Teleport ke ' + BLOCKS[i].name;
@@ -113,20 +127,46 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  const syncSwitch = (btn, on) => {
+    if (!btn) return;
+    const sw = btn.querySelector('.switch');
+    if (sw) {
+      sw.classList.toggle('on', !!on);
+      const txt = sw.querySelector('.switch-txt');
+      if (txt) txt.textContent = on ? 'ON' : 'OFF';
+    }
+  };
+  UI.syncSettings = () => {
+    syncSwitch($('btn-sound'), S.settings.sound);
+    syncSwitch($('btn-ruler'), S.settings.ruler);
+    const vol = S.settings.volume === undefined ? 1 : S.settings.volume;
+    const slider = $('set-volume');
+    if (slider) slider.value = Math.round(vol * 100);
+    const val = $('set-volume-val');
+    if (val) val.textContent = Math.round(vol * 100) + '%';
+  };
   const btnSound = $('btn-sound');
   if (btnSound) {
     btnSound.addEventListener('click', () => {
       S.settings.sound = !S.settings.sound;
-      btnSound.textContent = 'Suara: ' + (S.settings.sound ? 'Hidup' : 'Mati');
+      UI.syncSettings();
       saveSoon();
     });
   }
-
   const btnRuler = $('btn-ruler');
   if (btnRuler) {
     btnRuler.addEventListener('click', () => {
       S.settings.ruler = !S.settings.ruler;
-      btnRuler.textContent = 'Koordinat: ' + (S.settings.ruler ? 'Hidup' : 'Mati');
+      UI.syncSettings();
+      saveSoon();
+    });
+  }
+  const volSlider = $('set-volume');
+  if (volSlider) {
+    volSlider.addEventListener('input', () => {
+      S.settings.volume = Number(volSlider.value) / 100;
+      const val = $('set-volume-val');
+      if (val) val.textContent = volSlider.value + '%';
       saveSoon();
     });
   }

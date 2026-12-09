@@ -4,6 +4,11 @@ Object.assign(UI, {
   // ---- Menu bangun ----
   openBuild() {
     this.openPanel('build-menu');
+    const search = $('build-search');
+    if (search && !search.dataset.bound) {
+      search.dataset.bound = '1';
+      search.addEventListener('input', () => { this.buildQuery = search.value; this.renderBuildItems(); $('build-items').scrollTop = 0; });
+    }
     this.renderBuildTabs();
     this.renderBuildItems();
   },
@@ -12,7 +17,7 @@ Object.assign(UI, {
     for (const c of CATEGORIES) {
       const b = el('button', c.name);
       if (c.id === buildTab) b.className = 'on';
-      b.addEventListener('click', () => { buildTab = c.id; this.renderBuildTabs(); this.renderBuildItems(); });
+      b.addEventListener('click', () => { buildTab = c.id; this.renderBuildTabs(); this.renderBuildItems(); $('build-items').scrollTop = 0; });
       $('build-tabs').appendChild(b);
     }
   },
@@ -20,10 +25,16 @@ Object.assign(UI, {
     const box = $('build-items');
     box.innerHTML = '';
     // v35: pemakaian housing selalu terlihat di atas daftar.
-    const h = el('div', 'Housing: ' + housingUsed() + ' / ' + housingMax(), 'mp-desc');
+    const h = el('div', 'Housing: ' + housingUsed() + ' / ' + housingMax(), 'mp-desc build-note');
     box.appendChild(h);
     const cat = CATEGORIES.find((c) => c.id === buildTab);
-    for (const item of cat.items) {
+    // Kolom Cari bangunan menyaring semua kategori, bukan cuma tab aktif.
+    const q = (this.buildQuery || '').trim().toLowerCase();
+    const items = q
+      ? CATEGORIES.flatMap((c) => c.items).filter((it) => it.name.toLowerCase().includes(q))
+      : cat.items;
+    if (q && !items.length) box.appendChild(el('div', 'Tidak ada bangunan bernama "' + this.buildQuery.trim() + '".', 'mp-desc build-note'));
+    for (const item of items) {
       const b = el('button', null, 'build-item');
       b.appendChild(this.buildIcon(item));
       const label = el('span');

@@ -46,7 +46,7 @@ const S = {
   },
   tut: 0, tutDone: false, tutStarted: false,
   stats: { harvested: {}, crafted: {}, sold: {} },
-  settings: { sound: true, ruler: true },
+  settings: { sound: true, ruler: true, volume: 1 },
   keys: {},
   // v35: perkakas (tingkat 0-3; semua dasar gratis sejak awal, seperti
   // kapak; upgrade bronze $250, iron $1.000 ikut wiki untuk ketiganya).

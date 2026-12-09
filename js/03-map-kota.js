@@ -26,11 +26,20 @@ function buildTown() {
   // gerbong (tepi kanan map, sesuai gambar: stasiun di batas Blok 5-6).
   railYAt(town, 18, 0, TOWN_H - 1);
   town[10][19].obj = 'station'; // (19,10)
-  town[11][19].obj = 'conductor';
+  town[8][17].obj = 'conductor'; // x12 z18, posisi dikunci Agus
   // Bangunan stasiun lebar: petak di bawah gambarnya tidak bisa ditembus.
   for (const [bx, by] of [[17,9],[18,9],[19,9],[17,10],[18,10],[18,11]]) town[by][bx].blocked = true; // (9,20), selatan stasiun
-  town[12][18].obj = 'train'; // lokomotif di atas rel, menjauh dari stasiun
-  town[11][18].obj = 'trainCar'; // gerbong di belakang lokomotif
+  // Ukuran gambar bangunan menurut Agus: stasiun x13-15 z16-18 dan
+  // Saloon x12-14 z12-14, seluruh petaknya tidak boleh ditembus.
+  for (let x = 13; x <= 15; x++) for (let z = 16; z <= 18; z++) town[20 - x][z - 1].blocked = true;
+  for (let x = 12; x <= 14; x++) for (let z = 12; z <= 14; z++) town[20 - x][z - 1].blocked = true;
+  for (let x = 17; x <= 19; x++) for (let z = 12; z <= 14; z++) town[20 - x][z - 1].blocked = true; // Supply
+  town[6][18].obj = 'train'; // lokomotif x14 z19 kata Agus
+  town[4][18].obj = 'trainCar'; // gerbong x16 z19 kata Agus
+  for (let x = 14; x <= 17; x++) town[20 - x][18].blocked = true; // kereta x14-17 z19 tidak bisa ditembus kata Agus
+  // Bangunan tidak bisa ditembus, ukuran persis kata Agus.
+  for (const [x1, x2, z1, z2] of [[2,7,12,14],[5,7,3,5],[12,14,2,4],[16,18,4,6]])
+    for (let x = x1; x <= x2; x++) for (let z = z1; z <= z2; z++) town[20 - x][z - 1].blocked = true;
   // Jalan: baris 9 mendatar (barat ke Blok 4, timur ke Blok 6), kolom 14
   // utara-selatan (pintu utara ke Blok 2, pintu selatan ke Blok 8). Rel
   // dulu, jalan kemudian — di persilangan (18,9) rel yang terus.
@@ -42,8 +51,8 @@ function buildTown() {
   put(town, [[3, 5]], 'lamppost');
   put(town, [[5, 7]], 'planter');
   put(town, [[12, 5]], 'bench');
-  put(town, [[13, 5]], 'mailbox');
+  put(town, [[15, 10]], 'mailbox'); // x10 z16, posisi Agus
   // v66: perkemahan (campTipi + campfire) pindah ke Bukit Angin (Blok 3).
-  terrain(town, [[4, 1], [6, 1], [12, 1], [13, 1]], 'clay');
+  terrain(town, [[4, 1], [6, 1]], 'clay'); // x19 z13-14 jadi grass kata Agus
   return town;
 }

@@ -495,10 +495,17 @@ position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
   color: #ffe9e4;
 }
 
-#buff { position: fixed; top: 64px; right: 12px; z-index: 10; display: flex; gap: 8px; pointer-events: none; }
-.buff-icon { display: flex; flex-direction: column; align-items: center; background: rgba(0,0,0,0.55); border-radius: 12px; padding: 3px 8px 5px; }
-.buff-icon b { color: #ffd75e; font-size: 13px; line-height: 1.1; }
+/* Ikon gamepass/VIP/buff di samping uang, satu baris di HUD atas. */
+#hud { gap: 8px; }
+#hud-right { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex: none; min-width: 0; }
+#mapname { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#buff { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 3px; max-width: 42vw; pointer-events: none; }
+.buff-icon { display: flex; flex-direction: column; align-items: center; background: rgba(0,0,0,0.55); border-radius: 8px; padding: 2px 3px; }
+.buff-icon b { color: #ffd75e; font-size: 9px; line-height: 1.1; }
 .buff-icon span { font-size: 20px; line-height: 1.1; }
+.buff-icon img { display: block; width: 20px; height: 20px; }
+.buff-icon.gp-icon span { font-size: 42px; line-height: 1; }
+.buff-icon.gp-icon img { width: 42px; height: 42px; }
 .shop-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
 .shop-tabs button { flex: 1; padding: 10px; border-radius: 10px 10px 0 0; }
 .shop-tabs button.on { background: #d3a64b; color: #2a1c08; font-weight: 800; }
@@ -513,7 +520,7 @@ position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
 #dock-carry img, #dock-carry canvas { width: 34px; height: 34px; }
 
 #dock button, #dock-carry button { border: 3px solid transparent; box-sizing: border-box; }
-#dock button.on, #dock-carry button.on { border-color: #ffd23f; outline: 3px solid #ffd23f; }
+#dock button.on { border-color: #ffd23f; outline: 3px solid #ffd23f; }
 
 #burger-menu { width: 64px; min-width: 64px; padding: 8px; }
 #burger-menu .panel-head { display: none; }
@@ -528,3 +535,1133 @@ position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
 #dock button, #dock-carry button { padding: 0; display: flex; align-items: center; justify-content: center; }
 .btn-x, #place-btns button { display: inline-flex; align-items: center; justify-content: center; }
 .buff-icon .svg-icon { line-height: 0; }
+
+/* =============================================
+   GAYA PANEL GLOBAL (referensi Gemini)
+   Berlaku untuk SEMUA panel, bukan panel tertentu:
+   bingkai kayu cokelat, latar krem, judul papan
+   kayu, tombol X merah bulat di kanan atas.
+   ============================================= */
+.panel, nav.panel, section.panel {
+  --bg-panel: #f7ead0;
+  --bg-panel2: #fff6df;
+  --text-main: #4a2c14;
+  --text-dim: #7a5a38;
+  --border: #b08954;
+  --border-light: #c9a06a;
+  --accent: #58a83c;
+  --accent2: #8a5a2e;
+  color: var(--text-main);
+  background: linear-gradient(180deg, #fbf0d8 0%, #f7ead0 55%, #f3e2c2 100%);
+  border: 7px solid #9a6535;
+  border-radius: 18px;
+  padding: 18px 16px 16px;
+  box-shadow:
+    inset 0 0 0 2px #6e4420,
+    inset 0 0 0 5px rgba(255, 248, 231, 0.65),
+    0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* kepala panel: judul papan kayu di tengah */
+.panel .panel-head {
+  top: -18px;
+  margin: -6px 0 14px;
+  padding: 8px 42px 6px;
+  justify-content: center;
+  background: linear-gradient(180deg, #fbf0d8 0%, rgba(251, 240, 216, 0.94) 80%, rgba(251, 240, 216, 0) 100%);
+  border-bottom: none;
+}
+.panel .panel-title {
+  flex: none;
+  max-width: 100%;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #ffe9b8;
+  background: linear-gradient(180deg, #b57e46 0%, #9a6535 55%, #7d4f26 100%);
+  border: 2px solid #6e4420;
+  border-radius: 20px 20px 10px 10px;
+  padding: 8px 20px 7px;
+  box-shadow: inset 0 1px 0 rgba(255, 233, 184, 0.55), 0 3px 6px rgba(74, 44, 20, 0.35);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  overflow-wrap: anywhere;
+}
+
+/* tombol X merah bulat di kanan atas */
+.panel .btn-x {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8a70 0%, #e23b2a 55%, #b91f12 100%);
+  border: 2px solid #8f1d12 !important;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 6px rgba(74, 44, 20, 0.4);
+}
+.panel .btn-x:hover { color: #fff; border-color: #8f1d12 !important; filter: brightness(1.08); }
+
+/* isi panel di atas latar krem */
+.panel .mp-desc, .panel .help-text, .panel .mp-status, .panel .mp-buffers { color: var(--text-dim); }
+.panel .mp-desc--active { color: #3f7d28; }
+.panel .mayor-row, .panel .shop-row, .panel .build-item,
+.panel .menu-btn, .panel .save-slot, .panel .chip {
+  background: var(--bg-panel2);
+  border-color: var(--border);
+  color: var(--text-main);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.panel .build-item small, .panel .save-slot .slot-time { color: var(--text-dim); }
+.panel .save-slot .slot-name { color: #8a5a2e; }
+.panel .save-slot--active { border-color: #58a83c; }
+.panel .save-slot--reset { border-color: #c04020; background: #fbe3d8; }
+.panel .shop-item { border-bottom-color: var(--border-light); color: var(--text-main); }
+.panel .mp-bar { background: #e8d5ae; border-color: var(--border); }
+.panel .mp-bar > div { background: #58a83c; }
+
+/* tombol di dalam panel */
+.panel button {
+  background: linear-gradient(180deg, #fff6df 0%, #f3e2c2 100%);
+  color: var(--text-main);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 4px rgba(74, 44, 20, 0.18);
+}
+.panel button:hover { filter: brightness(1.04); }
+.panel button.on, .panel .shop-tabs button.on {
+  background: linear-gradient(180deg, #74c653 0%, #4c9a33 100%);
+  color: #fff;
+  border-color: #3f7d28;
+  font-weight: 800;
+}
+.panel .menu-btn:hover, .panel #admin-panel > button:hover { background: #f3e2c2; color: var(--text-main); }
+.panel .btn-primary, .panel button.primary,
+.panel .mp-actions button:last-child, .panel #btn-feedback-send {
+  background: linear-gradient(180deg, #74c653 0%, #4c9a33 100%);
+  color: #fff;
+  border-color: #3f7d28;
+  font-weight: 800;
+}
+.panel .btn-danger, .panel button.danger {
+  background: linear-gradient(180deg, #e8573f 0%, #c22e1c 100%);
+  color: #fff;
+  border-color: #8f1d12;
+}
+.panel #admin-panel > button { background: var(--bg-panel2); color: var(--text-main); border-color: var(--border); }
+.panel #admin-panel > button.admin-danger { color: #b91f12; border-color: rgba(185, 31, 18, 0.5); background: #fbe3d8; }
+.panel #admin-panel > button.admin-danger:hover { background: #f6cdbd; color: #8f1d12; }
+
+/* kolom isian, termasuk kolom cari barang di panel toko */
+.panel input, .panel textarea, .panel select, .panel .shop-search {
+  background: #fff8e7;
+  color: var(--text-main);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+}
+.panel input::placeholder, .panel textarea::placeholder { color: #a4835c; }
+.panel .shop-tabs { top: 60px; background: #f7ead0; }
+.panel .shop-search { top: 116px; }
+
+/* laci burger ikut gaya global, ukurannya menyesuaikan bingkai kayu */
+#burger-menu {
+  width: 82px;
+  min-width: 82px;
+  padding: 12px 8px;
+}
+#burger-menu button {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
+  padding: 0;
+  background: var(--bg-panel2);
+  color: var(--text-main);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}
+#burger-menu button:hover { background: #f3e2c2; color: var(--text-main); }
+#burger-menu .menu-divider { border-top-color: var(--border); }
+
+/* =============================================
+   PANEL PERSIS GAMBAR REFERENSI (v136)
+   Panel sempit tegak, bingkai kayu tebal sudut
+   besi, papan judul melengkung menimpa bingkai
+   atas, X merah bulat menimpa pojok kanan atas.
+   ============================================= */
+.panel, nav.panel, section.panel {
+  width: min(92vw, 384px);
+  top: 66px;
+  max-height: 84vh;
+  padding: 40px 18px 18px;
+  border: 10px solid #8a5a30;
+  border-radius: 16px;
+  background-color: #f7ead0;
+  background-image:
+    radial-gradient(circle 3px at 13px 13px, #e8c88a 98%, transparent),
+    radial-gradient(circle 3px at calc(100% - 13px) 13px, #e8c88a 98%, transparent),
+    radial-gradient(circle 3px at 13px calc(100% - 13px), #e8c88a 98%, transparent),
+    radial-gradient(circle 3px at calc(100% - 13px) calc(100% - 13px), #e8c88a 98%, transparent),
+    linear-gradient(#7a4a22, #7a4a22), linear-gradient(#7a4a22, #7a4a22),
+    linear-gradient(#7a4a22, #7a4a22), linear-gradient(#7a4a22, #7a4a22),
+    linear-gradient(#7a4a22, #7a4a22), linear-gradient(#7a4a22, #7a4a22),
+    linear-gradient(#7a4a22, #7a4a22), linear-gradient(#7a4a22, #7a4a22),
+    linear-gradient(180deg, #fbf0d8 0%, #f7ead0 55%, #f3e2c2 100%);
+  background-size:
+    100% 100%, 100% 100%, 100% 100%, 100% 100%,
+    34px 9px, 9px 34px, 34px 9px, 9px 34px,
+    34px 9px, 9px 34px, 34px 9px, 9px 34px,
+    100% 100%;
+  background-position:
+    0 0, 0 0, 0 0, 0 0,
+    0 0, 0 0, 100% 0, 100% 0,
+    0 100%, 0 100%, 100% 100%, 100% 100%,
+    0 0;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 0 0 3px #5f3a1a,
+    inset 0 0 0 6px rgba(201, 154, 94, 0.55),
+    0 14px 34px rgba(0, 0, 0, 0.55);
+  overflow-y: auto;
+  overflow-x: visible;
+}
+
+/* kepala: papan judul melengkung menimpa bingkai atas */
+.panel .panel-head {
+  position: sticky;
+  top: 4px;
+  z-index: 5;
+  margin: -58px -4px 14px;
+  padding: 0 34px;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(251,240,216,0) 0%, rgba(251,240,216,0.96) 62%, rgba(251,240,216,0) 100%);
+  border-bottom: none;
+}
+.panel .panel-title {
+  position: relative;
+  max-width: 100%;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #ffe9c4;
+  background:
+    radial-gradient(circle 2.5px at 12px 50%, #e8c88a 98%, transparent),
+    radial-gradient(circle 2.5px at calc(100% - 12px) 50%, #e8c88a 98%, transparent),
+    linear-gradient(180deg, #c08a4c 0%, #a06a34 45%, #7d4f26 100%);
+  border: 3px solid #5f3a1a;
+  border-radius: 46% 46% 14px 14px / 88% 88% 14px 14px;
+  padding: 13px 34px 10px;
+  box-shadow: inset 0 2px 0 rgba(255, 233, 184, 0.6), inset 0 -3px 0 rgba(74, 44, 20, 0.45), 0 4px 8px rgba(74, 44, 20, 0.4);
+  text-shadow: 0 2px 2px rgba(74, 44, 20, 0.65);
+  overflow-wrap: anywhere;
+}
+
+/* X merah bulat menimpa pojok kanan atas bingkai */
+.panel .btn-x {
+  position: absolute;
+  top: -2px;
+  right: -20px;
+  z-index: 6;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  font-size: 18px;
+  border-width: 3px !important;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.55), inset 0 -3px 0 rgba(0,0,0,0.25), 0 4px 8px rgba(74,44,20,0.45);
+}
+
+/* tombol besar JUAL merah / BELI hijau / aksi utama */
+.panel .btn-big {
+  flex: 1;
+  padding: 14px 10px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #fff;
+  border-radius: 12px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+}
+.panel .btn-red {
+  background: linear-gradient(180deg, #f0664f 0%, #d63a26 55%, #b91f12 100%);
+  border: 2px solid #8f1d12;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 4px 0 #7a170d, 0 6px 10px rgba(74,44,20,0.35);
+}
+.panel .btn-green {
+  background: linear-gradient(180deg, #7ed957 0%, #4c9a33 55%, #3a7d26 100%);
+  border: 2px solid #2f6620;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 4px 0 #26551a, 0 6px 10px rgba(74,44,20,0.35);
+}
+.panel .btn-big.on { outline: 3px solid #5f3a1a; outline-offset: 2px; filter: brightness(1.07); }
+.panel .btn-big:active { transform: translateY(3px); box-shadow: inset 0 2px 0 rgba(255,255,255,0.4), 0 1px 0 rgba(0,0,0,0.3); }
+.shop-bottom {
+  position: sticky;
+  bottom: -18px;
+  z-index: 4;
+  display: flex;
+  gap: 12px;
+  margin: 14px -2px -4px;
+  padding: 12px 2px 6px;
+  background: linear-gradient(180deg, rgba(247,234,208,0) 0%, #f7ead0 34%);
+}
+
+/* kolom cari barang dengan kaca pembesar */
+.panel .shop-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px 11px 40px;
+  margin: 0 0 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  background-color: #fff8e7;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='%237a5a38' stroke-width='2.4'/%3E%3Cline x1='15.5' y1='15.5' x2='21' y2='21' stroke='%237a5a38' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 20px 20px;
+  background-position: 12px center;
+  box-shadow: inset 0 2px 4px rgba(122, 90, 56, 0.18);
+}
+
+/* kartu barang kotak dua kolom */
+.shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shop-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+  background: linear-gradient(180deg, #fff8e7 0%, #fdf0d2 100%);
+  border: 2px solid #d8bd8d;
+  border-radius: 14px;
+  padding: 14px 8px 10px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 3px 6px rgba(122,90,56,0.22);
+}
+.shop-card .card-icon { height: 58px; display: flex; align-items: center; justify-content: center; }
+.shop-card .card-icon img, .shop-card .card-icon canvas { width: 56px; height: 56px; }
+.shop-card .card-name { font-size: 15px; font-weight: 800; color: #4a2c14; line-height: 1.2; }
+.shop-card .card-price { font-size: 13px; font-weight: 700; color: #7a5a38; display: flex; align-items: center; gap: 5px; }
+.shop-card .card-own { font-size: 12px; font-weight: 700; color: #a4835c; }
+.coin-dot {
+  display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe98a 0%, #f2b63c 60%, #c98a1d 100%);
+  border: 1.5px solid #a86f14;
+  box-shadow: inset 0 0 0 2px rgba(255, 248, 220, 0.55);
+}
+.shop-card .shop-btns { margin-top: 7px; justify-content: center; flex-wrap: wrap; }
+.shop-card .shop-btns button { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
+.shop-card .timer-bar { width: 100%; }
+.shop-sellall { width: 100%; padding: 10px; margin-bottom: 12px; font-weight: 800; }
+.shop-note { grid-column: 1 / -1; }
+
+/* panel feedback: kotak surat + kertas bergaris */
+.feedback-art { display: block; height: 96px; margin: 2px auto 14px; }
+.panel #feedback-text {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 190px;
+  padding: 16px 18px;
+  font-size: 15px;
+  line-height: 30px;
+  color: #4a2c14;
+  border: 2px solid #d8bd8d;
+  border-radius: 6px 6px 22px 6px;
+  background-color: #fffaf0;
+  background-image: repeating-linear-gradient(180deg, transparent 0, transparent 29px, rgba(176, 137, 84, 0.4) 29px, rgba(176, 137, 84, 0.4) 30px);
+  background-position: 0 10px;
+  box-shadow: 0 3px 8px rgba(122,90,56,0.25);
+  resize: vertical;
+}
+#feedback-panel .mp-actions { justify-content: center; margin-top: 16px; }
+#feedback-panel #btn-feedback-send { flex: none; min-width: 78%; }
+
+/* panel kereta: lokomotif + kartu tujuan mendatar */
+.train-art { display: block; height: 88px; margin: 0 auto 10px; }
+.train-dest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: linear-gradient(180deg, #fff8e7 0%, #fdf0d2 100%);
+  border: 2px solid #d8bd8d;
+  border-radius: 14px;
+  padding: 10px 14px 10px 10px;
+  margin-bottom: 10px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 3px 6px rgba(122,90,56,0.22);
+  cursor: pointer;
+}
+.train-dest img { width: 68px; height: 52px; object-fit: cover; border-radius: 9px; border: 2px solid #c9a06a; flex-shrink: 0; }
+.train-dest .dest-name { display: block; font-size: 16px; font-weight: 800; color: #4a2c14; }
+.train-dest .dest-price { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: #7a5a38; margin-top: 2px; }
+.train-dest.on { border-color: #4c9a33; outline: 2px solid #4c9a33; background: linear-gradient(180deg, #f4ffe9 0%, #e4f5d2 100%); }
+.train-ride { display: flex; margin-top: 6px; }
+.train-ride .btn-big { min-width: 78%; margin: 0 auto; flex: none; }
+
+/* laci burger tetap sempit, tanpa papan judul */
+#burger-menu { width: 82px; min-width: 82px; padding: 12px 8px; top: 60px; }
+
+/* Perbaikan v137: papan judul menimpa bingkai, isi panel yang bergeser.
+   Kepala panel tidak sticky (sticky menggeser papan menutupi isi);
+   badan panel yang scroll di dalam bingkai. */
+.panel, nav.panel, section.panel {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+.panel.hidden { display: none !important; }
+.panel > * { flex: none; }
+.panel > [id$="-body"], .panel > #build-items {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 2px;
+}
+.panel .panel-head {
+  position: relative;
+  top: auto;
+  background: none;
+}
+.panel .shop-search { position: sticky; top: 0; z-index: 3; }
+.shop-bottom { bottom: 0; margin-bottom: 0; padding-bottom: 2px; }
+#burger-menu { overflow: visible; }
+
+/* =============================================
+   Perbaikan v138: panel tidak belpotan.
+   Tab Mayor dan kolom Cari barang TIDAK sticky:
+   sticky top lama (60px/116px) menggeser tab ke
+   bawah menimpa teks di bawahnya dan membuat
+   kartu barang kepotong menyisakan potongan
+   "di tas x0 + 1 10" di bawah kolom cari.
+   Sekarang isi mengalir biasa di bawah papan
+   judul: tab/cari dulu, baru teks/kartu utuh.
+   ============================================= */
+.panel .panel-head { flex: none; margin-bottom: 16px; }
+.panel .shop-tabs, .panel .shop-search { position: static; top: auto; }
+.panel .shop-tabs { margin: 0 0 12px; padding: 0; background: none; }
+.panel .shop-search { margin: 0 0 12px; }
+
+/* kartu barang dua kolom sejajar, tombol jumlah
+   selalu di dasar kartunya masing-masing */
+.shop-grid { align-items: stretch; }
+.shop-card { height: 100%; }
+.shop-card .shop-btns { margin-top: auto; padding-top: 8px; }
+.shop-card .timer-bar { flex: none; width: 100%; height: 5px; margin-top: auto; }
+.shop-card:has(.timer-bar) .shop-btns { margin-top: 8px; padding-top: 0; }
+
+/* JUAL selalu merah, BELI selalu hijau; tab aktif
+   hanya ditandai bingkai cokelat, warnanya tetap.
+   (Aturan .panel button.on yang hijau tidak boleh
+   menimpa warna tombol besar ini.) */
+.panel button.btn-big.btn-red, .panel button.btn-big.btn-red.on {
+  background: linear-gradient(180deg, #f0664f 0%, #d63a26 55%, #b91f12 100%);
+  color: #fff;
+  border-color: #8f1d12;
+}
+.panel button.btn-big.btn-green, .panel button.btn-big.btn-green.on {
+  background: linear-gradient(180deg, #7ed957 0%, #4c9a33 55%, #3a7d26 100%);
+  color: #fff;
+  border-color: #2f6620;
+}
+.panel .btn-big.on { outline: 3px solid #5f3a1a; outline-offset: 1px; filter: brightness(1.05); }
+
+/* bar JUAL/BELI di bawah: latar krem pekat supaya
+   kartu yang bergeser di belakangnya tidak tembus */
+.shop-bottom { background: #f7ead0; padding: 12px 4px 6px; margin: 14px 0 0; }
+
+
+/* =============================================
+   PANEL IKUT 3 GAMBAR REFERENSI GEMINI (v139)
+   Semua panel dibuat mengikuti gambarnya masing-
+   masing. Panel Tas TIDAK diubah: aturan panel
+   umum di bawah mengecualikan #tas-panel.
+   ============================================= */
+
+/* Bingkai kayu tebal, sudut besi abu, papan judul
+   melengkung menimpa bingkai atas, X merah bulat. */
+.panel:not(#tas-panel), nav.panel:not(#tas-panel), section.panel:not(#tas-panel) {
+  width: min(94vw, 540px);
+  top: 58px;
+  max-height: calc(100dvh - 96px);
+  padding: 42px 18px 16px;
+  border: 10px solid #8a5a30;
+  border-radius: 14px;
+  background-color: #f7ead0;
+  background-image:
+    radial-gradient(circle 2.5px at 12px 12px, #d7dee5 98%, transparent),
+    radial-gradient(circle 2.5px at calc(100% - 12px) 12px, #d7dee5 98%, transparent),
+    radial-gradient(circle 2.5px at 12px calc(100% - 12px), #d7dee5 98%, transparent),
+    radial-gradient(circle 2.5px at calc(100% - 12px) calc(100% - 12px), #d7dee5 98%, transparent),
+    linear-gradient(#66727d, #66727d), linear-gradient(#66727d, #66727d),
+    linear-gradient(#66727d, #66727d), linear-gradient(#66727d, #66727d),
+    linear-gradient(#66727d, #66727d), linear-gradient(#66727d, #66727d),
+    linear-gradient(#66727d, #66727d), linear-gradient(#66727d, #66727d),
+    linear-gradient(180deg, #fdf3dc 0%, #f7ead0 55%, #f1dfbc 100%);
+  background-size:
+    100% 100%, 100% 100%, 100% 100%, 100% 100%,
+    36px 10px, 10px 36px, 36px 10px, 10px 36px,
+    36px 10px, 10px 36px, 36px 10px, 10px 36px,
+    100% 100%;
+  background-position:
+    0 0, 0 0, 0 0, 0 0,
+    0 0, 0 0, 100% 0, 100% 0,
+    0 100%, 0 100%, 100% 100%, 100% 100%,
+    0 0;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 0 0 3px #5f3a1a,
+    inset 0 0 0 6px rgba(201, 154, 94, 0.5),
+    0 14px 34px rgba(0, 0, 0, 0.55);
+}
+.panel:not(#tas-panel) .panel-head { margin: -60px -2px 14px; padding: 0 30px; }
+.panel:not(#tas-panel) .panel-title {
+  font-size: 20px;
+  padding: 14px 36px 11px;
+  border-radius: 48% 48% 14px 14px / 92% 92% 14px 14px;
+  white-space: nowrap;
+}
+.panel:not(#tas-panel) .btn-x { top: -4px; right: -16px; }
+
+/* Tombol warna besar bersama */
+.panel .btn-orange {
+  background: linear-gradient(180deg, #ffb03a 0%, #f28c1e 55%, #d97706 100%);
+  border: 2px solid #b45309; color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 4px 0 #92400e, 0 6px 10px rgba(74,44,20,0.35);
+}
+.panel .btn-gray {
+  background: linear-gradient(180deg, #c3cbd2 0%, #8d99a5 55%, #6e7a84 100%);
+  border: 2px solid #55606a; color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 4px 0 #454f58, 0 6px 10px rgba(74,44,20,0.35);
+}
+.panel button:disabled { opacity: 0.45; cursor: default; filter: grayscale(0.35); }
+
+/* --- Menu Factory Isle: tombol tegak warna-warni --- */
+#burger-menu {
+  width: min(92vw, 360px);
+  min-width: 0;
+  left: 12px;
+  top: 58px;
+  transform: none;
+  padding: 42px 22px 18px;
+  gap: 10px;
+}
+#burger-menu .panel-head { display: flex; }
+#burger-menu .menu-divider { display: none; }
+#burger-menu button[data-act] {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  border: 2px solid rgba(74, 44, 20, 0.55);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), inset 0 -3px 0 rgba(0,0,0,0.22), 0 3px 6px rgba(74,44,20,0.35);
+}
+#burger-menu button[data-act] svg { flex: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.35)); }
+#burger-menu button[data-act="Peta"] { background: linear-gradient(180deg, #7ed957, #4c9a33); }
+#burger-menu button[data-act="Simpan"] { background: linear-gradient(180deg, #ffb03a, #f28c1e); }
+#burger-menu button[data-act="Badge"] { background: linear-gradient(180deg, #4aa3e8, #2470b8); }
+#burger-menu button[data-act="Book"] { background: linear-gradient(180deg, #b57e46, #8a5a2e); }
+#burger-menu button[data-act="Pengaturan"] { background: linear-gradient(180deg, #a678e8, #7c4fc4); }
+#burger-menu button[data-act="Bantuan"] { background: linear-gradient(180deg, #3ec6c6, #1d8f96); }
+#burger-menu button[data-act="Admin"] { background: linear-gradient(180deg, #f0664f, #c22e1c); opacity: 1; }
+#burger-menu button[data-act]:hover { filter: brightness(1.07); background: inherit; }
+#burger-menu button[data-act="Peta"]:hover { background: linear-gradient(180deg, #7ed957, #4c9a33); }
+#burger-menu button[data-act="Simpan"]:hover { background: linear-gradient(180deg, #ffb03a, #f28c1e); }
+#burger-menu button[data-act="Badge"]:hover { background: linear-gradient(180deg, #4aa3e8, #2470b8); }
+#burger-menu button[data-act="Book"]:hover { background: linear-gradient(180deg, #b57e46, #8a5a2e); }
+#burger-menu button[data-act="Pengaturan"]:hover { background: linear-gradient(180deg, #a678e8, #7c4fc4); }
+#burger-menu button[data-act="Bantuan"]:hover { background: linear-gradient(180deg, #3ec6c6, #1d8f96); }
+#burger-menu button[data-act="Admin"]:hover { background: linear-gradient(180deg, #f0664f, #c22e1c); }
+
+/* --- Bangun: cari di atas, kartu 2 kolom, tab bawah --- */
+#build-menu { width: min(94vw, 540px); }
+#build-search { flex: none; }
+#build-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-content: start;
+  padding-right: 2px;
+}
+#build-items .build-note { grid-column: 1 / -1; margin: 0; }
+#build-items .build-item {
+  margin: 0;
+  padding: 10px 12px;
+  gap: 10px;
+  align-items: center;
+  background: linear-gradient(180deg, #fff8e7 0%, #fdf0d2 100%);
+  border: 2px solid #d8bd8d;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 3px 6px rgba(122,90,56,0.2);
+  font-size: 14px;
+  font-weight: 800;
+  min-height: 76px;
+}
+#build-items .build-item img, #build-items .build-item canvas { width: 52px; height: 52px; }
+#build-items .build-item small { font-size: 12px; font-weight: 700; color: #8a6a42; margin-top: 2px; }
+#build-tabs {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 2px solid #e3cd9f;
+}
+#build-tabs button {
+  flex: 1 1 30%;
+  padding: 9px 4px;
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: 10px 10px 4px 4px;
+}
+#build-tabs button.on {
+  background: linear-gradient(180deg, #fdf0d2, #f3e2c2);
+  color: #4a2c14;
+  border-color: #8a5a2e;
+  box-shadow: inset 0 3px 0 #58a83c;
+}
+
+/* --- Periksa: gambar besar, nama, kondisi, info --- */
+#inspect-panel { width: min(94vw, 460px); }
+.insp-hero { display: flex; justify-content: center; margin: 2px 0 6px; }
+.insp-hero img, .insp-hero canvas { height: 118px; width: auto; max-width: 70%; object-fit: contain; }
+.insp-hero .svg-icon img, .insp-hero .svg-icon canvas { width: 104px; height: 104px; }
+.insp-title {
+  text-align: center;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #4a2c14;
+}
+.insp-cond { text-align: center; font-size: 13px; font-weight: 700; color: #7a5a38; margin: 2px 0 12px; }
+.insp-info {
+  background: #f3e3c3;
+  border: 1.5px solid #d8bd8d;
+  border-radius: 12px;
+  padding: 11px 14px;
+  color: #5d3d1e;
+}
+#inspect-panel .mp-recipes { justify-content: center; }
+#inspect-panel .mp-actions button, #storage-panel .mp-actions button {
+  padding: 12px 8px;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 12px;
+}
+.panel .mp-actions button.act-main {
+  background: linear-gradient(180deg, #7ed957 0%, #4c9a33 55%, #3a7d26 100%);
+  border: 2px solid #2f6620;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 3px 0 #26551a;
+}
+.panel .mp-actions button.act-danger {
+  background: linear-gradient(180deg, #f0664f 0%, #d63a26 55%, #b91f12 100%);
+  border: 2px solid #8f1d12;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 3px 0 #7a170d;
+}
+
+/* --- Kotak Surat --- */
+#feedback-panel { width: min(94vw, 460px); }
+.feedback-art { height: 104px; margin-bottom: 12px; }
+#btn-feedback-send { text-transform: uppercase; letter-spacing: 0.6px; }
+
+/* --- Slot kotak 3 kolom: Penyimpanan + Wagon --- */
+.cap-line {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: #4a2c14;
+  margin-bottom: 12px;
+}
+.slot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+.slot-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 104px;
+  padding: 10px 6px 8px;
+  text-align: center;
+  background: linear-gradient(180deg, #fff8e7 0%, #fdf0d2 100%);
+  border: 2px solid #d8bd8d;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 3px 6px rgba(122,90,56,0.2);
+}
+.slot-icon { height: 54px; display: flex; align-items: center; justify-content: center; }
+.slot-icon img, .slot-icon canvas { width: 52px; height: 52px; }
+.slot-count { font-size: 13px; font-weight: 800; color: #7a5a38; }
+.slot-label { font-size: 13px; font-weight: 800; color: #4a2c14; line-height: 1.15; }
+.slot-empty { grid-column: 1 / -1; min-height: 72px; font-weight: 800; color: #a4835c; }
+.slot-dashed {
+  background: rgba(255, 248, 231, 0.45);
+  border: 2px dashed #c9a86a;
+  box-shadow: none;
+}
+
+/* --- Toko: kartu mendatar 2 kolom, JUAL/BELI bawah --- */
+#shop-panel { width: min(94vw, 540px); }
+.shop-card {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  column-gap: 10px;
+  align-items: center;
+  text-align: left;
+  padding: 12px;
+}
+.shop-card .card-icon { grid-row: 1 / span 3; height: auto; }
+.shop-card .card-icon img, .shop-card .card-icon canvas { width: 52px; height: 52px; }
+.shop-card .card-name { font-size: 15px; }
+.shop-card .card-price { margin-top: 2px; }
+.shop-card .card-own { margin-top: 1px; }
+.shop-card .timer-bar { grid-column: 1 / -1; margin-top: 8px; }
+.shop-card .shop-btns { grid-column: 1 / -1; margin-top: 8px; padding-top: 0; justify-content: flex-start; }
+.shop-card:has(.timer-bar) .shop-btns { margin-top: 8px; }
+.shop-card.no-icon { grid-template-columns: 1fr; }
+.shop-card.no-icon .card-icon { display: none; }
+
+/* --- Stasiun Kereta --- */
+#train-panel { width: min(94vw, 480px); }
+.train-art { height: 80px; }
+.train-dest .dest-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.train-dest .dest-price { margin-top: 0; flex: none; font-size: 14px; }
+
+/* --- Mayor Lahan: tab + kartu mendatar Beli hijau --- */
+#mayor-panel { width: min(94vw, 520px); }
+#mayor-panel .shop-tabs { gap: 0; margin-bottom: 12px; }
+#mayor-panel .shop-tabs button {
+  padding: 11px;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 12px 12px 4px 4px;
+  background: linear-gradient(180deg, #e8d5ae, #dcc394);
+  color: #6e4f2a;
+  border: 2px solid #c9a86a;
+}
+#mayor-panel .shop-tabs button.on {
+  background: linear-gradient(180deg, #7ed957, #4c9a33);
+  color: #fff;
+  border-color: #2f6620;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+.mayor-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(180deg, #fff8e7 0%, #fdf0d2 100%);
+  border: 2px solid #d8bd8d;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 3px 6px rgba(122,90,56,0.2);
+}
+.mayor-thumb { width: 58px; height: 48px; object-fit: contain; flex: none; }
+.mayor-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mayor-name { font-size: 14px; font-weight: 800; color: #4a2c14; line-height: 1.3; }
+.mayor-price { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: #7a5a38; }
+.panel button.mayor-buy {
+  flex: none;
+  min-width: 76px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #7ed957 0%, #4c9a33 55%, #3a7d26 100%);
+  border: 2px solid #2f6620;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 3px 0 #26551a;
+}
+.panel button.mayor-buy:disabled { background: linear-gradient(180deg, #c3cbd2, #8d99a5); border-color: #6e7a84; box-shadow: none; }
+
+/* --- Wagon --- */
+#plot-panel { width: min(94vw, 480px); }
+.wagon-art { display: block; height: 96px; margin: 0 auto 8px; }
+#plot-panel .save-slot {
+  background: linear-gradient(180deg, #fff8e7 0%, #fdf0d2 100%);
+  border: 2px solid #d8bd8d;
+  border-radius: 14px;
+}
+#plot-panel .slot-name { color: #4a2c14; font-size: 14px; }
+#plot-panel .slot-actions button { padding: 11px 8px; font-size: 14px; }
+
+/* --- Simpan Game: kartu slot, Simpan hijau Muat oranye --- */
+#save-panel { width: min(94vw, 520px); }
+#save-panel .save-slot {
+  background: linear-gradient(180deg, #fff8e7 0%, #fdf0d2 100%);
+  border: 2px solid #d8bd8d;
+  border-radius: 14px;
+  padding: 12px 14px;
+  opacity: 1;
+  font-style: normal;
+}
+#save-panel .save-slot--active { border-color: #58a83c; box-shadow: 0 0 0 2px rgba(88,168,60,0.35); }
+.save-main { display: flex; align-items: center; gap: 12px; }
+.save-floppy { flex: none; line-height: 0; }
+.save-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+#save-panel .slot-name { color: #4a2c14; font-size: 15px; }
+#save-panel .slot-time { color: #7a5a38; font-size: 12px; line-height: 1.4; }
+.save-btns { flex: none; display: flex; flex-direction: column; gap: 6px; }
+.save-btns button { min-width: 84px; padding: 7px 12px; font-size: 13px; font-weight: 800; border-radius: 9px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+.panel .save-btns button.btn-save {
+  background: linear-gradient(180deg, #7ed957, #4c9a33);
+  border: 2px solid #2f6620;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 3px 0 #26551a;
+}
+.panel .save-btns button.btn-load {
+  background: linear-gradient(180deg, #ffb03a, #f28c1e);
+  border: 2px solid #b45309;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 3px 0 #92400e;
+}
+.panel .save-btns button:disabled { background: linear-gradient(180deg, #c3cbd2, #8d99a5); border-color: #6e7a84; box-shadow: none; }
+.save-sub { margin-top: 8px; }
+.save-sub button { flex: 1; padding: 7px 8px; font-size: 12px; }
+
+/* --- Badge: kartu medali 3 kolom --- */
+#badge-panel { width: min(94vw, 520px); }
+.badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+  padding: 14px 8px 11px;
+  background: linear-gradient(180deg, #fff8e7 0%, #fdf0d2 100%);
+  border: 2px solid #d8bd8d;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 3px 6px rgba(122,90,56,0.2);
+}
+.badge-card.locked { opacity: 0.62; }
+.badge-card.locked .svg-icon { filter: grayscale(0.85); }
+.badge-name { font-size: 14px; font-weight: 800; color: #4a2c14; line-height: 1.2; }
+.badge-desc { font-size: 11px; font-weight: 600; color: #8a6a42; line-height: 1.35; }
+.badge-pill {
+  margin-top: auto;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: #e8d5ae;
+  color: #7a5a38;
+}
+.badge-card.got .badge-pill { background: linear-gradient(180deg, #7ed957, #4c9a33); color: #fff; }
+
+/* --- Peta Desa: petak 3x3 bergambar --- */
+#map-panel { width: min(94vw, 520px); }
+#minimap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 3px solid #8a5a2e;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.map-tile {
+  position: relative;
+  min-height: 104px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: linear-gradient(180deg, #bfe3a8 0%, #8fce6e 70%, #79bd58 100%);
+  border: 1px solid rgba(95, 58, 26, 0.45);
+  overflow: hidden;
+}
+.map-tile img {
+  position: absolute;
+  inset: 4px 4px 24px;
+  width: calc(100% - 8px);
+  height: calc(100% - 28px);
+  object-fit: contain;
+}
+.map-tile span {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 3px 2px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(74, 44, 20, 0.55);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}
+.map-tile.here { box-shadow: inset 0 0 0 4px #2fbf4a; }
+.map-tile.here span { background: rgba(30, 122, 52, 0.85); }
+.map-note { margin: 10px 0 0; text-align: center; }
+
+/* --- Kertas bergaris: Riwayat Versi + Bantuan --- */
+.panel .paper {
+  background-color: #fffaf0;
+  background-image: repeating-linear-gradient(180deg, transparent 0, transparent 27px, rgba(176, 137, 84, 0.35) 27px, rgba(176, 137, 84, 0.35) 28px);
+  background-position: 0 8px;
+  border: 2px solid #d8bd8d;
+  border-radius: 8px 8px 20px 8px;
+  padding: 16px 18px;
+  box-shadow: 0 3px 8px rgba(122,90,56,0.25);
+}
+#book-panel { width: min(94vw, 520px); }
+.book-ver { font-size: 15px; font-weight: 800; color: #4a2c14; }
+.book-text { font-size: 13px; line-height: 28px; color: #5d3d1e; margin: 0; }
+#help-panel { width: min(94vw, 520px); }
+#help-panel .help-text {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  font-size: 14px;
+  color: #5d3d1e;
+}
+#help-panel .qa-q { font-weight: 800; color: #4a2c14; margin: 0 0 2px; line-height: 28px; }
+#help-panel .qa-a { margin: 0 0 12px; line-height: 28px; }
+#help-panel .qa-a:last-child { margin-bottom: 0; }
+
+/* --- Pengaturan + Admin: baris saklar ON/OFF --- */
+#settings-panel, #admin-panel { width: min(94vw, 460px); }
+.set-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 10px;
+  background: linear-gradient(180deg, #fff8e7 0%, #fdf0d2 100%);
+  border: 2px solid #d8bd8d;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 3px 6px rgba(122,90,56,0.18);
+  font-size: 15px;
+  font-weight: 800;
+  color: #4a2c14;
+  text-align: left;
+}
+.set-label { flex: 1; min-width: 0; }
+.set-val { flex: none; min-width: 46px; text-align: right; color: #7a5a38; font-size: 13px; }
+.set-row input[type="range"] {
+  flex: 1.2;
+  min-width: 90px;
+  accent-color: #e8a33c;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+.switch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 72px;
+  height: 34px;
+  padding: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #d8cdb8, #b8a888);
+  border: 2px solid #9a8663;
+  box-shadow: inset 0 2px 4px rgba(74,44,20,0.3);
+  flex-direction: row-reverse;
+}
+.switch .switch-txt { flex: 1; text-align: center; font-size: 12px; font-weight: 800; color: #6e5a3a; }
+.switch .switch-knob {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #d8dee5 70%, #aeb9c2);
+  border: 1.5px solid #8d99a5;
+  box-shadow: 0 2px 4px rgba(74,44,20,0.35);
+}
+.switch.on {
+  background: linear-gradient(180deg, #7ed957, #4c9a33);
+  border-color: #2f6620;
+  flex-direction: row;
+}
+.switch.on .switch-txt { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+#settings-panel .menu-btn {
+  padding: 13px 14px;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 14px;
+  border: 2px solid #d8bd8d;
+  background: linear-gradient(180deg, #fff8e7 0%, #fdf0d2 100%);
+}
+#admin-panel > button.admin-btn {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  border-radius: 12px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), inset 0 -3px 0 rgba(0,0,0,0.2), 0 3px 6px rgba(74,44,20,0.3);
+}
+#admin-panel > button.admin-gold { background: linear-gradient(180deg, #ffc93c, #f0a51e); border: 2px solid #b97d10; }
+#admin-panel > button.admin-blue { background: linear-gradient(180deg, #4aa3e8, #2470b8); border: 2px solid #1a558c; }
+#admin-panel > button.admin-danger { background: linear-gradient(180deg, #f0664f, #c22e1c); border: 2px solid #8f1d12; margin-top: 0; }
+#admin-panel > button.admin-btn:hover { filter: brightness(1.07); }
+#admin-panel > button.set-row { margin-bottom: 12px; }
+#admin-panel > button.set-row:hover { background: linear-gradient(180deg, #fff8e7 0%, #fdf0d2 100%); color: #4a2c14; }
+
+/* --- Tutorial: gambar contoh, teks, LEWATI/LANJUT --- */
+#tut-panel { width: min(94vw, 460px); }
+.tut-art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 10px 8px;
+  margin-bottom: 12px;
+  border: 3px solid #8a5a2e;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #cdeeb8 0%, #9ed67e 62%, #7fbd5c 100%);
+  overflow: hidden;
+}
+.tut-art img { height: 92px; width: auto; max-width: 32%; object-fit: contain; }
+.tut-text { text-align: center; font-size: 15px; color: #4a2c14; margin-bottom: 4px; }
+.tut-actions { margin-top: 14px; }
+.tut-actions .btn-big { padding: 13px 10px; }
+
+/* Layar sempit: kartu tetap 2/3 kolom, tidak melebar keluar */
+@media (max-width: 430px) {
+  .panel:not(#tas-panel) .panel-title { font-size: 17px; padding: 12px 26px 10px; }
+  .shop-card { grid-template-columns: 44px 1fr; padding: 10px; }
+  .shop-card .card-icon img, .shop-card .card-icon canvas { width: 42px; height: 42px; }
+  #build-items .build-item img, #build-items .build-item canvas { width: 42px; height: 42px; }
+  .slot-card { min-height: 96px; }
+  .map-tile { min-height: 88px; }
+  .map-tile span { font-size: 11px; }
+  .save-btns button { min-width: 72px; }
+}
+
+/* X menu ikut X panel lain: bulat merah, bukan kotak krem laci lama */
+#burger-menu button.btn-x {
+  width: 42px; height: 42px; min-width: 42px; min-height: 42px;
+  margin: 0; padding: 0;
+  background: radial-gradient(circle at 35% 30%, #ff8a70 0%, #e23b2a 55%, #b91f12 100%);
+  border: 3px solid #8f1d12;
+  border-radius: 50%;
+}
+
+/* =============================================
+   PANEL KHUSUS IKUT GAMBAR GEMINI (v140)
+   Wagon Shop, Exchange, Pedagang Emas, Posko
+   Hutan, Desert Village, Kapal Toko.
+   Panel Tas tidak diubah.
+   ============================================= */
+
+/* Gambar khas di atas kartu barang panel khusus */
+.shop-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 104px;
+  margin: 0 0 10px;
+}
+.shop-hero img {
+  object-fit: contain;
+  filter: drop-shadow(0 4px 5px rgba(74, 44, 20, 0.35));
+}
+.shop-hero .hero-main { height: 104px; width: auto; max-width: 62%; }
+.shop-hero .hero-side { height: 56px; width: auto; margin-left: -16px; }
+.shop-hero .hero-tree { height: 82px; width: auto; margin: 0 -22px; z-index: 1; }
+.shop-hero--gold .hero-main { height: 92px; }
+.shop-hero--gold .hero-side { height: 58px; margin-left: -12px; }
+.shop-hero--posko .hero-main { height: 100px; }
+.shop-hero--desert .hero-main, .shop-hero--pirate .hero-main { height: 110px; }
+
+/* Desert Village + Kapal Toko: hanya tombol JUAL merah besar,
+   di tengah seperti gambar, tanpa tombol BELI. */
+.shop-bottom--single { justify-content: center; }
+.shop-bottom--single .btn-big { flex: 0 1 240px; }
+
+/* --- Wagon Shop --- */
+#plot-panel { width: min(94vw, 480px); }
+.wagon-hero {
+  display: block;
+  height: 132px;
+  width: auto;
+  max-width: 72%;
+  object-fit: contain;
+  margin: 0 auto 14px;
+  filter: drop-shadow(0 5px 6px rgba(74, 44, 20, 0.35));
+}
+.wagon-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(180deg, #fff8e7 0%, #fdf0d2 100%);
+  border: 2px solid #d8bd8d;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 3px 6px rgba(122,90,56,0.2);
+}
+.wagon-thumb { height: 58px; width: auto; max-width: 84px; object-fit: contain; flex: none; }
+.wagon-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.wagon-name { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; color: #4a2c14; line-height: 1.3; }
+.wagon-info .wagon-name { flex: none; }
+.wagon-price {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #3f7d28;
+}
+.wagon-sub { font-size: 12px; font-weight: 700; color: #a4835c; }
+.panel button.wagon-buy {
+  flex: none;
+  min-width: 104px;
+  padding: 12px 16px;
+  font-size: 15px;
+}
+.wagon-desc {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #5d3d1e;
+  margin: 2px 6px 12px;
+}
+.wagon-card--row .wagon-name { font-size: 14px; }
+
+@media (max-width: 430px) {
+  .shop-hero { min-height: 88px; }
+  .shop-hero .hero-main { height: 88px; }
+  .shop-hero--desert .hero-main, .shop-hero--pirate .hero-main { height: 94px; }
+  .shop-hero .hero-tree { height: 70px; margin: 0 -18px; }
+  .wagon-hero { height: 112px; }
+  .wagon-thumb { height: 48px; max-width: 68px; }
+  .panel button.wagon-buy { min-width: 88px; padding: 11px 10px; font-size: 13px; }
+}

@@ -5,13 +5,15 @@ Object.assign(UI, {
   openBook() {
     const body = $('book-body');
     body.innerHTML = '';
-    body.appendChild(el('div', 'Riwayat versi Factory Isle.', 'mp-desc'));
+    const paper = el('div', null, 'paper book-paper');
+    paper.appendChild(el('div', 'Riwayat versi Factory Isle.', 'mp-desc'));
     for (const [v, text] of CHANGELOG) {
-      const row = el('div', null, 'shop-row');
-      row.appendChild(el('span', v, 'shop-item'));
-      row.appendChild(el('span', text, 'shop-item'));
-      body.appendChild(row);
+      const entry = el('div', null, 'book-entry');
+      entry.appendChild(el('div', v, 'book-ver'));
+      entry.appendChild(el('p', text, 'book-text'));
+      paper.appendChild(entry);
     }
+    body.appendChild(paper);
     this.openPanel('book-panel');
   },
 });

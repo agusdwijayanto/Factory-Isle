@@ -24,7 +24,7 @@ const SFXImpl = {
     if (!c) return;
     const o = c.createOscillator(), g = c.createGain();
     o.type = type; o.frequency.value = freq;
-    g.gain.setValueAtTime(0.12, c.currentTime + delay);
+    g.gain.setValueAtTime(0.12 * (S.settings.volume === undefined ? 1 : S.settings.volume), c.currentTime + delay);
     g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + dur);
     o.connect(g).connect(c.destination);
     o.start(c.currentTime + delay); o.stop(c.currentTime + delay + dur);
@@ -96,9 +96,14 @@ const UI = {
     if (moneyEl) { if (adminOn()) moneyEl.innerHTML = iconSvg('infinity', 30); else moneyEl.textContent = '$' + fmt(S.money); }
     
     const at = $('admin-toggle');
-    if (at) { 
-      at.textContent = adminOn() ? 'Mode Admin: ON' : 'Mode Admin: OFF'; 
-      at.classList.toggle('on', adminOn()); 
+    if (at) {
+      at.classList.toggle('on', adminOn());
+      const sw = at.querySelector('.switch');
+      if (sw) {
+        sw.classList.toggle('on', adminOn());
+        const txt = sw.querySelector('.switch-txt');
+        if (txt) txt.textContent = adminOn() ? 'ON' : 'OFF';
+      }
     }
     
     const mapNameEl = $('mapname');
@@ -111,8 +116,9 @@ const UI = {
       for (const [id, icon] of DOCK) {
         const b = el('button', '');
         b.appendChild(iconNode(id === 'punch' ? 'hand' : id, 42));
-        if (id !== 'punch' && !adminOn() && (S.tools[id] || 0) <= 0) b.classList.add('dim');
-        else b.classList.add('on');
+        // Outline kuning hanya alat terpilih (tangan/kunci inggris).
+        if (id === 'punch' || id === 'wrench') b.classList.add('on');
+        else if (!adminOn() && (S.tools[id] || 0) <= 0) b.classList.add('dim');
         b.title = id === 'punch' ? 'Tangan' : TOOLS[id].name;
         if (id === 'punch' || id === 'wrench') b.addEventListener('click', () => { S.dock = S.dock === 'wrench' ? 'punch' : 'wrench'; saveSoon(); this.refreshHUD(); });
         dockEl.appendChild(b);
@@ -123,7 +129,6 @@ const UI = {
       carryEl.innerHTML = '';
       const held = Object.entries(S.inv)[0];
       const b = el('button', ''); if (!held) b.appendChild(iconNode('empty', 32));
-      if (held) b.classList.add('on');
       if (held) { const ic = iconEl(held[0], 36); if (ic) b.appendChild(ic); b.title = ITEMS[held[0]].name; }
       carryEl.appendChild(b);
     }
@@ -154,7 +159,13 @@ if (btnBuild) btnBuild.classList.toggle('hidden', S.map !== 'plot');
       S.selected = null; 
     }
     const target = $(id);
-    if (target) target.classList.remove('hidden');
+    if (target) {
+      target.classList.remove('hidden');
+      // Panel selalu dibuka dari atas: isi tidak mulai
+      // dalam keadaan tergeser/kepotong di bawah judul.
+      target.scrollTop = 0;
+      target.querySelectorAll('[id$="-body"], #build-items').forEach((b) => { b.scrollTop = 0; });
+    }
   },
 
   closePanel(id) { 

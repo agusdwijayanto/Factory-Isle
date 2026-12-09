@@ -12,7 +12,7 @@ function worldImg(name) {
   if (!WORLD_SPRITES[name]) return null;
   if (!_worldImgs[name]) {
     const im = new Image();
-    im.src = 'assets/world-sprites/' + name + '.png?v=116';
+    im.src = 'assets/world-sprites/' + name + '.png?v=120';
     _worldImgs[name] = im;
   }
   const im = _worldImgs[name];

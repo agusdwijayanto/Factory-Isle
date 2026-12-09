@@ -31,9 +31,9 @@ function frame(now) {
     const parts = [];
     if (S.buffSpeed > 0) parts.push('<div class="buff-icon"><b>' + Math.ceil(S.buffSpeed) + '</b><span>' + iconSvg('buffSpeed', 42) + '</span></div>');
     if (S.buffWork > 0) parts.push('<div class="buff-icon"><b>' + Math.ceil(S.buffWork) + '</b><span>' + iconSvg('buffWork', 42) + '</span></div>');
-    if (S.vip || adminOn()) parts.push('<div class="buff-icon"><span>' + iconSvg('vip', 42) + '</span></div>');
+    if (S.vip || adminOn()) parts.push('<div class="buff-icon gp-icon"><span>' + iconSvg('vip', 42) + '</span></div>');
     const GP_ICON = { gpMoney: iconSvg('gpMoney', 42), gpSpeed: iconSvg('gpSpeed', 42), gpWork: iconSvg('gpWork', 42), gpMachine: iconSvg('gpMachine', 42), gpWagon: iconSvg('gpWagon', 42) };
-    for (const gp of GAMEPASSES) if (gpOn(gp.id)) parts.push('<div class="buff-icon"><span>' + GP_ICON[gp.id] + '</span></div>');
+    for (const gp of GAMEPASSES) if (gpOn(gp.id)) parts.push('<div class="buff-icon gp-icon"><span>' + GP_ICON[gp.id] + '</span></div>');
     const html = parts.join('');
     if (buffEl.innerHTML !== html) buffEl.innerHTML = html;
     buffEl.style.display = parts.length ? 'flex' : 'none';
@@ -48,8 +48,7 @@ Atlas.init().then(() => {
   onResize();
   UI.refreshHUD();
   UI.setHint(HINT_HOME);
-  $('btn-sound').textContent = 'Suara: ' + (S.settings.sound ? 'Hidup' : 'Mati');
-  $('btn-ruler').textContent = 'Koordinat: ' + (S.settings.ruler !== false ? 'Hidup' : 'Mati');
+  if (UI.syncSettings) UI.syncSettings();
   requestAnimationFrame(frame);
   window.__ready = true;
 });

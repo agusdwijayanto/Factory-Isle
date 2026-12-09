@@ -129,46 +129,13 @@ function render() {
           if (sprite === 'plotpad') {
             Atlas.drawTile(ctx, 'plotpad', x, y, z);
           } else if (sprite === 'train' || sprite === 'trainCar') {
-            // Gerbong dan lokomotif digambar di petak relnya masing-masing,
-            // digeser mendekat ke pasangannya sampai nempel. Jadi gambar
-            // mengikuti arah rel, tidak keluar ke rumput.
-            const partner = sprite === 'train' ? 'trainCar' : 'train';
-            let dx = 0, dy = 0, pox = 0, poy = 0;
-            for (const [ox, oy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
-              const tt = S.grid[gy + oy] && S.grid[gy + oy][gx + ox];
-              if (tt && tt.obj === partner) { dx = (ox - oy) * 32; dy = (ox + oy) * 16; pox = ox; poy = oy; break; }
-            }
-            // Lokomotif dan gerbong digambar jadi satu rangkaian dari
-            // petak lokomotif, miring ikut sumbu rel. Petak gerbong
-            // tidak menggambar apa-apa.
-            if (sprite === 'train') {
-              const ti = worldImg('train'), ci = worldImg('trainCar');
-              if (ti && ci) {
-                // Rangkaian Gemini: gerbong ke arah petak pasangannya,
-                // lokomotif di petak ini, dicerminkan kalau gerbong di barat.
-                const w = 108 * z, flip = dx < 0 ? -1 : 1;
-                ctx.save();
-                ctx.translate(x + 224 * z + dx * 2.5 * z, y - 92 * z + dy * 2.5 * z);
-                ctx.scale(flip, 1);
-                ctx.drawImage(ci, -w / 2, -w, w, w);
-                ctx.restore();
-                ctx.save();
-                ctx.translate(x + 224 * z, y - 92 * z);
-                ctx.scale(flip, 1);
-                ctx.drawImage(ti, -w / 2, -w, w, w);
-                ctx.restore();
-              } else {
-                ctx.save();
-                ctx.translate(x, y + 6 * z);
-                ctx.transform(1, poy !== 0 ? -0.5 : 0.5, 0, 1, 0, 0);
-                if (dx > 0) ctx.scale(-1, 1);
-                P_trainSet(ctx, 0, 0, z * 0.68);
-                ctx.restore();
-              }
+            // Lokomotif sendiri, gerbong sendiri, masing-masing di petak relnya.
+            const img = worldImg(sprite);
+            if (img) {
+              const w = 88 * z, h = 108 * z;
+              stationDraws.push({ fn: () => { ctx.save(); ctx.translate(x + (sprite === 'train' ? 20 : 22) * z, y + (sprite === 'train' ? 12 : 26) * z); ctx.drawImage(img, -w / 2, -h, w, h); ctx.restore(); }, depth: 900 });
             }
           } else {
-            // Stasiun menghadap rel: Kota peron ke barat laut, Gletser
-            // peron ke timur laut, Pelabuhan gambar asli menghadap selatan.
             const st = sprite === 'station'
               ? (S.map === 'ice' ? 'stationNE' : 'stationSE')
               : sprite;
@@ -176,14 +143,14 @@ function render() {
             // bukan menimpa rel: Kota ke timur, Gletser ke selatan,
             // Pelabuhan ke utara.
             const co = sprite === 'conductor'
-              ? (S.map === 'town' ? [52, -94] : S.map === 'ice' ? [30, -24] : [-30, -30])
+              ? (S.map === 'town' ? [0, 0] : S.map === 'ice' ? [30, -24] : [-30, -30])
               : [0, 0];
             const so = sprite === 'station'
               ? (S.map === 'town' ? [54, -53] : S.map === 'ice' ? [-54, -21] : [6, -3])
               : [0, 0];
             // Stasiun digambar belakangan supaya alasnya di atas grass,
             // tidak ketimpa petak rumput tetangga yang digambar sesudahnya.
-            if (sprite === 'mayor') { /* Mayor cuma NPC, tanpa bangunan */ }
+            if (sprite === 'mayor') { /* gerbong sudah digambar satu rangkaian */ }
             else if (sprite === 'station' || sprite === 'conductor') stationDraws.push({ st, x: x + (so[0] + co[0]) * z, y: y + 6 * z + (so[1] + co[1]) * z, z: z * gs, depth: sprite === 'conductor' ? 1000 : s });
             else if (st === 'shop_textile') { ctx.save(); ctx.translate(x, 0); ctx.scale(-1, 1); Atlas.draw(ctx, st, -x, y + 6 * z, z * gs); ctx.restore(); }
             else Atlas.draw(ctx, st, x + (so[0] + co[0]) * z, y + 6 * z + (so[1] + co[1]) * z, z * gs);
@@ -276,11 +243,11 @@ function render() {
       ctx.restore();
     }
     for (let i = stationDraws.length - 1; i >= 0; i--) {
-      if (s >= stationDraws[i].depth) { const d = stationDraws.splice(i, 1)[0]; Atlas.draw(ctx, d.st, d.x, d.y, d.z); }
+      if (s >= stationDraws[i].depth) { const d = stationDraws.splice(i, 1)[0]; if (d.fn) d.fn(); else Atlas.draw(ctx, d.st, d.x, d.y, d.z); }
     }
     if (!playerDrawn && s >= playerS) { paintPlayer(); playerDrawn = true; }
   }
-  for (const d of stationDraws) Atlas.draw(ctx, d.st, d.x, d.y, d.z);
+  for (const d of stationDraws) { if (d.fn) d.fn(); else Atlas.draw(ctx, d.st, d.x, d.y, d.z); }
   if (!playerDrawn) paintPlayer();
 
   ctx.globalCompositeOperation = 'lighter';

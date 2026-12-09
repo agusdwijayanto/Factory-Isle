@@ -65,12 +65,11 @@ function paintPlayer() {
   const tool = TOOLS[p.tool].sprite;
   const sw = p.swing > 0 ? Math.sin(p.swing * 9) * 0.7 : 0;
   ctx.save();
-  ctx.translate(x + 9 * z, gy - 30 * z);
+  ctx.translate(x + 7 * z, gy - 20 * z);
   ctx.rotate(-0.5 + sw);
-  Atlas.draw(ctx, tool, 0, 10 * z, z * 0.8);
+  Atlas.draw(ctx, tool, 0, 6 * z, z * 0.4);
   ctx.restore();
-  // Bawaan dipanggul di bahu kiri.
-  if (carriedTotal() > 0) Atlas.draw(ctx, 'crate', x - 2 * z, gy - 24 * z, z * 0.5);
+  // Barang bawaan tampil di dock saja, tidak dipanggul sebagai peti.
 }
 
 function paintMiniBar(x, y, z, frac) {
@@ -95,6 +94,18 @@ function paintRuler() {
     const { x, y } = tileCenter(-0.3, gy, S.cam); // geser ke luar sel, bebas pagar/lampu
     if (x < -20 || x > VW + 20 || y < -20 || y > VH + 20) continue;
     const s = String(GRID_H - gy);
+    ctx.strokeText(s, x, y); ctx.fillText(s, x, y);
+  }
+  for (let gy = 0; gy < GRID_H; gy++) { // x juga di kanan
+    const { x, y } = tileCenter(GRID_W - 1 + 0.3, gy, S.cam);
+    if (x < -20 || x > VW + 20 || y < -20 || y > VH + 20) continue;
+    const s = String(GRID_H - gy);
+    ctx.strokeText(s, x, y); ctx.fillText(s, x, y);
+  }
+  for (let gx = 0; gx < GRID_W; gx++) { // z juga di atas
+    const { x, y } = tileCenter(gx, -0.3, S.cam);
+    if (x < -20 || x > VW + 20 || y < -20 || y > VH + 20) continue;
+    const s = String(gx + 1);
     ctx.strokeText(s, x, y); ctx.fillText(s, x, y);
   }
   for (let gx = 1; gx < GRID_W; gx++) { // z mulai dari 2: angka 1 di pojok sudah diwakili label x

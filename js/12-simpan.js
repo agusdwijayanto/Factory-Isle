@@ -126,9 +126,12 @@ function loadGame() {
     || S.maps.town.grid[7][1].obj !== 'lantern'
     // v51: Mayor di (7,13) — simpan v50 punya petak putih di situ, jadi ke sini ikut bangun ulang.
     || S.maps.town.grid[13][7].obj !== 'mayor'
-    || S.maps.town.grid[11][19].obj !== 'conductor'
+    || S.maps.town.grid[8][17].obj !== 'conductor'
+    || !S.maps.town.grid[5][15].blocked || !S.maps.town.grid[6][11].blocked
+    || S.maps.town.grid[10][15].obj !== 'mailbox'
+    || !S.maps.town.grid[1][11].blocked || S.maps.town.grid[1][12].t === 'clay'
     || S.maps.town.grid[4][5].obj !== 'wagonShop'
-    || S.maps.town.grid[12][18].obj !== 'train' // v54: wagonShop 2×2 pindah ke (5,4)
+    || S.maps.town.grid[6][18].obj !== 'train' || !S.maps.town.grid[3][18].blocked || !S.maps.town.grid[18][11].blocked || !S.maps.town.grid[13][13].blocked // x7 z14 koreksi Agus; v54: wagonShop 2×2 pindah ke (5,4)
     // v56: sungai keluar dari kota (jembatan utara, sungai kolom 18, dan
     // papan COMING SOON dihapus) — simpan lama yang masih punya dibangun ulang.
     || S.maps.town.grid[0][8].t === 'bridge'
@@ -313,7 +316,7 @@ function loadGame() {
   // dianggap sudah mulai (ajakan tidak nongol lagi).
   S.tutStarted = !!data.tutStarted || S.tut > 0;
   S.stats = data.stats || { harvested: {}, crafted: {}, sold: {} };
-  S.settings = Object.assign({ sound: true, ruler: true }, data.settings || {}); // simpan lama tanpa kunci ruler = ON
+  S.settings = Object.assign({ sound: true, ruler: true, volume: 1 }, data.settings || {}); // simpan lama tanpa kunci ruler = ON
   return true;
 }
 
