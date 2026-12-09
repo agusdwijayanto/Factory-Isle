@@ -56,7 +56,7 @@ Object.assign(UI, {
     if (typeof BUILD_ICONS !== 'undefined' && BUILD_ICONS[item.id]) {
       const s = document.createElement('span');
       s.className = 'svg-icon';
-      s.innerHTML = `<img src="assets/build-icons/${item.id}.png?v=115" width="44" height="44" alt="" draggable="false">`;
+      s.innerHTML = `<img src="assets/build-icons/${item.id}.png?v=116" width="44" height="44" alt="" draggable="false">`;
       return s;
     }
     try {

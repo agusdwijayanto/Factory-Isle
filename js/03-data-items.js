@@ -157,15 +157,15 @@ const SHOPS = {
 // toko lain, tidak di kolom rel (9), kolom jalan (8), baris jalan (2)/(6),
 // kolom sungai (18), atau petak jangkar simpan.
 const SHOP_SPOTS = [
-  { map: 'town', gx: 7, gy: 11, id: 'saloon' },  // v84: SALOON khusus makan (x9,z8), utara Mayor
+  { map: 'town', gx: 13, gy: 8, id: 'saloon' },  // v84: SALOON khusus makan (x9,z8), utara Mayor
   { map: 'meadow_e', gx: 3, gy: 6, id: 'exchange' }, // v84: pedagang keliling Lembah Hijau (14,4)
   { map: 'meadow_s', gx: 6, gy: 3, id: 'posko' }, // v86: posko hutan Padang Ilalang (17,7)
   { map: 'forest', gx: 6, gy: 6, id: 'gold' }, // v86: pedagang emas Belantara Sunyi (14,7)
-  { map: 'town', gx: 16, gy: 4, id: 'toolshop' }, // v59: (14,4)->(16,4), jalan z=15
-  { map: 'town', gx: 3, gy: 8, id: 'blacksmith' },
-  { map: 'town', gx: 16, gy: 12, id: 'textile' },
+  { map: 'town', gx: 13, gy: 18, id: 'toolshop' }, // v59: (14,4)->(16,4), jalan z=15
+  { map: 'town', gx: 13, gy: 15, id: 'blacksmith' },
+  { map: 'town', gx: 3, gy: 8, id: 'textile' },
   { map: 'town', gx: 4, gy: 15, id: 'carpenter' },
-  { map: 'town', gx: 12, gy: 16, id: 'supply' },
+  { map: 'town', gx: 13, gy: 3, id: 'supply' },
   { map: 'harbor', gx: 9, gy: 18, id: 'pirate' }, // v52: kapal bajak laut di air dekat dermaga
 ];
 

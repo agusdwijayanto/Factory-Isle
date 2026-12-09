@@ -59,7 +59,7 @@ function iconEl(itemId, size = 34) {
   if (typeof ITEM_ICONS !== 'undefined' && ITEM_ICONS[itemId]) {
     const s = document.createElement('span');
     s.className = 'svg-icon';
-    s.innerHTML = `<img src="assets/item-icons/${itemId}.png?v=115" width="${size}" height="${size}" alt="" draggable="false">`;
+    s.innerHTML = `<img src="assets/item-icons/${itemId}.png?v=116" width="${size}" height="${size}" alt="" draggable="false">`;
     return s;
   }
   try {

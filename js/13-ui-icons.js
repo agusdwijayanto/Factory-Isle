@@ -13,7 +13,7 @@ const ITEM_ICONS = { Barrel: 1, Bed: 1, Bench: 1, Brick: 1, BronzeCannon: 1, Bro
 const BUILD_ICONS = { advSaw: 1, autoSeller: 1, barrel: 1, blacksmith: 1, box: 1, carpenter: 1, container: 1, crafter: 1, crane: 1, drill: 1, elecSaw: 1, flowers: 1, harvester: 1, lantern: 1, mixer: 1, oven: 1, rack: 1, rackAdv: 1, sawhorse: 1, smelter: 1, splitter: 1, statueLiberty: 1, statueLion: 1, statueLumber: 1, statueMiner: 1, statueSmith: 1, textiles: 1, treeGen: 1, wallIron: 1, wallWood: 1 };
 function iconSvg(name, size = 28) {
   if (!ALL_ICONS[name]) return '';
-  return `<img src="assets/ui-icons/${name}.png?v=115" width="${size}" height="${size}" alt="" draggable="false">`;
+  return `<img src="assets/ui-icons/${name}.png?v=116" width="${size}" height="${size}" alt="" draggable="false">`;
 }
 function iconNode(name, size = 28) {
   const s = document.createElement('span');

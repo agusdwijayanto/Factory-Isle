@@ -2,6 +2,23 @@
 // bilang source=procedural, atlas dibuat saat boot dari pelukis prosedural
 // (didaftarkan 05-render.js) mengikuti sel manifest. Nanti atlas.png Gemini
 // dengan tata letak sel yang sama tinggal menggantikan canvas ini.
+// Sprite dunia Gemini pilihan Agus di assets/world-sprites/, menggantikan
+// pelukis prosedural untuk nama yang ada di sini. Jangkar tengah bawah,
+// lebar mengikuti lebar sel manifest (bangunan kota 2 petak).
+const WORLD_SPRITES = { advSaw: 1, autoSeller: 1, barrel: 1, bench: 1, blacksmith: 1, box: 1, bridge: 1, campTipi: 1, campfire: 1, carpenter: 1, clay: 1, conductor: 1, container: 1, cotton: 1, crafter: 1, crane: 1, crate: 1, dock: 1, drill: 1, dyeplant: 1, elecSaw: 1, flowers: 1, gate: 1, grass0: 1, grass1: 1, grass2: 1, grass3: 1, harvester: 1, ice: 1, lamppost: 1, lantern: 1, mailbox: 1, mayor: 1, mayorNpc: 1, mixer: 1, mountain: 1, oreCopper: 1, oreGen: 1, oreIron: 1, oreTin: 1, oven: 1, palm: 1, planter: 1, platform: 1, player0: 1, player1: 1, player2: 1, playerFront: 1, plotpad: 1, plotsign: 1, rack: 1, rackAdv: 1, railBend: 1, railBendW: 1, railStop: 1, railX: 1, railY: 1, road: 1, sand: 1, sapling: 1, sawhorse: 1, ship: 1, shop: 1, shop_blacksmith: 1, shop_carpenter: 1, shop_desert: 1, shop_harbor: 1, shop_saloon: 1, shop_supply: 1, shop_textile: 1, shop_toolshop: 1, sign: 1, signClosed: 1, smelter: 1, snow: 1, splitter: 1, stationNE: 1, stationNW: 1, stationSE: 1, statueLiberty: 1, statueLion: 1, statueLumber: 1, statueMiner: 1, statueSmith: 1, stone: 1, stump: 1, textiles: 1, train: 1, trainCar: 1, tree: 1, treeGen: 1, treeOak: 1, treePine: 1, wagon: 1, wagonShop: 1, wallIron: 1, wallWood: 1, water: 1 };
+const WORLD_SCALE = { mayor: 1.4, shop: 0.9, shop_carpenter: 1.2, shop_blacksmith: 1.2, shop_toolshop: 1.2, shop_textile: 1.2, shop_saloon: 1.5, shop_supply: 1.2, shop_desert: 0.9, shop_harbor: 0.9, wagonShop: 1.2, stationSE: 2.8, stationNW: 2.0, stationNE: 2.0, gate: 1.25, lantern: 0.5, lamppost: 0.5, flowers: 0.5, bench: 0.5, mailbox: 0.5, planter: 0.5, campTipi: 1.15, tree: 1.3, treeOak: 1.3, treePine: 1.3, palm: 1.3, mountain: 1.35, ship: 1.2, wagon: 1.5, conductor: 0.5, playerFront: 0.5, mayorNpc: 0.5, train: 1.9, trainCar: 1.9 };
+const _worldImgs = {};
+function worldImg(name) {
+  if (!WORLD_SPRITES[name]) return null;
+  if (!_worldImgs[name]) {
+    const im = new Image();
+    im.src = 'assets/world-sprites/' + name + '.png?v=116';
+    _worldImgs[name] = im;
+  }
+  const im = _worldImgs[name];
+  return im.complete && im.naturalWidth ? im : null;
+}
+
 const Atlas = {
   manifest: null,
   canvas: null,
@@ -66,6 +83,27 @@ const Atlas = {
   // Gambar sprite dengan alas sel di titik tanah (x, y) layar; luapan di
   // bawah alas ikut tergambar, seperti sudut depan kotak isometrik.
   draw(ctx, name, x, y, scale, frame = 0, dir = 0, alpha = 1) {
+    if (name === 'player') {
+      const pi = worldImg('player' + dir) || worldImg('player2');
+      if (pi) {
+        const w = this.manifest.cell * scale * 0.5;
+        ctx.save();
+        ctx.translate(x, y);
+        if (dir === 3) ctx.scale(-1, 1);
+        ctx.drawImage(pi, -w / 2, -w, w, w);
+        ctx.restore();
+        return;
+      }
+    }
+    const wi = worldImg(name);
+    if (wi) {
+      const s = this.manifest.sprites[name];
+      const w = (s ? s.w : 1) * this.manifest.cell * scale * (WORLD_SCALE[name] || 1);
+      if (alpha !== 1) ctx.globalAlpha = alpha;
+      ctx.drawImage(wi, x - w / 2, y - w, w, w);
+      if (alpha !== 1) ctx.globalAlpha = 1;
+      return;
+    }
     const r = this.rect(name, frame, dir);
     if (!r) return;
     const w = r.sw * scale, h = r.sh * scale;
@@ -76,6 +114,77 @@ const Atlas = {
 
   // Gambar ubin tanah: sel berisi belah ketupat, jangkar di tengah petak.
   drawTile(ctx, name, x, y, scale, alpha = 1) {
+    if (name.startsWith('rail')) {
+      // Rel digambar prosedural menyambung antar petak: alas kerikil,
+      // bantalan kayu, dua garis baja dari tepi ke tepi petak.
+      const z = scale, hw = 32 * z, hh = 16 * z;
+      if (alpha !== 1) ctx.globalAlpha = alpha;
+      ctx.fillStyle = '#8d9094';
+      const bw = hw * 1.22, bh = hh * 1.22;
+      ctx.beginPath();
+      ctx.moveTo(x, y - bh); ctx.lineTo(x + bw, y); ctx.lineTo(x, y + bh); ctx.lineTo(x - bw, y);
+      ctx.closePath(); ctx.fill();
+      // Bintik batu kerikil abu-abu di alas rel.
+      ctx.fillStyle = '#6f7276';
+      for (let i = 0; i < 26; i++) {
+        const rx = x + ((i * 37) % 53 - 26) * z, ry = y + ((i * 23) % 25 - 12) * z;
+        ctx.beginPath(); ctx.arc(rx, ry, 1.6 * z, 0, 6.29); ctx.fill();
+      }
+      ctx.fillStyle = '#a8abb0';
+      for (let i = 0; i < 18; i++) {
+        const rx = x + ((i * 41) % 49 - 24) * z, ry = y + ((i * 19) % 21 - 10) * z;
+        ctx.beginPath(); ctx.arc(rx, ry, 1.3 * z, 0, 6.29); ctx.fill();
+      }
+      const P = { NE: [x + hw / 2, y - hh / 2], SE: [x + hw / 2, y + hh / 2], SW: [x - hw / 2, y + hh / 2], NW: [x - hw / 2, y - hh / 2] };
+      const legs = { railX: ['NW', 'SE'], railY: ['SW', 'NE'], railStop: ['SW', 'NE'], railBend: ['SE', 'NE'], railBendW: ['NW', 'SW'] }[name];
+      if (legs) {
+        // Ujung rel diperpanjang melewati tepi petak, karena petak tanah
+        // tetangga yang digambar sesudahnya menimpa ujung rel persis di tepi.
+        const ext = (q) => [x + (q[0] - x) * 1.9, y + (q[1] - y) * 1.9];
+        const [a, b] = [ext(P[legs[0]]), ext(P[legs[1]])];
+        const bend = name.includes('Bend');
+        const pt = (t) => bend
+          ? [(1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * x + t * t * b[0],
+             (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * y + t * t * b[1]]
+          : [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+        ctx.strokeStyle = '#6e4f2e'; ctx.lineWidth = 4.6 * z; ctx.lineCap = 'round';
+        for (const t of [0.3, 0.4, 0.5, 0.6, 0.7]) {
+          const [cx, cy] = pt(t), [nx, ny] = pt(Math.min(1, t + 0.05));
+          const dx = nx - cx, dy = ny - cy, len = Math.hypot(dx, dy) || 1;
+          // Bantalan miring ikut sumbu isometrik satunya, bukan tegak lurus rel.
+          const px = dx / len * 8 * z, py = -dy / len * 8 * z;
+          ctx.beginPath(); ctx.moveTo(cx - px, cy - py); ctx.lineTo(cx + px, cy + py); ctx.stroke();
+        }
+        for (const off of [-5 * z, 5 * z]) {
+          const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+          const px = -dy / len * off, py = dx / len * off;
+          ctx.strokeStyle = '#4a4238'; ctx.lineWidth = 2.4 * z;
+          ctx.beginPath(); ctx.moveTo(a[0] + px, a[1] + py);
+          if (bend) ctx.quadraticCurveTo(x + px, y + py, b[0] + px, b[1] + py);
+          else ctx.lineTo(b[0] + px, b[1] + py);
+          ctx.stroke();
+          ctx.strokeStyle = '#d7dde2'; ctx.lineWidth = 1.1 * z;
+          ctx.beginPath(); ctx.moveTo(a[0] + px, a[1] + py - z);
+          if (bend) ctx.quadraticCurveTo(x + px, y + py - z, b[0] + px, b[1] + py - z);
+          else ctx.lineTo(b[0] + px, b[1] + py - z);
+          ctx.stroke();
+        }
+        if (name === 'railStop') {
+          ctx.strokeStyle = '#c0392b'; ctx.lineWidth = 4 * z;
+          ctx.beginPath(); ctx.moveTo(P.NE[0] - 4 * z, P.NE[1] - 8 * z); ctx.lineTo(P.NE[0] + 8 * z, P.NE[1] + 2 * z); ctx.stroke();
+        }
+      }
+      if (alpha !== 1) ctx.globalAlpha = 1;
+      return;
+    }
+    const wi = worldImg(name);
+    if (wi && wi.naturalWidth !== wi.naturalHeight) {
+      const w = this.manifest.cell * scale * 1.02;
+      if (alpha !== 1) ctx.globalAlpha = alpha;
+      ctx.drawImage(wi, x - w / 2, y - w / 4, w, w / 2);
+      if (alpha !== 1) ctx.globalAlpha = 1;
+      return;
+    }
     const r = this.rect(name);
     if (!r) return;
     const w = r.sw * scale, h = r.sh * scale;
