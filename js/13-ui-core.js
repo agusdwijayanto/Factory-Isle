@@ -100,10 +100,14 @@ const UI = {
     
     const dockEl = $('dock');
     if (dockEl) {
-      const DOCK = [[S.dock === 'wrench' ? 'wrench' : 'punch', S.dock === 'wrench' ? '\u{1F527}' : '\u{1F44A}'],['axe','\u{1FA93}'],['pickaxe','\u{26CF}\u{FE0F}'],['shovel','\u{1F9F9}']];
+      const DOCK = [[S.dock === 'wrench' ? 'wrench' : 'punch', ''],['axe',''],['pickaxe',''],['shovel','']];
       dockEl.innerHTML = '';
       for (const [id, icon] of DOCK) {
-        const b = el('button', icon);
+        const b = el('button', '');
+        if (id === 'axe' || id === 'pickaxe' || id === 'shovel') { try { const c = Atlas.iconCanvas(id, 34); if (c) b.appendChild(c); } catch (_) {} }
+        else b.innerHTML = id === 'wrench'
+          ? '<svg viewBox="0 0 24 24" width="30" height="30"><path fill="#5b6670" d="M21 6.5a5 5 0 0 1-6.6 4.7L7 18.6a2.1 2.1 0 0 1-3-3l7.4-7.4A5 5 0 0 1 16 1.6l-2.8 2.8 2.3 2.3 2.8-2.8c1.6.7 2.7 1.4 2.7 2.6z"/></svg>'
+          : '<svg viewBox="0 0 24 24" width="30" height="30"><path fill="#e8b07d" d="M8 21v-7H5a1 1 0 0 1-1-1V8a1 1 0 0 1 2 0V5a1 1 0 0 1 2 0V4a1 1 0 0 1 2 0v1a1 1 0 0 1 2 0v1a1 1 0 0 1 2 0v3l2.6-2.6a1.4 1.4 0 0 1 2 2L15 12v9z"/></svg>';
         if (id !== 'punch' && !adminOn() && (S.tools[id] || 0) <= 0) b.classList.add('dim');
         else b.classList.add('on');
         b.title = id === 'punch' ? 'Tangan' : TOOLS[id].name;

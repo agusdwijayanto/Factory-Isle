@@ -15,7 +15,7 @@ Object.assign(UI, {
 
     if (!S.wagon) {
       const row = el('div', null, 'save-slot');
-      row.appendChild(el('span', '🛒 Wagon — $' + fmt(WAGON_BUY_COST) + ' (peti 5 barang)', 'slot-name'));
+      row.appendChild(el('span', ' Wagon — $' + fmt(WAGON_BUY_COST) + ' (peti 5 barang)', 'slot-name'));
       const b = el('button', 'Beli Wagon');
       b.className = 'btn-primary';
       b.disabled = !adminOn() && S.money < WAGON_BUY_COST;
@@ -31,7 +31,7 @@ Object.assign(UI, {
     } else {
       const w = S.wagon;
       body.appendChild(el('div',
-        '🛒 Wagon lv' + w.level + ' — peti ' + wagonItemsTotal() + '/' + wagonCap() +
+        ' Wagon lv' + w.level + ' — peti ' + wagonItemsTotal() + '/' + wagonCap() +
         ', kuda: ' + w.horses + (w.riding ? ' (ditunggangi)' : ''),
         'mp-desc'
       ));
@@ -39,7 +39,7 @@ Object.assign(UI, {
       // Naik tingkat
       const nextCap = w.level < WAGON_LEVELS.length ? WAGON_LEVELS[w.level] : null;
       const r1 = el('div', null, 'save-slot');
-      r1.appendChild(el('span', nextCap ? '⬆ Naik tingkat — peti ' + nextCap.cap + ' ($' + fmt(nextCap.cost) + ')' : '✅ Tingkat wagon maks.', 'slot-name'));
+      r1.appendChild(el('span', nextCap ? ' Naik tingkat — peti ' + nextCap.cap + ' ($' + fmt(nextCap.cost) + ')' : ' Tingkat wagon maks.', 'slot-name'));
       const bUp = el('button', 'Naik Tingkat');
       bUp.className = 'btn-primary';
       bUp.disabled = !nextCap || (!adminOn() && S.money < nextCap.cost);
@@ -55,7 +55,7 @@ Object.assign(UI, {
       const horseCost = w.horses < 2 ? WAGON_HORSE_COST[w.horses] : null;
       const r2 = el('div', null, 'save-slot');
       r2.appendChild(el('span',
-        horseCost ? (w.horses === 0 ? '🐴 Speed+ 1 kuda' : '🐴🐴 Speed++ 2 kuda') + ' ($' + fmt(horseCost) + ')' : '✅ Kuda maks (2).',
+        horseCost ? (w.horses === 0 ? ' Speed+ 1 kuda' : ' Speed++ 2 kuda') + ' ($' + fmt(horseCost) + ')' : ' Kuda maks (2).',
         'slot-name'
       ));
       const bHorse = el('button', 'Beli Kuda');
@@ -71,7 +71,7 @@ Object.assign(UI, {
 
       // Respawn
       const r3 = el('div', null, 'save-slot');
-      r3.appendChild(el('span', '🔄 Respawn wagon ($' + fmt(WAGON_RESPAWN_COST) + ')', 'slot-name'));
+      r3.appendChild(el('span', ' Respawn wagon ($' + fmt(WAGON_RESPAWN_COST) + ')', 'slot-name'));
       const bRe = el('button', 'Respawn');
       bRe.className = 'btn-secondary';
       bRe.disabled = !adminOn() && S.money < WAGON_RESPAWN_COST;
@@ -115,7 +115,7 @@ Object.assign(UI, {
       } else if (locked) {
         const lockEl = el('div', null, '');
         lockEl.appendChild(el('span', 'Slot ' + n, 'slot-name'));
-        lockEl.appendChild(el('span', '🔒 Terkunci — $' + fmt(SLOT_UNLOCK_COST[n]) + ' untuk buka', 'slot-time'));
+        lockEl.appendChild(el('span', ' Terkunci — $' + fmt(SLOT_UNLOCK_COST[n]) + ' untuk buka', 'slot-time'));
         card.appendChild(lockEl);
       } else {
         const header = el('div', null, 'slot-header');
@@ -129,15 +129,15 @@ Object.assign(UI, {
         card.appendChild(header);
 
         const infoRow = el('div', null, 'slot-info-row');
-        infoRow.appendChild(el('span', '💰 $' + fmt(info.money), 'slot-money'));
-        infoRow.appendChild(el('span', '🗺 ' + info.w + '×' + info.h, 'slot-money'));
-        infoRow.appendChild(el('span', '⬆ Ekspansi ' + info.expansion, 'slot-time'));
+        infoRow.appendChild(el('span', ' $' + fmt(info.money), 'slot-money'));
+        infoRow.appendChild(el('span', ' ' + info.w + '×' + info.h, 'slot-money'));
+        infoRow.appendChild(el('span', ' Ekspansi ' + info.expansion, 'slot-time'));
         card.appendChild(infoRow);
       }
 
       const btns = el('div', null, 'slot-actions');
 
-      const bLoad = el('button', locked ? '🔓 Buka ($' + fmt(SLOT_UNLOCK_COST[n]) + ')' : '▶ Muat');
+      const bLoad = el('button', locked ? ' Buka ($' + fmt(SLOT_UNLOCK_COST[n]) + ')' : '▶ Muat');
       bLoad.className = 'btn-primary';
       bLoad.disabled = isActive;
       bLoad.addEventListener('click', () => {
@@ -181,7 +181,7 @@ Object.assign(UI, {
         const rr = el('div', null, 'save-slot save-slot--reset');
         rr.appendChild(el('span', 'Reset slot ' + n + ' — pilih bagian:', 'slot-name'));
         const rb = el('div', null, 'slot-actions');
-        for (const [part, label] of [['items','🎒 Barang'], ['buildings','🏗 Bangunan'], ['upgrades','📐 Upgrade lahan']]) {
+        for (const [part, label] of [['items',' Barang'], ['buildings',' Bangunan'], ['upgrades',' Upgrade lahan']]) {
           const b = el('button', label);
           b.className = 'btn-danger';
           b.addEventListener('click', () => {

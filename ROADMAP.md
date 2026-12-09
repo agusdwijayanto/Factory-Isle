@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v109.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v110.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -693,3 +693,9 @@ Versi aset: ?v=108.
 - [x] Outline kuning dock, Admin mati balik normal sebelum nyala, tombol TAS hapus, tangan klik jadi kunci inggris.
 
 Versi aset: ?v=109.
+
+## Sudah live — v110 (9 Des 2026)
+
+- [x] Dock tengah bawah lebih bawah, semua emoji jadi ikon, menu burger ikon semua.
+
+Versi aset: ?v=110.
