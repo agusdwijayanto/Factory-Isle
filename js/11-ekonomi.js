@@ -28,6 +28,7 @@ function sellRefillSecs(id) {
   return Math.max(60, Math.min(600, Math.round(p / 60) * 60));
 }
 function sellTimerState(shopId, id) {
+  if (adminOn()) return null; // Admin tidak kena kuota
   S.sellTimer = S.sellTimer || {};
   const k = shopId + ':' + id;
   const st = S.sellTimer[k];

@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v103.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v104.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -657,3 +657,9 @@ Versi aset: ?v=102.
 - [x] VIP $50.000. Mode Admin tidak kena pajak sama sekali.
 
 Versi aset: ?v=103.
+
+## Sudah live — v104 (9 Des 2026)
+
+- [x] Mode Admin tidak kena kuota jual.
+
+Versi aset: ?v=104.
