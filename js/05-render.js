@@ -187,7 +187,13 @@ function render() {
       }
       const m = onPlot ? S.machines.get(key(gx, gy)) : null;
       if (m) {
-        Atlas.draw(ctx, m.id, x, y + 6 * z, z);
+        Atlas.draw(ctx, m.id, x, y + 6 * z, m.v2 ? z * 1.12 : z);
+        if (m.v2) {
+          ctx.fillStyle = '#d3a64b';
+          ctx.beginPath(); ctx.arc(x + 20 * z, y - 46 * z, 9 * z, 0, 6.29); ctx.fill();
+          ctx.fillStyle = '#2a1c08'; ctx.font = '800 ' + Math.round(9 * z) + 'px system-ui';
+          ctx.textAlign = 'center'; ctx.fillText('V2', x + 20 * z, y - 43 * z);
+        }
         paintDirArrow(x, y, z, m.dir);
         if (GLOWS[m.id]) { const [dx, dy, r, a] = GLOWS[m.id]; glows.push({ x: x + dx * z, y: y + dy * z, r: r * z, a }); }
         if (m.id === 'smelter') {

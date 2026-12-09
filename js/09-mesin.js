@@ -30,7 +30,7 @@ function updateMachines(dt) {
       else continue;
     }
     const r = getRecipe(m);
-    m.progress += dt / r.secs;
+    m.progress += dt * (m.v2 ? 2 : 1) / r.secs;
     if (m.progress >= 1) {
       m.progress = 0;
       finishCraft(m, gx, gy);

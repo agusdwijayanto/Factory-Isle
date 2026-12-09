@@ -31,6 +31,8 @@ function frame(now) {
     const parts = [];
     if (S.buffSpeed > 0) parts.push('<div class="buff-icon"><b>' + Math.ceil(S.buffSpeed) + '</b><span>\u{1F45F}</span></div>');
     if (S.buffWork > 0) parts.push('<div class="buff-icon"><b>' + Math.ceil(S.buffWork) + '</b><span>\u{1FA93}</span></div>');
+    if (S.vip || adminOn()) parts.push('<div class="buff-icon"><span>VIP</span></div>');
+    for (const gp of GAMEPASSES) if (gpOn(gp.id)) parts.push('<div class="buff-icon"><span>' + gp.name.split(' ')[0] + ' 2x</span></div>');
     const html = parts.join('');
     if (buffEl.innerHTML !== html) buffEl.innerHTML = html;
     buffEl.style.display = parts.length ? 'flex' : 'none';

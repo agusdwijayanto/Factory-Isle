@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v105.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v106.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -669,3 +669,9 @@ Versi aset: ?v=104.
 - [x] Gamepass di Mayor harga tidak wajar: VIP $500.000, Uang Jual 2x $250.000, Jalan Cepat $100.000, Kerja 2x $250.000, Mesin 2x $250.000, Wagon 2x $100.000. Admin OP semua nyala.
 
 Versi aset: ?v=105.
+
+## Sudah live — v106 (9 Des 2026)
+
+- [x] Tab Mayor Lahan/Gamepass, ikon gamepass HUD, Upgrade V2 mesin bayar 2x harga bangun, gambar beda lencana V2, 2x cepat, hapus tidak balik uang.
+
+Versi aset: ?v=106.

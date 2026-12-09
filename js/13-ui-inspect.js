@@ -79,7 +79,7 @@ Object.assign(UI, {
     this.closeMachine();
   },
   renderMachineInspect(m, gx, gy, body) {
-    $('insp-name').textContent = MACHINES[m.id].name;
+    $('insp-name').textContent = MACHINES[m.id].name + (m.v2 ? ' V2' : '');
     body.appendChild(el('div', MACHINES[m.id].desc, 'mp-desc'));
     const recipes = RECIPES[m.id];
     if (recipes) {
@@ -137,6 +137,14 @@ Object.assign(UI, {
     if (m.id === 'harvester') acts3.push([S.areaKey === inspectKey ? 'Area: Nyala' : 'Area', () => {
       S.areaKey = S.areaKey === inspectKey ? null : inspectKey;
       this.renderInspect();
+    }]);
+    if (!m.v2) acts3.push(['Upgrade V2 $' + fmt((BUILD_COST[m.id] || 100) * 2), () => {
+      const cost = (BUILD_COST[m.id] || 100) * 2;
+      if (!adminOn() && S.money < cost) { this.toast('Uang kurang buat Upgrade V2.'); return; }
+      if (!adminOn()) S.money -= cost;
+      m.v2 = true; saveSoon();
+      SFX.play('success'); this.toast(MACHINES[m.id].name + ' jadi V2, 2x cepat!');
+      this.renderInspect(); this.refreshHUD();
     }]);
     acts3.push(['Putar', () => { m.dir = (m.dir + 1) % 4; saveSoon(); }]);
     body.appendChild(this.actionRow(acts3.concat([
