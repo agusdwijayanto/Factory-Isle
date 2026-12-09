@@ -17,9 +17,9 @@ const SELL_QUOTA = { Log:30, Pillar:15, Plank:15, Firelog:120, Brick:50, Cotton:
   IronIngot:10, IronBeam:5, IronFrame:15, Nails:50, WoodFrame:20, Table:5, Bench:5,
   Window:5, Bed:20, Piano:5, Textiles:10, DyedTextiles:10, DyeCan:12, Wheel:10,
   BronzeCannon:6, Engine:20, DrillHead:300, GoldIngot:8, GoldPlate:4 };
-const VIP_COST = 10000;
+const VIP_COST = 50000;
 function sellQuota(id) { return SELL_QUOTA[id] || 5; }
-function sellTaxRate() { return S.vip ? 0.15 : 0.30; }
+function sellTaxRate() { return adminOn() ? 0 : (S.vip ? 0.15 : 0.30); }
 function afterTax(gain) { return Math.floor(gain * (1 - sellTaxRate())); }
 // Waktu kuota penuh lagi beda-beda: barang susah dibuat lebih lama.
 // Ikut harga papan, 1 sampai 10 menit. Contoh Piano maks 5 penuh 5 menit.

@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v102.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v103.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -651,3 +651,9 @@ Versi aset: ?v=101.
 - [x] Timer jual semua toko, kuota beda-beda ikut foto, waktu penuh ikut susahnya barang. Pajak jual 30%, VIP $10.000 di Mayor pajak 15%.
 
 Versi aset: ?v=102.
+
+## Sudah live — v103 (9 Des 2026)
+
+- [x] VIP $50.000. Mode Admin tidak kena pajak sama sekali.
+
+Versi aset: ?v=103.
