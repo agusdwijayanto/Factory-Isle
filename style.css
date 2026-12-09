@@ -502,3 +502,12 @@ position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
 .shop-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
 .shop-tabs button { flex: 1; padding: 10px; border-radius: 10px 10px 0 0; }
 .shop-tabs button.on { background: #d3a64b; color: #2a1c08; font-weight: 800; }
+
+#dock { position: fixed; left: calc(50% - 156px); bottom: 64px; display: flex; gap: 6px; z-index: 5; }
+#dock button { width: 48px; height: 48px; font-size: 22px; border-radius: 12px; }
+#dock button.on { background: #d3a64b; }
+#dock button.dim { opacity: .35; }
+
+#dock-carry { position: fixed; left: calc(50% + 114px); bottom: 64px; display: flex; z-index: 5; }
+#dock-carry button { width: 48px; height: 48px; font-size: 22px; border-radius: 12px; background: #d3a64b; }
+#dock-carry img, #dock-carry canvas { width: 34px; height: 34px; }

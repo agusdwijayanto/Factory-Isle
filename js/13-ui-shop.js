@@ -74,7 +74,7 @@ Object.assign(UI, {
               // Mode Admin nyala: beli unlimited, uang tidak berkurang.
               const want = n === Infinity ? 100 : n;
               const got = adminOn() ? want : Math.min(want, Math.floor(S.money / price));
-              if (got > 0) { if (!adminOn()) S.money -= got * price; invAdd(id, got); }
+              if (got > 0) { if (!adminOn()) S.money -= got * price; gainMany(id, got); }
             }
             SFX.play('coin');
             this.renderShop(shopId);
@@ -236,7 +236,7 @@ Object.assign(UI, {
     // v35: Tool Shop jual + upgrade perkakas (kapak, sekop, pickaxe).
     if (shopId === 'toolshop' && this.shopTab === 'Beli') {
       body.appendChild(el('div', 'Perkakas (upgrade = tebang/gali/tambang lebih cepat, tanpa daya tahan):', 'mp-desc'));
-      for (const toolId of ['axe', 'shovel', 'pickaxe']) {
+      for (const toolId of ['axe', 'shovel', 'pickaxe', 'wrench']) {
         const lvl = S.tools[toolId] || 0;
         const cost = toolNextCost(toolId);
         const row = el('div', null, 'shop-row');

@@ -52,7 +52,7 @@ function startHarvest(gx, gy) {
   const node = NODES[nodeKey];
   if (!node) return;
   // v35: panen butuh perkakas yang benar; tanpa perkakas, tidak mulai.
-  const lvl = S.tools[node.tool] || 0;
+  const lvl = adminOn() ? 1 : (S.tools[node.tool] || 0);
   if (lvl <= 0) {
     TOAST('Beli ' + TOOLS[node.tool].name + ' dulu di Tool Shop.');
     return;
@@ -71,14 +71,14 @@ function startHarvest(gx, gy) {
 function digStump(gx, gy) {
   const t = tileAt(gx, gy);
   if (!t.obj || !DIGGABLE[t.obj] || t.hp > 0 || t.growIn > 0) return;
-  if ((S.tools.shovel || 0) <= 0) {
+  if (!adminOn() && (S.tools.shovel || 0) <= 0) {
     TOAST('Beli Sekop dulu di Tool Shop.');
     return;
   }
   const seed = STUMP_SEED[t.obj];
   t.obj = null; t.hp = 0; t.regrowIn = 0; t.stage = 0; t.growIn = 0;
   if (seed) {
-    invAdd(seed, 1);
+    gainItem(seed, gx, gy);
     addFloater(gx, gy, '+1 ' + ITEMS[seed].name, ITEMS[seed].color);
   }
   SFX.play('chop');
@@ -132,10 +132,25 @@ function toggleWagon() {
   saveSoon();
 }
 
+function gainItem(id, gx, gy) {
+  if (invAdd(id, 1) > 0) return 'tas';
+  const p = playerTile();
+  if (S.wagon && S.wagon.map === S.map && Math.abs(S.wagon.gx - p.gx) + Math.abs(S.wagon.gy - p.gy) <= 2 && wagonItemsTotal() < wagonCap()) {
+    S.wagon.items[id] = (S.wagon.items[id] || 0) + 1;
+    return 'wagon';
+  }
+  const d = S.drops.find(d => d.map === S.map && d.gx === gx && d.gy === gy && d.id === id);
+  if (d) d.n++; else S.drops.push({ map: S.map, gx, gy, id, n: 1 });
+  return 'tanah';
+}
+function gainMany(id, n) {
+  const p = playerTile();
+  for (let i = 0; i < n; i++) gainItem(id, p.gx, p.gy);
+}
 function harvestTick(w) {
   const node = NODES[w.nodeKey];
   const t = tileAt(w.gx, w.gy);
-  invAdd(node.item, 1);
+  gainItem(node.item, w.gx, w.gy);
   S.stats.harvested[node.item] = (S.stats.harvested[node.item] || 0) + 1;
   S.pulses.set(key(w.gx, w.gy), S.time);
   addFloater(w.gx, w.gy, HARVEST_TEXT[w.nodeKey], ITEMS[node.item].color);
@@ -373,6 +388,15 @@ function interactAt(gx, gy) {
   }
   if (t.obj === 'station') {
     goTo(gx, gy, () => UI.openTrain());
+    return;
+  }
+  const drop = S.drops.find(d => d.map === S.map && d.gx === gx && d.gy === gy);
+  if (drop) {
+    goTo(gx, gy, () => {
+      if (invAdd(drop.id, 1) > 0) { drop.n--; if (drop.n <= 0) S.drops = S.drops.filter(d => d !== drop); UI.toast('Ambil ' + ITEMS[drop.id].name + '.'); }
+      else UI.toast('Tangan penuh, cuma bisa bawa 1 barang.');
+      UI.refreshHUD(); saveSoon();
+    });
     return;
   }
   if (t.obj && NODES[t.obj] && t.hp > 0) {

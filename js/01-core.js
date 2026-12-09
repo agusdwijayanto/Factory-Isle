@@ -50,9 +50,9 @@ const S = {
   keys: {},
   // v35: perkakas (tingkat 0-3; semua dasar gratis sejak awal, seperti
   // kapak; upgrade bronze $250, iron $1.000 ikut wiki untuk ketiganya).
-  tools: { axe: 1, shovel: 1, pickaxe: 1 },
+  tools: { axe: 0, shovel: 0, pickaxe: 0, wrench: 1 }, dock: 'punch',
   badges: {},           // badgeId -> true
-  wagon: null,          // {map, gx, gy, level, horses, items:{}, riding}
+  wagon: null, drops: [],          // {map, gx, gy, level, horses, items:{}, riding}
   saveSlot: 1,          // 1..4; 0 = tidak ada slot dimuat
 };
 
@@ -235,8 +235,11 @@ function addFloater(gx, gy, text, color, map) {
 }
 
 function invAdd(id, n) {
+  // Bawa barang cuma 1, biar wagon ada fungsinya. Admin bebas.
+  if (n > 0 && !adminOn()) n = Math.min(n, Math.max(0, 1 - carriedTotal()));
   S.inv[id] = (S.inv[id] || 0) + n;
   if (S.inv[id] <= 0) delete S.inv[id];
+  return n;
 }
 function invCount(id) { return S.inv[id] || 0; }
 function carriedTotal() {

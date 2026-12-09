@@ -49,7 +49,7 @@ function saveGame() {
       player: { fx: S.player.fx, fy: S.player.fy, dir: S.player.dir },
       maps,
       tut: S.tut, tutDone: S.tutDone, tutStarted: S.tutStarted, stats: S.stats, settings: S.settings,
-      tools: S.tools, badges: S.badges, wagon: S.wagon, saveSlot: S.saveSlot,
+      tools: S.tools, dock: S.dock, drops: S.drops, badges: S.badges, wagon: S.wagon, saveSlot: S.saveSlot,
     };
     localStorage.setItem(slotKey(S.saveSlot), JSON.stringify(data));
     try { localStorage.setItem(SLOT_META_KEY, String(S.saveSlot)); } catch (_) { /* abaikan */ }
@@ -81,7 +81,7 @@ function loadGame() {
   S.buffSpeed = data.buffSpeed || 0; S.buffWork = data.buffWork || 0; S.buffSpeedMult = data.buffSpeedMult || 1; S.sellTimer = data.sellTimer || {}; S.time = data.time || 0;
   S.autoSeller = !!data.autoSeller; S.vip = !!data.vip; S.gamepass = data.gamepass || {};
   S.admin = !!data.admin; // simpan lama tanpa kunci admin = OFF
-  S.tools = Object.assign({ axe: 1, shovel: 1, pickaxe: 1 }, data.tools || {});
+  S.tools = Object.assign({ axe: 0, shovel: 0, pickaxe: 0, wrench: 1 }, data.tools || {}); S.dock = data.dock || 'punch'; S.drops = data.drops || [];
   S.badges = data.badges || {};
   // Simpan lama: badge diberikan untuk resep yang sudah terbuka.
   for (const [mid, bid] of Object.entries(RESEARCH_BADGE)) if (S.unlocked[mid]) S.badges[bid] = true;
@@ -322,7 +322,7 @@ function resetSave() {
 function resetLiveState() {
   S.money = 50; S.inv = {}; S.unlocked = {};
   S.expansion = 0; S.autoSeller = false; S.vip = false; S.gamepass = {}; S.autoSellerT = 0; S.admin = false;
-  S.tools = { axe: 1, shovel: 1, pickaxe: 1 }; S.badges = {}; S.wagon = null;
+  S.tools = { axe: 0, shovel: 0, pickaxe: 0, wrench: 1 }; S.dock = 'punch'; S.badges = {}; S.wagon = null;
   S.tut = 0; S.tutDone = false; S.tutStarted = false;
   S.stats = { harvested: {}, crafted: {}, sold: {} };
   S.player.fx = 8.5; S.player.fy = 6.5; S.player.dir = 3;

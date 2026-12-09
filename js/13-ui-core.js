@@ -98,6 +98,25 @@ const UI = {
     const mapNameEl = $('mapname');
     if (mapNameEl) mapNameEl.textContent = currentBlockName();
     
+    const dockEl = $('dock');
+    if (dockEl) {
+      const DOCK = [['punch','\u{1F44A}'],['axe','\u{1FA93}'],['pickaxe','\u{26CF}\u{FE0F}'],['shovel','\u{1F9F9}'],['wrench','\u{1F527}']];
+      dockEl.innerHTML = '';
+      for (const [id, icon] of DOCK) {
+        const b = el('button', icon);
+        if (id !== 'punch' && !adminOn() && (S.tools[id] || 0) <= 0) b.classList.add('dim');
+        b.title = id === 'punch' ? 'Tangan' : TOOLS[id].name;
+        dockEl.appendChild(b);
+      }
+    }
+    const carryEl = $('dock-carry');
+    if (carryEl) {
+      carryEl.innerHTML = '';
+      const held = Object.entries(S.inv)[0];
+      const b = el('button', held ? '' : '\u{00B7}');
+      if (held) { const ic = iconEl(held[0]); if (ic) b.appendChild(ic); b.title = ITEMS[held[0]].name; }
+      carryEl.appendChild(b);
+    }
     const btnTas = $('btn-tas');
     if (btnTas) btnTas.textContent = 'TAS (' + carriedTotal() + ')';
     

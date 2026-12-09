@@ -14,7 +14,10 @@ Object.assign(UI, {
     const body = $('insp-body');
     body.innerHTML = '';
     const m = S.machines.get(inspectKey);
-    if (m) return this.renderMachineInspect(m, gx, gy, body);
+    if (m) {
+      if (!adminOn() && (S.tools.wrench || 0) <= 0) { this.toast('Beli Kunci Inggris dulu di Tool Shop.'); return; }
+      return this.renderMachineInspect(m, gx, gy, body);
+    }
     const c = S.conveyors.get(inspectKey);
     if (c) {
       $('insp-name').textContent = c.id === 'conveyorTilt' ? 'Inclined Conveyor'
@@ -92,7 +95,7 @@ Object.assign(UI, {
         if (i === m.recipe) b.className = 'on';
         b.addEventListener('click', () => {
           if (i !== m.recipe) {
-            for (const [id, n] of Object.entries(m.input)) invAdd(id, n);
+            for (const [id, n] of Object.entries(m.input)) gainMany(id, n);
             m.input = {}; m.progress = 0;
             m.recipe = i;
             this.renderInspect();
@@ -261,7 +264,7 @@ function missingNote(m) {
 function takeFrom(m) {
   const n = bufferTotal(m.output);
   if (!n) { SFX.play('error'); UI.toast('Belum ada hasil'); return; }
-  for (const [id, q] of Object.entries(m.output)) invAdd(id, q);
+  for (const [id, q] of Object.entries(m.output)) gainMany(id, q);
   m.output = {};
   SFX.play('coin');
   UI.toast('Diambil ' + n + ' item');

@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v107.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v108.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -681,3 +681,9 @@ Versi aset: ?v=106.
 - [x] Ikon gamepass HUD gambar saja, tombol Putar panel mesin dihapus, lencana V2 di tengah mesin.
 
 Versi aset: ?v=107.
+
+## Sudah live — v108 (9 Des 2026)
+
+- [x] Dock perkakas dan dock barang bawaan berdampingan, bawa barang cuma 1, sisa jatuh di tanah atau masuk wagon dekat, awal $50 beli perkakas $10, kunci inggris bawaan.
+
+Versi aset: ?v=108.

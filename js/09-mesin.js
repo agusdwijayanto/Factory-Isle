@@ -268,8 +268,8 @@ function updateConveyors(dt) {
 
 // Eject: keluarkan isi buffer (selain yang sedang dibuat) ke tas karakter.
 function ejectMachine(m) {
-  for (const [id, n] of Object.entries(m.input)) invAdd(id, n);
-  for (const [id, n] of Object.entries(m.output)) invAdd(id, n);
+  for (const [id, n] of Object.entries(m.input)) gainMany(id, n);
+  for (const [id, n] of Object.entries(m.output)) gainMany(id, n);
   m.input = {}; m.output = {};
 }
 

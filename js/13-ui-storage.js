@@ -31,12 +31,12 @@ Object.assign(UI, {
         this.renderStorage(); this.refreshHUD(); saveSoon();
       }],
       ['Ambil semua', () => {
-        for (const [id, n] of Object.entries(st.items)) invAdd(id, n);
+        for (const [id, n] of Object.entries(st.items)) gainMany(id, n);
         st.items = {};
         this.renderStorage(); this.refreshHUD(); saveSoon();
       }],
       ['Hapus', () => {
-        for (const [id, n] of Object.entries(st.items)) invAdd(id, n);
+        for (const [id, n] of Object.entries(st.items)) gainMany(id, n);
         S.storages.delete(inspectKey);
         this.closeAll(); this.refreshHUD(); saveSoon();
       }],

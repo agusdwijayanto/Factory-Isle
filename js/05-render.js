@@ -217,6 +217,11 @@ function render() {
         }
         if (m.id !== 'treeGen' && m.progress > 0 && !m.stopped) paintMiniBar(x, y - 52 * z, z, m.progress);
       }
+      for (const d of S.drops) if (d.map === S.map && d.gx === gx && d.gy === gy) {
+        Atlas.draw(ctx, 'item_' + d.id, x, y - 6 * z, z * 0.7);
+        ctx.fillStyle = '#fff'; ctx.font = '800 ' + Math.round(12 * z) + 'px system-ui';
+        ctx.textAlign = 'center'; ctx.fillText('x' + d.n, x, y + 8 * z);
+      }
       const st = onPlot ? S.storages.get(key(gx, gy)) : null;
       if (st) Atlas.draw(ctx, st.id, x, y + 6 * z, z);
       const w = onPlot ? S.walls.get(key(gx, gy)) : null;

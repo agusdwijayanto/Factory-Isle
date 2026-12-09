@@ -452,6 +452,7 @@ const TOOLS = {
   axe: { name: 'Kapak', sprite: 'axe' },
   pickaxe: { name: 'Pickaxe', sprite: 'pickaxe' },
   shovel: { name: 'Sekop', sprite: 'shovel' },
+  wrench: { name: 'Kunci Inggris', sprite: 'wrench' },
 };
 const NODES = {
   tree:      { tool: 'axe',     swings: 3, item: 'Log',       regrow: 45, hp: 3 },
@@ -506,7 +507,7 @@ const STUMP_SEED = { tree: 'SeedOak', treeOak: 'SeedOak', treePine: 'SeedPine', 
 // v36: kapak Steel $2.500 tingkat 4 (NamuWiki) — hanya kapak yang bisa
 // sampai Steel, sekop/pickaxe maks Iron (tingkat 3).
 const TOOL_LEVEL_NAMES = ['Belum punya', 'Dasar', 'Bronze', 'Iron', 'Steel'];
-const TOOL_UPGRADE_COST = { 0: 100, 1: 250, 2: 1000, 3: 2500 }; // biaya 0->1, 1->2, 2->3, 3->4
+const TOOL_UPGRADE_COST = { 0: 10, 1: 250, 2: 1000, 3: 2500 }; // biaya 0->1, 1->2, 2->3, 3->4
 // Ayunan panen = ayunan node dikurangi bonus tingkat (minimal 1).
 function swingsFor(node, toolLevel) {
   return Math.max(1, node.swings - Math.max(0, toolLevel - 1));
