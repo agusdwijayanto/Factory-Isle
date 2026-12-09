@@ -106,8 +106,8 @@ const UI = {
         const b = el('button', '');
         if (id === 'axe' || id === 'pickaxe' || id === 'shovel') { try { const c = Atlas.iconCanvas(id, 34); if (c) b.appendChild(c); } catch (_) {} }
         else b.innerHTML = id === 'wrench'
-          ? '<svg viewBox="0 0 24 24" width="30" height="30"><path fill="#5b6670" d="M21 6.5a5 5 0 0 1-6.6 4.7L7 18.6a2.1 2.1 0 0 1-3-3l7.4-7.4A5 5 0 0 1 16 1.6l-2.8 2.8 2.3 2.3 2.8-2.8c1.6.7 2.7 1.4 2.7 2.6z"/></svg>'
-          : '<svg viewBox="0 0 24 24" width="30" height="30"><path fill="#e8b07d" d="M8 21v-7H5a1 1 0 0 1-1-1V8a1 1 0 0 1 2 0V5a1 1 0 0 1 2 0V4a1 1 0 0 1 2 0v1a1 1 0 0 1 2 0v1a1 1 0 0 1 2 0v3l2.6-2.6a1.4 1.4 0 0 1 2 2L15 12v9z"/></svg>';
+          ? '<svg viewBox="0 0 24 24" width="32" height="32"><defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7dee5"/><stop offset="1" stop-color="#6e7a84"/></linearGradient></defs><path fill="url(#gw)" stroke="#39424a" d="M21 6.5a5 5 0 0 1-6.6 4.7L7 18.6a2.1 2.1 0 0 1-3-3l7.4-7.4A5 5 0 0 1 16 1.6l-2.8 2.8 2.3 2.3 2.8-2.8c1.6.7 2.7 1.4 2.7 2.6z"/><path stroke="#39424a" fill="none" d="M6 15l3 3"/></svg>'
+          : '<svg viewBox="0 0 24 24" width="32" height="32"><defs><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c79b"/><stop offset="1" stop-color="#d99a63"/></linearGradient></defs><path fill="url(#gh)" stroke="#9a6238" d="M8 21v-7H5a1 1 0 0 1-1-1V8a1 1 0 0 1 2 0V5a1 1 0 0 1 2 0V4a1 1 0 0 1 2 0v1a1 1 0 0 1 2 0v1a1 1 0 0 1 2 0v3l2.6-2.6a1.4 1.4 0 0 1 2 2L15 12v9z"/><path stroke="#9a6238" fill="none" d="M6 10v3M8 8v5M10 8v5M12 9v4"/></svg>';
         if (id !== 'punch' && !adminOn() && (S.tools[id] || 0) <= 0) b.classList.add('dim');
         else b.classList.add('on');
         b.title = id === 'punch' ? 'Tangan' : TOOLS[id].name;
