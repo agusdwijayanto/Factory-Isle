@@ -3,6 +3,10 @@
 //   =============================================
 
 document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.btn-x').forEach((b) => { b.innerHTML = iconSvg('close', 24); });
+  const _pc = $('btn-place-cancel'); if (_pc) _pc.innerHTML = iconSvg('close', 34);
+  const _pr = $('btn-rotate'); if (_pr) _pr.innerHTML = iconSvg('rotate', 34);
+  const _po = $('btn-place-ok'); if (_po) _po.innerHTML = iconSvg('check', 34);
   const btnBuild = $('btn-build');
   if (btnBuild) {
     btnBuild.addEventListener('click', () => {

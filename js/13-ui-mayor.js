@@ -38,7 +38,7 @@ Object.assign(UI, {
       const done = i < S.expansion;
       const cost = expCost(S.saveSlot, i); // v36: biaya ekspansi naik per save
       const row = el('div', null, 'mayor-row');
-      row.appendChild(el('span', (done ? '✓ ' : '') + ex.name + ' — ' + ex.w + 'x' + ex.h + ' ($' + fmt(cost) + ')'));
+      const _sp = el('span'); _sp.innerHTML = (done ? iconSvg('check', 18) + ' ' : '') + ex.name + ' — ' + ex.w + 'x' + ex.h + ' ($' + fmt(cost) + ')'; row.appendChild(_sp);
       const b = el('button', done ? 'Terbeli' : 'Beli');
       b.disabled = done || i !== S.expansion || (!adminOn() && S.money < cost);
       b.addEventListener('click', () => {
@@ -52,7 +52,7 @@ Object.assign(UI, {
       list.appendChild(row);
     });
     if (tab === 'lahan') { const row = el('div', null, 'mayor-row');
-    row.appendChild(el('span', (S.autoSeller ? '✓ ' : '') + 'Auto Seller — buka bangunan peti emas di menu Storages ($' + fmt(AUTO_SELLER_COST) + ')'));
+    const _as = el('span'); _as.innerHTML = (S.autoSeller ? iconSvg('check', 18) + ' ' : '') + 'Auto Seller — buka bangunan peti emas di menu Storages ($' + fmt(AUTO_SELLER_COST) + ')'; row.appendChild(_as);
     const b = el('button', S.autoSeller ? 'Aktif' : 'Beli');
     b.disabled = !canBuyAutoSeller();
     b.addEventListener('click', () => {
@@ -65,7 +65,7 @@ Object.assign(UI, {
     row.appendChild(b);
     list.appendChild(row); }
     if (tab === 'gamepass') { const vrow = el('div', null, 'mayor-row');
-    vrow.appendChild(el('span', (S.vip ? '✓ ' : '') + 'VIP — pajak jual turun 30% menjadi 15% ($' + fmt(VIP_COST) + ')'));
+    const _vs = el('span'); _vs.innerHTML = (S.vip ? iconSvg('check', 18) + ' ' : '') + 'VIP — pajak jual turun 30% menjadi 15% ($' + fmt(VIP_COST) + ')'; vrow.appendChild(_vs);
     const vb = el('button', S.vip ? 'Aktif' : 'Beli');
     vb.disabled = S.vip || (!adminOn() && S.money < VIP_COST);
     vb.addEventListener('click', () => {
@@ -80,7 +80,7 @@ Object.assign(UI, {
     if (tab === 'gamepass') GAMEPASSES.forEach((gp) => {
       const grow = el('div', null, 'mayor-row');
       const owned = S.gamepass && S.gamepass[gp.id];
-      grow.appendChild(el('span', (owned ? '✓ ' : '') + gp.name + ' — gamepass permanen ($' + fmt(gp.cost) + ')'));
+      const _gs = el('span'); _gs.innerHTML = (owned ? iconSvg('check', 18) + ' ' : '') + gp.name + ' — gamepass permanen ($' + fmt(gp.cost) + ')'; grow.appendChild(_gs);
       const gb = el('button', owned ? 'Aktif' : 'Beli');
       gb.disabled = owned || (!adminOn() && S.money < gp.cost);
       gb.addEventListener('click', () => {

@@ -519,3 +519,12 @@ position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
 #burger-menu .panel-head { display: none; }
 #burger-menu button { width: 48px; height: 48px; padding: 0; display: flex; align-items: center; justify-content: center; }
 #dock img, #dock canvas { width: 38px; height: 38px; }
+
+/* ikon SVG gambar sendiri */
+.svg-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; vertical-align: middle; }
+.svg-icon svg { display: block; }
+.build-item > .svg-icon { flex: 0 0 auto; }
+.shop-item .svg-icon, .chip .svg-icon { margin-right: 4px; }
+#dock button, #dock-carry button { padding: 0; display: flex; align-items: center; justify-content: center; }
+.btn-x, #place-btns button { display: inline-flex; align-items: center; justify-content: center; }
+.buff-icon .svg-icon { line-height: 0; }

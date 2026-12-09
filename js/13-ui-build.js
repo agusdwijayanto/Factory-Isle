@@ -53,9 +53,15 @@ Object.assign(UI, {
   // (Atlas.iconCanvas memotong sel atlas). Atlas belum siap = jatuh ke
   // kotak warna lama, supaya menu tetap kebuka.
   buildIcon(item) {
+    if (typeof BUILD_ICONS !== 'undefined' && BUILD_ICONS[item.id]) {
+      const s = document.createElement('span');
+      s.className = 'svg-icon';
+      s.innerHTML = `<img src="assets/build-icons/${item.id}.png?v=115" width="44" height="44" alt="" draggable="false">`;
+      return s;
+    }
     try {
       if (typeof Atlas !== 'undefined' && Atlas.canvas) {
-        const c = Atlas.iconCanvas(item.id, 28);
+        const c = Atlas.iconCanvas(item.id, 44);
         if (c) return c; // null = sel belum ada, jatuh ke kotak warna
       }
     } catch (_) { /* jatuh ke kotak warna */ }

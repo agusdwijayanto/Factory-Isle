@@ -100,7 +100,7 @@ Object.assign(UI, {
       'mp-desc'
     ));
     if (S.saveSlot) {
-      body.appendChild(el('div', '▶ Slot aktif: ' + S.saveSlot, 'mp-desc mp-desc--active'));
+      const _sa = el('div', null, 'mp-desc mp-desc--active'); _sa.innerHTML = iconSvg('play', 18) + ' Slot aktif: ' + S.saveSlot; body.appendChild(_sa);
     }
 
     for (let n = 1; n <= 4; n++) {
@@ -119,7 +119,7 @@ Object.assign(UI, {
         card.appendChild(lockEl);
       } else {
         const header = el('div', null, 'slot-header');
-        header.appendChild(el('span', 'Slot ' + n + (isActive ? ' ▶ aktif' : ''), 'slot-name'));
+        const _sn = el('span', null, 'slot-name'); _sn.innerHTML = 'Slot ' + n + (isActive ? ' ' + iconSvg('play', 16) + ' aktif' : ''); header.appendChild(_sn);
         const ts = info.savedAt ? new Date(info.savedAt) : null;
         const timeStr = ts
           ? ts.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' })
@@ -137,7 +137,7 @@ Object.assign(UI, {
 
       const btns = el('div', null, 'slot-actions');
 
-      const bLoad = el('button', locked ? ' Buka ($' + fmt(SLOT_UNLOCK_COST[n]) + ')' : '▶ Muat');
+      const bLoad = el('button'); bLoad.innerHTML = locked ? 'Buka ($' + fmt(SLOT_UNLOCK_COST[n]) + ')' : iconSvg('play', 18) + ' Muat';
       bLoad.className = 'btn-primary';
       bLoad.disabled = isActive;
       bLoad.addEventListener('click', () => {
@@ -153,7 +153,7 @@ Object.assign(UI, {
       });
       btns.appendChild(bLoad);
 
-      const bReset = el('button', '↺ Reset');
+      const bReset = el('button'); bReset.innerHTML = iconSvg('reset', 18) + ' Reset';
       bReset.className = 'btn-secondary';
       bReset.disabled = !info;
       bReset.addEventListener('click', () => {
@@ -163,7 +163,7 @@ Object.assign(UI, {
       btns.appendChild(bReset);
 
       if (isActive) {
-        const bOut = el('button', '⏏ Lepas');
+        const bOut = el('button'); bOut.innerHTML = iconSvg('eject', 18) + ' Lepas';
         bOut.className = 'btn-secondary';
         bOut.addEventListener('click', () => {
           unloadSlot();

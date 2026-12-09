@@ -241,8 +241,7 @@ Object.assign(UI, {
         const cost = toolNextCost(toolId);
         const row = el('div', null, 'shop-row');
         const left = el('span', null, 'shop-item');
-        // Ikon perkakas di atlas bernama 'axe'/'shovel'/'pickaxe' (bukan item_...).
-        try { if (Atlas.canvas) left.appendChild(Atlas.iconCanvas(toolId, 28)); } catch (_) { /* abaikan */ }
+        left.appendChild(iconNode(toolId, 42));
         left.appendChild(document.createTextNode(TOOLS[toolId].name + ' — ' + TOOL_LEVEL_NAMES[lvl] + (cost === null ? '' : '  ($' + fmt(cost) + ')')));
         row.appendChild(left);
         const btns = el('span', null, 'shop-btns');

@@ -55,9 +55,15 @@ function bufText(buf) {
   return parts.length ? parts.join(', ') : 'kosong';
 }
 
-function iconEl(itemId) {
+function iconEl(itemId, size = 34) {
+  if (typeof ITEM_ICONS !== 'undefined' && ITEM_ICONS[itemId]) {
+    const s = document.createElement('span');
+    s.className = 'svg-icon';
+    s.innerHTML = `<img src="assets/item-icons/${itemId}.png?v=115" width="${size}" height="${size}" alt="" draggable="false">`;
+    return s;
+  }
   try {
-    if (Atlas.canvas) return Atlas.iconCanvas('item_' + itemId, 28);
+    if (Atlas.canvas) return Atlas.iconCanvas('item_' + itemId, size);
   } catch (_) { /* abaikan */ }
   return null;
 }
@@ -87,7 +93,7 @@ const UI = {
 
   refreshHUD() {
     const moneyEl = $('money');
-    if (moneyEl) moneyEl.textContent = adminOn() ? '∞' : '$' + fmt(S.money);
+    if (moneyEl) { if (adminOn()) moneyEl.innerHTML = iconSvg('infinity', 30); else moneyEl.textContent = '$' + fmt(S.money); }
     
     const at = $('admin-toggle');
     if (at) { 
@@ -104,10 +110,7 @@ const UI = {
       dockEl.innerHTML = '';
       for (const [id, icon] of DOCK) {
         const b = el('button', '');
-        if (id === 'axe' || id === 'pickaxe' || id === 'shovel') { try { const c = Atlas.iconCanvas(id, 34); if (c) b.appendChild(c); } catch (_) {} }
-        else b.innerHTML = id === 'wrench'
-          ? '<svg viewBox="0 0 24 24" width="32" height="32"><defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7dee5"/><stop offset="1" stop-color="#6e7a84"/></linearGradient></defs><path fill="url(#gw)" stroke="#39424a" d="M21 6.5a5 5 0 0 1-6.6 4.7L7 18.6a2.1 2.1 0 0 1-3-3l7.4-7.4A5 5 0 0 1 16 1.6l-2.8 2.8 2.3 2.3 2.8-2.8c1.6.7 2.7 1.4 2.7 2.6z"/><path stroke="#39424a" fill="none" d="M6 15l3 3"/></svg>'
-          : '<svg viewBox="0 0 24 24" width="32" height="32"><defs><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c79b"/><stop offset="1" stop-color="#d99a63"/></linearGradient></defs><path fill="url(#gh)" stroke="#9a6238" d="M8 21v-7H5a1 1 0 0 1-1-1V8a1 1 0 0 1 2 0V5a1 1 0 0 1 2 0V4a1 1 0 0 1 2 0v1a1 1 0 0 1 2 0v1a1 1 0 0 1 2 0v3l2.6-2.6a1.4 1.4 0 0 1 2 2L15 12v9z"/><path stroke="#9a6238" fill="none" d="M6 10v3M8 8v5M10 8v5M12 9v4"/></svg>';
+        b.appendChild(iconNode(id === 'punch' ? 'hand' : id, 42));
         if (id !== 'punch' && !adminOn() && (S.tools[id] || 0) <= 0) b.classList.add('dim');
         else b.classList.add('on');
         b.title = id === 'punch' ? 'Tangan' : TOOLS[id].name;
@@ -119,9 +122,9 @@ const UI = {
     if (carryEl) {
       carryEl.innerHTML = '';
       const held = Object.entries(S.inv)[0];
-      const b = el('button', held ? '' : '\u{00B7}');
+      const b = el('button', ''); if (!held) b.appendChild(iconNode('empty', 32));
       if (held) b.classList.add('on');
-      if (held) { const ic = iconEl(held[0]); if (ic) b.appendChild(ic); b.title = ITEMS[held[0]].name; }
+      if (held) { const ic = iconEl(held[0], 36); if (ic) b.appendChild(ic); b.title = ITEMS[held[0]].name; }
       carryEl.appendChild(b);
     }
     const btnTas = $('btn-tas');

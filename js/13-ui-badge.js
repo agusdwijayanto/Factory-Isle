@@ -11,7 +11,7 @@ Object.assign(UI, {
     for (const [id, b] of Object.entries(BADGES)) {
       const row = el('div', null, 'shop-row');
       const left = el('span', null, 'shop-item');
-      try { if (Atlas.canvas) left.appendChild(Atlas.iconCanvas('badge', 28)); } catch (_) { /* abaikan */ }
+      left.appendChild(iconNode('badge', 40));
       left.appendChild(document.createTextNode(b.name + ' — ' + b.desc));
       row.appendChild(left);
       row.appendChild(el('span', S.badges[id] ? 'Didapat' : 'Belum'));
