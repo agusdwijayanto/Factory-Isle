@@ -149,6 +149,7 @@ const MANIFEST_EMBEDDED = {
     item_CannonMold: { col: 7, row: 6, w: 1, h: 1 },
     item_CannonBarrel: { col: 5, row: 7, w: 1, h: 1 }, item_BronzeCannon: { col: 6, row: 7, w: 1, h: 1 },
     item_Bed: { col: 7, row: 7, w: 1, h: 1 }, item_Piano: { col: 3, row: 8, w: 1, h: 1 },
+    item_Engine: { col: 6, row: 1, w: 1, h: 1 }, item_DrillHead: { col: 1, row: 4, w: 1, h: 1 },
     item_BronzeIngot: { col: 0, row: 11, w: 1, h: 1 }, item_Coil: { col: 1, row: 11, w: 1, h: 1 },
     item_Gear: { col: 2, row: 11, w: 1, h: 1 }, item_IronBeam: { col: 3, row: 11, w: 1, h: 1 },
     item_IronFrame: { col: 4, row: 11, w: 1, h: 1 }, item_Nails: { col: 5, row: 11, w: 1, h: 1 },

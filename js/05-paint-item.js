@@ -256,4 +256,21 @@ Object.assign(PAINTERS, {
     for (let i = 0; i < 5; i++) g.fillRect(cx - 13 + i * 4, cy + 8, 2, 5);
     g.fillRect(cx - 12, cy + 13, 3, 5); g.fillRect(cx + 9, cy + 13, 3, 5);
   },
+  item_Engine: (g, ox, oy) => {
+    const cx = ox + 32, cy = oy + 32;
+    g.fillStyle = '#39424a'; g.fillRect(cx - 16, cy - 4, 26, 14);
+    g.fillStyle = '#5b6670'; g.fillRect(cx - 16, cy - 12, 18, 8);
+    g.fillStyle = '#c0392b'; g.fillRect(cx - 13, cy - 10, 12, 4);
+    g.fillStyle = '#aeb9c2'; g.beginPath(); g.arc(cx + 13, cy + 3, 7, 0, 6.29); g.fill();
+    g.fillStyle = '#39424a'; g.beginPath(); g.arc(cx + 13, cy + 3, 3, 0, 6.29); g.fill();
+    g.fillStyle = '#22282e'; g.fillRect(cx - 18, cy + 10, 36, 4);
+  },
+  item_DrillHead: (g, ox, oy) => {
+    const cx = ox + 32, cy = oy + 32;
+    g.fillStyle = '#5b6670'; g.fillRect(cx - 5, cy - 16, 10, 8);
+    g.fillStyle = '#aeb9c2';
+    g.beginPath(); g.moveTo(cx - 10, cy - 8); g.lineTo(cx + 10, cy - 8); g.lineTo(cx, cy + 18); g.closePath(); g.fill();
+    g.strokeStyle = '#39424a'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(cx - 8, cy - 2); g.lineTo(cx + 6, cy + 2); g.moveTo(cx - 6, cy + 5); g.lineTo(cx + 4, cy + 9); g.stroke();
+  },
 });

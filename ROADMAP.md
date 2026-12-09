@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v113.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v114.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -717,3 +717,9 @@ Versi aset: ?v=112.
 - [x] Ikon buff digambar ulang, pemain baru beli Plot $25 di Mayor dulu.
 
 Versi aset: ?v=113.
+
+## Sudah live — v114 (9 Des 2026)
+
+- [x] Ikon gamepass HUD digambar ulang, ikon dock diperbesar, ikon Engine dan DrillHead digambar.
+
+Versi aset: ?v=114.

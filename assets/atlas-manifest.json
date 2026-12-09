@@ -930,6 +930,18 @@
       "h": 2,
       "row": 20,
       "w": 2
+    },
+    "item_Engine": {
+      "col": 6,
+      "row": 1,
+      "w": 1,
+      "h": 1
+    },
+    "item_DrillHead": {
+      "col": 1,
+      "row": 4,
+      "w": 1,
+      "h": 1
     }
   }
 }

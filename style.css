@@ -518,3 +518,4 @@ position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
 #burger-menu { width: 64px; min-width: 64px; padding: 8px; }
 #burger-menu .panel-head { display: none; }
 #burger-menu button { width: 48px; height: 48px; padding: 0; display: flex; align-items: center; justify-content: center; }
+#dock img, #dock canvas { width: 38px; height: 38px; }
