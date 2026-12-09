@@ -27,8 +27,8 @@ function buildTown() {
   railYAt(town, 18, 0, TOWN_H - 1);
   town[10][19].obj = 'station'; // (19,10)
   town[11][19].obj = 'conductor'; // (9,20), selatan stasiun
-  town[11][18].obj = 'train'; // (18,11), lokomotif di atas rel
-  town[10][18].obj = 'trainCar'; // (18,10), gerbong 1 petak ke utara (v59)
+  town[12][18].obj = 'train'; // lokomotif di atas rel, menjauh dari stasiun
+  town[11][18].obj = 'trainCar'; // gerbong di belakang lokomotif
   // Jalan: baris 9 mendatar (barat ke Blok 4, timur ke Blok 6), kolom 14
   // utara-selatan (pintu utara ke Blok 2, pintu selatan ke Blok 8). Rel
   // dulu, jalan kemudian — di persilangan (18,9) rel yang terus.

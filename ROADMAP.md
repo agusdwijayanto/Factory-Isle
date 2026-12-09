@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v100.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v101.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -639,3 +639,9 @@ Versi aset: ?v=99.
 - [x] Glass dijual di SUPPLY $38 dapat 1. Tree Generator Admin pohon tumbuh di mesin.
 
 Versi aset: ?v=100.
+
+## Sudah live — v101 (9 Des 2026)
+
+- [x] Kereta satu rangkaian: lokomotif dan gerbong digambar menyatu miring ikut rel di Kota, Pelabuhan, Gunung Es.
+
+Versi aset: ?v=101.

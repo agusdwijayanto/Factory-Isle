@@ -25,8 +25,8 @@ function buildIce() {
   terrain(ice, rng(6, 19).map((gx) => [gx, 17]), 'railX');
   ice[18][6].obj = 'station'; // (2,7), selatan gerbong
   ice[18][7].obj = 'conductor'; // (2,8), timur stasiun
-  ice[17][7].obj = 'train'; // (3,8), lokomotif menghadap timur
-  ice[17][6].obj = 'trainCar'; // (3,7), gerbong di barat lokomotif
+  ice[17][9].obj = 'train'; // lokomotif menjauh dari stasiun
+  ice[17][8].obj = 'trainCar'; // gerbong di belakang lokomotif
   put(ice, [[7, 7]], 'lantern');
   // Jalan: x=6 mendatar (baris 14, z 6-20, timur ke Blok 2), z=6 turun ke
   // selatan (pintu ke Hutan Kapas).

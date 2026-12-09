@@ -132,23 +132,22 @@ function render() {
             // digeser mendekat ke pasangannya sampai nempel. Jadi gambar
             // mengikuti arah rel, tidak keluar ke rumput.
             const partner = sprite === 'train' ? 'trainCar' : 'train';
-            let dx = 0, dy = 0;
+            let dx = 0, dy = 0, pox = 0, poy = 0;
             for (const [ox, oy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
               const tt = S.grid[gy + oy] && S.grid[gy + oy][gx + ox];
-              if (tt && tt.obj === partner) { dx = (ox - oy) * 32; dy = (ox + oy) * 16; break; }
+              if (tt && tt.obj === partner) { dx = (ox - oy) * 32; dy = (ox + oy) * 16; pox = ox; poy = oy; break; }
             }
-            const shift = sprite === 'trainCar' ? 0.38 : 0.12;
-            ctx.save();
-            ctx.translate(x + dx * shift * z, y + 6 * z + dy * shift * z);
-            ctx.scale(z * 0.85, z * 0.85);
-            if (sprite === 'trainCar') {
-              PAINTERS.trainCar(ctx, -32, -62, 64, {});
-              ctx.fillStyle = '#3A3D40';
-              ctx.fillRect(24, -14, 14, 4);
-            } else {
-              PAINTERS.train(ctx, -32, -62, 64, {});
+            // Lokomotif dan gerbong digambar jadi satu rangkaian dari
+            // petak lokomotif, miring ikut sumbu rel. Petak gerbong
+            // tidak menggambar apa-apa.
+            if (sprite === 'train') {
+              ctx.save();
+              ctx.translate(x, y + 6 * z);
+              ctx.transform(1, poy !== 0 ? -0.5 : 0.5, 0, 1, 0, 0);
+              if (dx > 0) ctx.scale(-1, 1);
+              P_trainSet(ctx, 0, 0, z * 0.68);
+              ctx.restore();
             }
-            ctx.restore();
           } else {
             Atlas.draw(ctx, sprite, x, y + 6 * z, z * gs);
             // v48: hanya Mayor yang masih pakai label mengambang — toko dan
