@@ -140,7 +140,7 @@ const SHOPS = {
   textile:    { name: 'Textile',    sell: { Textiles: 42, DyedTextiles: 70, DyeCan: 39 }, buy: { Textiles: 119, DyedTextiles: 175, DyeCan: 112 } },
   exchange:   { name: 'Exchange',   sell: 'ALL', buy: { Plank: 13, Pillar: 24, Brick: 59, WoodFrame: 95, IronFrame: 116, IronBeam: 185, Coil: 59, DrillHead: 262, Engine: 360 } },
   harbor:     { name: 'Pelabuhan',  sell: harborSellTable(), buy: {} },
-  supply:     { name: 'SUPPLY',     sell: { Brick: 24 }, buy: { Sand: 7, Clay: 14, Brick: 59, Stone: 7, IronOre: 11, CopperOre: 14, TinOre: 14 } },
+  supply:     { name: 'SUPPLY',     sell: { Brick: 24 }, buy: { Sand: 7, Clay: 14, Brick: 59, Stone: 7, IronOre: 11, CopperOre: 14, TinOre: 14, Glass: 38 } },
   // v36: desa gurun + kapal bajak laut di Pelabuhan — lokasi jual premium
   // (hanya jual, tidak beli), harga ikut NamuWiki (dicek 2026-11-19).
   // PERINGATAN: Dyed 60 di kapal > beli Textile 24 = LUBANG ARBITRASE

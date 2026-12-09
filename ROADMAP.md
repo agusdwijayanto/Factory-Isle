@@ -445,7 +445,7 @@ Tes: headless 18/18 (`node ~/workspace/tmp-tests/verify-v68.js`): burger 6 tombo
 
 ## Cara baca
 
-- Tiap langkah dicentang sesudah dites. Versi live saat ini: v99.
+- Tiap langkah dicentang sesudah dites. Versi live saat ini: v100.
 
 ## Sudah live — v69 (8 Des 2026)
 
@@ -633,3 +633,9 @@ Versi aset: ?v=98.
 - [x] Harga jual ikut AllSellPanel, harga beli ikut AllBuyPanel, resep ikut GameInfoCraft. Drill Head sekali bikin 100. Performa hitung item aktif sekali per frame.
 
 Versi aset: ?v=99.
+
+## Sudah live — v100 (9 Des 2026)
+
+- [x] Glass dijual di SUPPLY $38 dapat 1. Tree Generator Admin pohon tumbuh di mesin.
+
+Versi aset: ?v=100.

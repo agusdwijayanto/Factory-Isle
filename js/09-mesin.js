@@ -280,7 +280,7 @@ function finishAllInstant() {
       m.progress = 0;
       // Mesin tanpa resep tidak bisa finishCraft (getRecipe null): jalankan
       // satu siklusnya langsung.
-      if (m.id === 'treeGen') { growTree(gx, gy); continue; }
+      if (m.id === 'treeGen') { const t = S.maps.plot.grid[gy][gx]; t.obj = 'tree'; t.hp = NODES.tree.hp; t.regrowIn = 0; continue; }
       if (m.id === 'harvester') { harvestNearestTree(m, gx, gy); continue; }
       if (m.id === 'crane') { cranePull(m, gx, gy); continue; }
       if (!getRecipe(m)) continue; // resep kosong/rusak: lewati, jangan crash
