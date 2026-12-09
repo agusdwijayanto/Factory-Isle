@@ -17,10 +17,20 @@ const SELL_QUOTA = { Log:30, Pillar:15, Plank:15, Firelog:120, Brick:50, Cotton:
   IronIngot:10, IronBeam:5, IronFrame:15, Nails:50, WoodFrame:20, Table:5, Bench:5,
   Window:5, Bed:20, Piano:5, Textiles:10, DyedTextiles:10, DyeCan:12, Wheel:10,
   BronzeCannon:6, Engine:20, DrillHead:300, GoldIngot:8, GoldPlate:4 };
-const VIP_COST = 50000;
+const VIP_COST = 500000;
 function sellQuota(id) { return SELL_QUOTA[id] || 5; }
 function sellTaxRate() { return adminOn() ? 0 : (S.vip ? 0.15 : 0.30); }
 function afterTax(gain) { return Math.floor(gain * (1 - sellTaxRate())); }
+// Gamepass beli di Mayor pakai uang game. Admin OP: semua bonus nyala.
+const GAMEPASSES = [
+  { id: 'gpMoney', name: 'Uang Jual 2x', cost: 250000 },
+  { id: 'gpSpeed', name: 'Jalan Cepat +50%', cost: 100000 },
+  { id: 'gpWork', name: 'Kerja 2x Cepat', cost: 250000 },
+  { id: 'gpMachine', name: 'Mesin 2x Cepat', cost: 250000 },
+  { id: 'gpWagon', name: 'Wagon 2x Lebih Besar', cost: 100000 },
+];
+function gpOn(id) { return adminOn() || !!(S.gamepass && S.gamepass[id]); }
+function sellMult() { return gpOn('gpMoney') ? 2 : 1; }
 // Waktu kuota penuh lagi beda-beda: barang susah dibuat lebih lama.
 // Ikut harga papan, 1 sampai 10 menit. Contoh Piano maks 5 penuh 5 menit.
 function sellRefillSecs(id) {
@@ -75,7 +85,7 @@ function sellItemAt(shopId, id, qty) {
   } else {
     gain = base * n;
   }
-  gain = afterTax(gain);
+  gain = afterTax(gain) * sellMult();
   S.money += gain;
   S.stats.sold[id] = (S.stats.sold[id] || 0) + n;
   if (gain > 0 && typeof Sound !== 'undefined') Sound.play('sell');
@@ -106,7 +116,7 @@ function sellItem(id, qty) {
   if (n <= 0) return 0;
   invAdd(id, -n);
   const gain = price * n;
-  gain = afterTax(gain);
+  gain = afterTax(gain) * sellMult();
   S.money += gain;
   S.stats.sold[id] = (S.stats.sold[id] || 0) + n;
   if (gain > 0 && typeof Sound !== 'undefined') Sound.play('sell');
@@ -336,7 +346,7 @@ function autoSellerTick(dt) {
   };
   for (const st of S.storages.values()) if (st.id === 'autoSeller') drain(st.items);
   if (gain > 0) {
-    gain = afterTax(gain);
+    gain = afterTax(gain) * sellMult();
     S.money += gain;
     const p = playerTile();
     addFloater(p.gx, p.gy, 'Auto Seller +$' + fmt(gain), '#ffd75e');

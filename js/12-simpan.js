@@ -43,7 +43,7 @@ function saveGame() {
     for (const [name, m] of Object.entries(S.maps)) maps[name] = { w: m.w, h: m.h, nodes: flatNodes(m.grid) };
     const data = {
       v: 2, money: S.money, inv: S.inv, unlocked: S.unlocked, buffSpeed: S.buffSpeed || 0, buffWork: S.buffWork || 0, buffSpeedMult: S.buffSpeedMult || 1, sellTimer: S.sellTimer || {}, time: S.time || 0,
-      map: S.map, expansion: S.expansion, autoSeller: S.autoSeller, vip: S.vip, admin: S.admin,
+      map: S.map, expansion: S.expansion, autoSeller: S.autoSeller, vip: S.vip, gamepass: S.gamepass || {}, admin: S.admin,
       machines: [...S.machines], conveyors: [...S.conveyors],
       storages: [...S.storages], walls: [...S.walls], decor: [...S.decor],
       player: { fx: S.player.fx, fy: S.player.fy, dir: S.player.dir },
@@ -79,7 +79,7 @@ function loadGame() {
   S.unlocked = data.unlocked || {};
   S.expansion = data.expansion || 0;
   S.buffSpeed = data.buffSpeed || 0; S.buffWork = data.buffWork || 0; S.buffSpeedMult = data.buffSpeedMult || 1; S.sellTimer = data.sellTimer || {}; S.time = data.time || 0;
-  S.autoSeller = !!data.autoSeller; S.vip = !!data.vip;
+  S.autoSeller = !!data.autoSeller; S.vip = !!data.vip; S.gamepass = data.gamepass || {};
   S.admin = !!data.admin; // simpan lama tanpa kunci admin = OFF
   S.tools = Object.assign({ axe: 1, shovel: 1, pickaxe: 1 }, data.tools || {});
   S.badges = data.badges || {};
@@ -321,7 +321,7 @@ function resetSave() {
 // Keadaan baru yang bersih (dipakai slot kosong + lepas save).
 function resetLiveState() {
   S.money = 50; S.inv = {}; S.unlocked = {};
-  S.expansion = 0; S.autoSeller = false; S.vip = false; S.autoSellerT = 0; S.admin = false;
+  S.expansion = 0; S.autoSeller = false; S.vip = false; S.gamepass = {}; S.autoSellerT = 0; S.admin = false;
   S.tools = { axe: 1, shovel: 1, pickaxe: 1 }; S.badges = {}; S.wagon = null;
   S.tut = 0; S.tutDone = false; S.tutStarted = false;
   S.stats = { harvested: {}, crafted: {}, sold: {} };

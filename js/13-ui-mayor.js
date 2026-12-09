@@ -55,6 +55,22 @@ Object.assign(UI, {
     });
     vrow.appendChild(vb);
     list.appendChild(vrow);
+    GAMEPASSES.forEach((gp) => {
+      const grow = el('div', null, 'mayor-row');
+      const owned = S.gamepass && S.gamepass[gp.id];
+      grow.appendChild(el('span', (owned ? '✓ ' : '') + gp.name + ' — gamepass permanen ($' + fmt(gp.cost) + ')'));
+      const gb = el('button', owned ? 'Aktif' : 'Beli');
+      gb.disabled = owned || (!adminOn() && S.money < gp.cost);
+      gb.addEventListener('click', () => {
+        if (!adminOn()) S.money -= gp.cost;
+        S.gamepass = S.gamepass || {}; S.gamepass[gp.id] = true; saveSoon();
+        SFX.play('success');
+        this.toast(gp.name + ' aktif!');
+        this.renderMayor(); this.refreshHUD();
+      });
+      grow.appendChild(gb);
+      list.appendChild(grow);
+    });
     body.appendChild(list);
     if (S.expansion < EXPANSIONS.length) {
       body.appendChild(el('div', 'Auto Seller terbuka sesudah semua ekspansi dibeli.', 'mp-desc'));

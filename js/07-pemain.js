@@ -168,7 +168,7 @@ function updatePlayer(dt) {
 
   // Bekerja: ayunan berkala sampai selesai.
   if (p.working) {
-    p.working.swingT += dt * (S.buffWork > 0 ? 2 : 1); // v84: efek Sup/Steak
+    p.working.swingT += dt * ((S.buffWork > 0 || gpOn('gpWork')) ? 2 : 1); // v84: efek Sup/Steak
     if (p.working.swingT >= SWING_TIME) {
       p.working.swingT = 0;
       p.swing = 0.4;
@@ -201,7 +201,7 @@ function updatePlayer(dt) {
     // v36: berenang setengah kecepatan (air = petak tempat pemain berdiri).
     const cur = playerTile();
     const onWater = inGrid(cur.gx, cur.gy) && S.grid[cur.gy][cur.gx].t === 'water';
-    const speed = (isRiding() ? WALK_SPEED * wagonSpeedMult() : (onWater ? WALK_SPEED * 0.5 : WALK_SPEED)) * (S.buffSpeed > 0 ? (S.buffSpeedMult || 1.5) : 1);
+    const speed = (isRiding() ? WALK_SPEED * wagonSpeedMult() : (onWater ? WALK_SPEED * 0.5 : WALK_SPEED)) * (S.buffSpeed > 0 ? (S.buffSpeedMult || 1.5) : 1) * (gpOn('gpSpeed') ? 1.5 : 1);
     const step = speed * dt;
     p.dir = dirToward(p.fx, p.fy, tx, ty);
     // v77: wagon menghadap ikut arah jalan (kanan/atas = kanan, kiri/bawah = kiri).

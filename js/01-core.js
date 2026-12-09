@@ -158,7 +158,7 @@ function housingCostOf(placing) {
 }
 // Kapasitas peti wagon; wagon belum dibeli = 0.
 function wagonCap() {
-  return S.wagon ? WAGON_LEVELS[S.wagon.level - 1].cap : 0;
+  return S.wagon ? WAGON_LEVELS[S.wagon.level - 1].cap * (gpOn('gpWagon') ? 2 : 1) : 0;
 }
 function wagonItemsTotal() {
   return S.wagon ? bufferTotal(S.wagon.items) : 0;

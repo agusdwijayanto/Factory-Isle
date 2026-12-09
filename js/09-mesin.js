@@ -15,6 +15,7 @@ function newMachine(id, dir) {
 }
 
 function updateMachines(dt) {
+  if (gpOn('gpMachine')) dt *= 2;
   for (const [k, m] of S.machines) {
     if (m.stopped) continue;
     const [gx, gy] = k.split(',').map(Number);
